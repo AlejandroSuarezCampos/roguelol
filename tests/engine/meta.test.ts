@@ -5,6 +5,7 @@ import { OPEN_SETUP, UNLOCKS } from '../../src/data/unlocks';
 import { CARDS } from '../../src/data/cards';
 import { CHAMPIONS } from '../../src/data/champions';
 import { availableNodes, combatFromExpedition, createExpedition, enterNode, finishCombat, retreat } from '../../src/engine/expedition';
+import { ACHIEVEMENT_BY_ID } from '../../src/data/achievements';
 import { buyUnlock, newMeta, recordRun, setStarter, setupFor, shardsFor } from '../../src/engine/meta';
 import { openShop } from '../../src/engine/shop';
 import { maxHpFor } from '../../src/engine/gear';
@@ -175,7 +176,9 @@ describe('recordRun', () => {
     play(e);
     e.status = 'victory';
     const r = recordRun(m, e);
-    expect(r.shards).toBe(shardsFor(e));
+    const bonus = r.achievements.reduce((x, id) => x + ACHIEVEMENT_BY_ID[id].shards, 0);
+    expect(r.achievements).toEqual(expect.arrayContaining(['first_steps', 'victory']));
+    expect(r.shards).toBe(shardsFor(e) + bonus);
     expect(m.shards).toBe(r.shards);
     expect(m.history).toMatchObject({ runs: 1, victories: 1, defeats: 0, retreats: 0, combatsWon: 1, bestFloor: 1 });
     expect(recordRun(m, e).shards).toBe(0);

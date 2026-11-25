@@ -6,6 +6,7 @@ import { HpBar, StressMeter } from '../components/Meters';
 import { useState } from 'react';
 import { CHAMPIONS, CHAMPION_IDS, PARTY_SIZE } from '../data/champions';
 import { championAvailable } from '../engine/meta';
+import { campaignReady } from '../engine/campaign';
 import { CRISIS_INFO, OMEN_INFO } from '../data/glossary';
 import { CRISIS } from '../data/champions';
 import { ASCENSION_LEVELS } from '../data/ascension';
@@ -20,7 +21,8 @@ export function PartySetupScreen() {
   const [draft, setDraft] = useState<ChampionId[] | null>(null);
   const [filter, setFilter] = useState<ChampFilter>(NO_FILTER);
   if (!e) return null;
-  const available = CHAMPION_IDS.filter((id) => championAvailable(meta, id));
+  // Los que se recuperan de una muerte (reglas de campaña) no salen en la lista.
+  const available = CHAMPION_IDS.filter((id) => championAvailable(meta, id) && campaignReady(meta.campaign, id));
   const picked = draft ?? e.party;
   const shownIds = available.filter((id) => picked.includes(id) || matchChampion(id, filter));
   const toggle = (id: ChampionId) => {

@@ -212,6 +212,8 @@ export interface RunSetup {
   starters: Partial<Record<ChampionId, string>>;
   /** Los 4 campeones de la expedición (por defecto, `DEFAULT_PARTY`). */
   party?: ChampionId[];
+  /** Heridas y estrés con los que llega cada campeón (reglas de campaña). */
+  campaign?: Partial<Record<ChampionId, { wounds: number; stress: number }>>;
 }
 
 /** Sin progreso que aplicar: nada bloqueado ni objetos iniciales (lo que usan los tests y el bot). */

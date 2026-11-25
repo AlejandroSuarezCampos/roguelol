@@ -48,6 +48,8 @@ export const CONFIG = {
   /** Tesoro: oro que trae el cofre si ya se tienen todas las reliquias. */
   chest: { fallbackGold: 150 },
   /** Metaprogresión (spec §14): Esquirlas por expedición. */
+  /** Reglas de campaña: lo que se arrastra entre expediciones (ver `engine/campaign.ts`). */
+  campaign: { stressCarry: 0.5, restWounds: 1, restStress: 25, deathLockRuns: 2, woundPrice: 25, stressPrice: 15, treatStress: 20 },
   meta: { perFloor: 3, perCombat: 2, perElite: 5, victoryBonus: 40, perAscension: 0.1, minShards: 5 },
   gear: {
     /** Huecos de objeto por campeón, como en el LoL. */

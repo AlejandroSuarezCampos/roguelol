@@ -4,6 +4,7 @@ import { Icon } from '../components/Icon';
 import { HpBar } from '../components/Meters';
 import { CHAMPIONS } from '../data/champions';
 import { CONFIG } from '../engine/config';
+import { ACHIEVEMENT_BY_ID } from '../data/achievements';
 import { game, useGame } from '../state/gameStore';
 
 const BANNER = {
@@ -14,7 +15,7 @@ const BANNER = {
 } as const;
 
 export function ResultsScreen() {
-  const { expedition: e, lastShards, lastDaily, meta } = useGame();
+  const { expedition: e, lastShards, lastAchievements, lastDaily, meta } = useGame();
   if (!e) return null;
   const b = BANNER[e.status];
   const floors = e.visited.length;
@@ -80,6 +81,16 @@ export function ResultsScreen() {
             <p className="tag gold shards" role="status">
               <Icon name="relic" /> +{lastShards} Esquirlas · total {meta.shards}
             </p>
+          )}
+          {lastAchievements.length > 0 && (
+            <ul className="achlist" aria-label="Logros conseguidos">
+              {lastAchievements.map((id) => (
+                <li key={id} className="got">
+                  <Icon name="check" /> <b>Logro: {ACHIEVEMENT_BY_ID[id].name}</b> <span className="sub">{ACHIEVEMENT_BY_ID[id].text}</span>{' '}
+                  <span className="tag gold">+{ACHIEVEMENT_BY_ID[id].shards} Esquirlas</span>
+                </li>
+              ))}
+            </ul>
           )}
           <div className="row end">
             <button className="btn" onClick={() => game.toMenu()}>

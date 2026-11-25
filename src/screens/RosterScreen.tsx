@@ -9,6 +9,8 @@ import { CHAMPIONS, CHAMPION_IDS, CRISIS } from '../data/champions';
 import { CRISIS_INFO } from '../data/glossary';
 import { GEAR_LIST } from '../data/gear';
 import { championAvailable } from '../engine/meta';
+import { campaignReady, recordOf, SANATORIUM } from '../engine/campaign';
+import { CONFIG } from '../engine/config';
 import { GearItem } from '../components/GearItem';
 import { DEFAULT_STATS } from '../engine/stats';
 import type { ChampionId, StatBlock } from '../engine/types';
@@ -17,7 +19,7 @@ import { statLines } from '../ui/format';
 
 /** Equipo (menú): fichas de los campeones, su objeto inicial y su colección de cartas. El resto del gear se gestiona dentro de una expedición. */
 export function RosterScreen() {
-  const { meta } = useGame();
+  const { meta, hint } = useGame();
   const [sel, setSel] = useState<ChampionId>('leona');
   const [upgraded, setUpgraded] = useState(false);
   const [filter, setFilter] = useState<ChampFilter>(NO_FILTER);
@@ -27,6 +29,7 @@ export function RosterScreen() {
   const starters = GEAR_LIST.filter((g) => g.starter && meta.unlocked.includes(`starter:${g.id}`));
   const chosen = meta.loadout[sel] ?? null;
   const cards = CARD_LIST.filter((x) => x.owner === sel);
+  const camp = recordOf(meta.campaign, sel);
   return (
     <div className="screen roster scene-bg">
       <Hud icon="team" title="Equipo" subtitle="Campeones y cartas">
@@ -42,7 +45,15 @@ export function RosterScreen() {
               <ChampionPortrait id={id} className="mini" />
               <span className="tinfo">
                 <b>{CHAMPIONS[id].name}</b>
-                <small className="sub">{championAvailable(meta, id) ? CHAMPIONS[id].role : 'Bloqueado: se desbloquea en Desbloqueos'}</small>
+                <small className="sub">
+                  {!championAvailable(meta, id)
+                    ? 'Bloqueado: se desbloquea en Desbloqueos'
+                    : !campaignReady(meta.campaign, id)
+                      ? 'Se recupera de su muerte'
+                      : recordOf(meta.campaign, id).wounds
+                        ? `Herido ×${recordOf(meta.campaign, id).wounds}`
+                        : CHAMPIONS[id].role}
+                </small>
               </span>
             </button>
           ))}
@@ -62,6 +73,35 @@ export function RosterScreen() {
               </span>
               <p className="sub small">{crisis.text}</p>
             </div>
+          </div>
+          <h3 className="fd">Estado y sanatorio</h3>
+          <div className="col" aria-label={`Estado de ${c.name} entre expediciones`}>
+            {camp.lockedRuns > 0 && (
+              <span className="tag bad">
+                <Icon name="down" /> Murió para siempre: no puede salir en {camp.lockedRuns} {camp.lockedRuns === 1 ? 'expedición' : 'expediciones'} más
+              </span>
+            )}
+            <div className="row">
+              <span className={`tag ${camp.wounds ? 'bad' : 'ok'}`}>
+                <Icon name="wound" /> {camp.wounds ? `Heridas graves ×${camp.wounds} (−${camp.wounds * CONFIG.expedition.wound.maxHpLoss * 100}% de vida máxima)` : 'Sin heridas'}
+              </span>
+              <button className="btn sm" disabled={!camp.wounds || meta.shards < SANATORIUM.wound} onClick={() => game.treatChampion(sel, 'wound')}>
+                Curar una herida · {SANATORIUM.wound} Esquirlas
+              </button>
+            </div>
+            <div className="row">
+              <span className={`tag ${camp.stress ? 'warn' : 'ok'}`}>
+                <Icon name="stress" /> Estrés {camp.stress}
+              </span>
+              <button className="btn sm" disabled={!camp.stress || meta.shards < SANATORIUM.stress} onClick={() => game.treatChampion(sel, 'stress')}>
+                −{CONFIG.campaign.treatStress} de estrés · {SANATORIUM.stress} Esquirlas
+              </button>
+            </div>
+            <small className="sub">
+              Las heridas graves y la mitad del estrés se arrastran a la siguiente expedición. Quien no sale, descansa: −{CONFIG.campaign.restWounds} herida y −
+              {CONFIG.campaign.restStress} de estrés por expedición. Tienes {meta.shards} Esquirlas.
+            </small>
+            {hint && <p className="hint-msg" role="status">{hint}</p>}
           </div>
           <h3 className="fd">Objeto inicial</h3>
           {starters.length ? (

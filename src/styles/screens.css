@@ -264,3 +264,6 @@
 .dailybox{display:flex;flex-direction:column;gap:10px;padding:16px;margin-bottom:14px}
 .dailybox input{background:#0008;color:inherit;border:1px solid #fff4;border-radius:6px;padding:6px 10px;margin-left:8px}
 .dailyhist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.achlist{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.achlist li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line2);opacity:.75}
+.achlist li.got{opacity:1;border-color:var(--ok)}

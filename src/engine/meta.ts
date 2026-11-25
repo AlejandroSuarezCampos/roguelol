@@ -5,6 +5,8 @@ import { floorReached, type Expedition } from './expedition';
 import type { ChampionId } from './types';
 import { CONFIG } from './config';
 import { MAX_ASCENSION } from '../data/ascension';
+import { ACHIEVEMENTS } from '../data/achievements';
+import { applyRunToCampaign, campaignReady, recordOf, type Campaign } from './campaign';
 
 export interface MetaHistory {
   runs: number;
@@ -30,6 +32,12 @@ export interface MetaState {
   party: ChampionId[];
   bestiary: Record<string, { seen: number; defeated: number }>;
   history: MetaHistory;
+  /** Heridas, estrés y bloqueos que arrastra cada campeón (reglas de campaña). */
+  campaign: Campaign;
+  /** Ids de los logros conseguidos. */
+  achievements: string[];
+  /** Cartas y reliquias que se han tenido alguna vez (Archivo). */
+  seen: { cards: string[]; relics: string[] };
 }
 
 export const newMeta = (): MetaState => ({
@@ -40,6 +48,9 @@ export const newMeta = (): MetaState => ({
   party: [...DEFAULT_PARTY],
   bestiary: {},
   history: { runs: 0, victories: 0, defeats: 0, retreats: 0, bestFloor: 0, combatsWon: 0, deaths: 0 },
+  campaign: {},
+  achievements: [],
+  seen: { cards: [], relics: [] },
 });
 
 const M = CONFIG.meta;
@@ -55,9 +66,12 @@ export function shardsFor(e: Expedition): number {
   return Math.max(M.minShards, Math.round(base * mult));
 }
 
-/** Suma al progreso lo que dejó la expedición. Solo cuenta una vez por expedición (`e.recorded`). Devuelve las Esquirlas ganadas. */
-export function recordRun(meta: MetaState, e: Expedition): { shards: number } {
-  if (e.recorded || e.status === 'active') return { shards: 0 };
+/**
+ * Suma al progreso lo que dejó la expedición. Solo cuenta una vez por expedición (`e.recorded`). Devuelve las Esquirlas ganadas (incluidas
+ * las de los logros nuevos) y los logros conseguidos.
+ */
+export function recordRun(meta: MetaState, e: Expedition): { shards: number; achievements: string[] } {
+  if (e.recorded || e.status === 'active') return { shards: 0, achievements: [] };
   e.recorded = true;
   const shards = shardsFor(e);
   meta.shards += shards;
@@ -75,7 +89,21 @@ export function recordRun(meta: MetaState, e: Expedition): { shards: number } {
     b.seen += c.seen;
     b.defeated += c.defeated;
   }
-  return { shards };
+  if (!e.daily) applyRunToCampaign(meta.campaign, e);
+  const remember = (list: string[], ids: string[]) => {
+    for (const id of ids) if (!list.includes(id)) list.push(id);
+  };
+  remember(meta.seen.cards, e.deck.map((id) => id.replace('+', '')));
+  remember(meta.seen.relics, e.run.relics);
+  // Retirarse sin haber ganado ni un combate no da nada, tampoco logros (si no, se podrían sacar Esquirlas sin jugar).
+  const gained = shards === 0 ? [] : ACHIEVEMENTS.filter((a) => !meta.achievements.includes(a.id) && a.check(meta, e));
+  let bonus = 0;
+  for (const a of gained) {
+    meta.achievements.push(a.id);
+    bonus += a.shards;
+  }
+  meta.shards += bonus;
+  return { shards: shards + bonus, achievements: gained.map((a) => a.id) };
 }
 
 /** Compra un desbloqueo con Esquirlas. Lanza un error con el motivo si no se puede. */
@@ -111,12 +139,24 @@ export function setParty(meta: MetaState, party: ChampionId[]): void {
   if (!party.every((id) => CHAMPION_IDS.includes(id))) throw new Error('Campeón desconocido');
   const locked = party.find((id) => !championAvailable(meta, id));
   if (locked) throw new Error('Ese campeón aún está bloqueado');
+  const resting = party.find((id) => !campaignReady(meta.campaign, id));
+  if (resting) throw new Error('Ese campeón se recupera de su muerte: aún no puede salir');
   meta.party = [...party];
 }
 
 /** Lo que el progreso aporta a una expedición nueva: equipo, lo que sigue bloqueado y los objetos iniciales elegidos. */
 export function setupFor(meta: MetaState): RunSetup {
   const lockedOf = (kind: 'card' | 'relic') => UNLOCKS.filter((u) => u.kind === kind && !meta.unlocked.includes(u.id)).map((u) => u.ref);
-  const party = meta.party.length === PARTY_SIZE && meta.party.every((id) => championAvailable(meta, id)) ? meta.party : DEFAULT_PARTY;
-  return { locked: { cards: lockedOf('card'), relics: lockedOf('relic') }, starters: { ...meta.loadout }, party: [...party] };
+  const usable = (id: ChampionId) => championAvailable(meta, id) && campaignReady(meta.campaign, id);
+  let party = meta.party.length === PARTY_SIZE && meta.party.every(usable) ? meta.party : DEFAULT_PARTY.filter(usable);
+  // Si falta alguien (muerto hace poco), se completa con los primeros campeones que se puedan llevar; si ni así hay 4, la campaña
+  // cede y vuelven los que se recuperaban (sin equipo completo no se podría jugar).
+  for (const ok of [usable, (id: ChampionId) => championAvailable(meta, id)])
+    if (party.length < PARTY_SIZE) party = [...party, ...CHAMPION_IDS.filter((id) => ok(id) && !party.includes(id))].slice(0, PARTY_SIZE);
+  const campaign: NonNullable<RunSetup['campaign']> = {};
+  for (const id of party) {
+    const r = recordOf(meta.campaign, id);
+    if (r.wounds || r.stress) campaign[id] = { wounds: r.wounds, stress: r.stress };
+  }
+  return { locked: { cards: lockedOf('card'), relics: lockedOf('relic') }, starters: { ...meta.loadout }, party: [...party], campaign };
 }

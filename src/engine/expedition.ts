@@ -198,6 +198,15 @@ export function createExpedition(seed: number, ascension = 0, setup: RunSetup = 
     act: 0, actCleared: false, gear: emptyGear(), spentGear: [], inventory: [], inCombat: false,
     wounds: Object.fromEntries(CHAMPION_IDS.map((id) => [id, 0])) as Record<ChampionId, number>, restUsed: false, stoked: false, shop: null, chest: null, removals: 0, seenEvents: [], stats: { combats: 0, elites: 0 },
   };
+  // Reglas de campaña: heridas y estrés que arrastra cada campeón de expediciones anteriores.
+  for (const c of champions) {
+    const carried = setup.campaign?.[c.id];
+    if (!carried) continue;
+    e.wounds[c.id] = Math.min(F.wound.cap, carried.wounds);
+    c.stress = Math.max(c.stress, Math.min(99, carried.stress));
+    syncMaxHp(e, c);
+    c.hp = c.maxHp;
+  }
   // Objetos iniciales elegidos en el menú: se equipan en el primer hueco (y suben la vida si dan vida).
   for (const [id, gearId] of Object.entries(setup.starters) as [ChampionId, string][]) {
     if (!GEAR[gearId]?.starter) throw new Error(`No es un objeto inicial: ${gearId}`);

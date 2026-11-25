@@ -2,10 +2,11 @@ import { MAX_ASCENSION } from '../data/ascension';
 import { CHAMPION_IDS } from '../data/champions';
 import { GEAR } from '../data/gear';
 import { UNLOCK_BY_ID } from '../data/unlocks';
+import { ACHIEVEMENT_BY_ID } from '../data/achievements';
 import { newMeta, type MetaState } from '../engine/meta';
 import type { StorageLike } from './saveManager';
 
-export const META_VERSION = 3;
+export const META_VERSION = 4;
 export const META_KEY = 'shattered-runeterra:meta';
 export const META_CORRUPT_KEY = 'shattered-runeterra:meta.corrupt';
 
@@ -19,6 +20,10 @@ function problem(m: any): string | null {
   if (!isObj(m.loadout) || !Object.entries(m.loadout).every(([c, g]) => CHAMPION_IDS.includes(c as never) && typeof g === 'string' && GEAR[g]?.starter && m.unlocked.includes(`starter:${g}`)))
     return 'objetos iniciales';
   if (!Array.isArray(m.party) || m.party.length !== 4 || !m.party.every((id: unknown) => CHAMPION_IDS.includes(id as never)) || new Set(m.party).size !== 4) return 'equipo';
+  if (!isObj(m.campaign) || !Object.entries(m.campaign).every(([id, r]: [string, any]) => CHAMPION_IDS.includes(id as never) && isObj(r) && isNum(r.wounds) && isNum(r.stress) && isNum(r.lockedRuns)))
+    return 'campaña';
+  if (!Array.isArray(m.achievements) || !m.achievements.every((id: unknown) => typeof id === 'string' && id in ACHIEVEMENT_BY_ID)) return 'logros';
+  if (!isObj(m.seen) || !Array.isArray(m.seen.cards) || !Array.isArray(m.seen.relics)) return 'archivo';
   if (!isObj(m.bestiary) || !Object.values(m.bestiary).every((b: any) => isObj(b) && isNum(b.seen) && isNum(b.defeated))) return 'bestiario';
   const keys = ['runs', 'victories', 'defeats', 'retreats', 'bestFloor', 'combatsWon', 'deaths'];
   if (!isObj(m.history) || !keys.every((k) => isNum(m.history[k]))) return 'historial';
@@ -59,7 +64,9 @@ export function createMetaManager(storage: StorageLike | null) {
         data = JSON.parse(raw);
         if (isObj(data) && data.version === 1 && isObj(data.meta)) data = { version: 2, meta: migrateV1(data.meta) };
         // v2 → v3: se añade el equipo elegido (por defecto, el de siempre).
-        if (isObj(data) && data.version === 2 && isObj(data.meta)) data = { version: META_VERSION, meta: { ...data.meta, party: data.meta.party ?? ['leona', 'yasuo', 'lux', 'soraka'] } };
+        if (isObj(data) && data.version === 2 && isObj(data.meta)) data = { version: 3, meta: { ...data.meta, party: data.meta.party ?? ['leona', 'yasuo', 'lux', 'soraka'] } };
+        // v3 → v4: campaña, logros y Archivo de cartas y reliquias vistas, todo vacío.
+        if (isObj(data) && data.version === 3 && isObj(data.meta)) data = { version: META_VERSION, meta: { ...data.meta, campaign: {}, achievements: [], seen: { cards: [], relics: [] } } };
         if (!isObj(data) || data.version !== META_VERSION) why = `versión ${isObj(data) ? data.version : '?'} no soportada`;
         else why = problem(data.meta);
       } catch {

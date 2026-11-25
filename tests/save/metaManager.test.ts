@@ -90,6 +90,19 @@ describe('guardado del progreso permanente', () => {
     expect(r.meta.party).toEqual(['leona', 'yasuo', 'lux', 'soraka']);
   });
 
+  it('un progreso de la versión 3 se migra con la campaña, los logros y el Archivo vacíos', () => {
+    const store = memory();
+    const old = newMeta() as any;
+    delete old.campaign;
+    delete old.achievements;
+    delete old.seen;
+    old.shards = 12;
+    store.setItem(META_KEY, JSON.stringify({ version: 3, meta: old }));
+    const r = createMetaManager(store).load();
+    expect(r.corrupt).toBeNull();
+    expect(r.meta).toMatchObject({ shards: 12, campaign: {}, achievements: [], seen: { cards: [], relics: [] } });
+  });
+
   it('sin almacenamiento, o con uno que falla, nada lanza', () => {
     const none = createMetaManager(null);
     expect(() => none.save(newMeta())).not.toThrow();

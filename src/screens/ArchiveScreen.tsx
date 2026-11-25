@@ -6,14 +6,20 @@ import { Portrait } from '../components/Portrait';
 import { ENEMY_ART, ENEMY_COLOR } from '../data/art';
 import { CHAMPIONS, CHAMPION_IDS, CRISIS } from '../data/champions';
 import { ENEMIES } from '../data/enemies';
+import { ACHIEVEMENTS } from '../data/achievements';
+import { CARD_LIST } from '../data/cards';
+import { RELIC_LIST, RELIC_RARITY_LABEL } from '../data/relics';
 import { CRISIS_INFO } from '../data/glossary';
 import type { Intent } from '../engine/types';
 import { game, useGame } from '../state/gameStore';
 
-type Tab = 'champions' | 'bestiary' | 'history';
+type Tab = 'champions' | 'bestiary' | 'achievements' | 'cards' | 'relics' | 'history';
 const TABS: { id: Tab; label: string }[] = [
   { id: 'champions', label: 'Campeones' },
   { id: 'bestiary', label: 'Bestiario' },
+  { id: 'achievements', label: 'Logros' },
+  { id: 'cards', label: 'Cartas' },
+  { id: 'relics', label: 'Reliquias' },
   { id: 'history', label: 'Historial' },
 ];
 
@@ -92,6 +98,50 @@ export function ArchiveScreen() {
               );
             })}
           </div>
+        )}
+        {tab === 'achievements' && (
+          <section className="panel">
+            <p className="sub">
+              {meta.achievements.length} de {ACHIEVEMENTS.length} logros. Cada uno da Esquirlas la primera vez.
+            </p>
+            <ul className="achlist">
+              {ACHIEVEMENTS.map((a) => {
+                const got = meta.achievements.includes(a.id);
+                return (
+                  <li key={a.id} className={got ? 'got' : ''} aria-label={`${a.name}: ${got ? 'conseguido' : 'pendiente'}. ${a.text}`}>
+                    <Icon name={got ? 'check' : 'relic'} /> <b>{a.name}</b> <span className="sub">{a.text}</span> <span className={`tag ${got ? 'ok' : 'gold'}`}>{got ? 'Conseguido' : `+${a.shards} Esquirlas`}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+        {tab === 'cards' && (
+          <section className="panel">
+            <p className="sub">
+              Has tenido {meta.seen.cards.length} de {CARD_LIST.length} cartas en algún mazo. Las que no, salen como «???».
+            </p>
+            <ul className="pilelist cols">
+              {CARD_LIST.filter((c) => meta.seen.cards.includes(c.id)).map((c) => (
+                <li key={c.id}>
+                  <b>{c.name}</b> <small>{CHAMPIONS[c.owner].name} · coste {c.cost} · {c.text}</small>
+                </li>
+              ))}
+              {CARD_LIST.length > meta.seen.cards.length && <li className="sub">??? ×{CARD_LIST.length - meta.seen.cards.length}</li>}
+            </ul>
+          </section>
+        )}
+        {tab === 'relics' && (
+          <section className="panel">
+            <p className="sub">
+              Has tenido {meta.seen.relics.length} de {RELIC_LIST.length} reliquias.
+            </p>
+            <ul className="pilelist">
+              {RELIC_LIST.map((r) => (
+                <li key={r.id}>{meta.seen.relics.includes(r.id) ? (<><b>{r.name}</b> <small>{RELIC_RARITY_LABEL[r.rarity]} · {r.text}</small></>) : <span className="sub">???</span>}</li>
+              ))}
+            </ul>
+          </section>
         )}
         {tab === 'history' && (
           <section className="panel">

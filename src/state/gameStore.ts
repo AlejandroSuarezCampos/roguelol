@@ -15,6 +15,7 @@ import { usePotion as engineUsePotion, usePotionOnMap } from '../engine/potions'
 import { reorder } from '../engine/run';
 import { buyCard as engineBuyCard, buyPotion as engineBuyPotion, buyRelic as engineBuyRelic, openShop, removeCard as engineRemoveCard } from '../engine/shop';
 import type { ChampionId, CombatState, Pos } from '../engine/types';
+import { treatInSanatorium } from '../engine/campaign';
 import { buyUnlock as engineBuyUnlock, newMeta, recordRun, setParty as engineSetParty, setStarter as engineSetStarter, setupFor, type MetaState } from '../engine/meta';
 import { createMetaManager, type MetaManager } from '../save/metaManager';
 import { createDailyManager, recordDaily, type DailyManager, type DailyRecords } from '../save/dailyManager';
@@ -46,6 +47,8 @@ export interface GameState {
   meta: MetaState;
   /** Esquirlas ganadas por la expedición que acaba de terminar (null si no procede). */
   lastShards: number | null;
+  /** Logros conseguidos al terminar la última expedición. */
+  lastAchievements: string[];
   /** Resultados de los retos diarios y de semilla propia. */
   daily: DailyRecords;
   /** Puntuación del reto que acaba de terminar (null si la expedición no era un reto). */
@@ -73,7 +76,7 @@ const snapshot = (s: CombatState): Snap => new Map(s.units.map((u) => [u.id, { h
 
 const initial = (meta: MetaState, daily: DailyRecords, saved: SaveSummary | null = null, notice: string | null = null): GameState => ({
   screen: 'menu', expedition: null, combat: null, combatKind: null, rewards: null, cardClaimed: false, potionClaimed: false, gearClaimed: false, bossRelicClaimed: false,
-  meta, daily, lastShards: null, lastDaily: null, saved, notice, event: null, eventOutcome: null, selectedUid: null, selectedPotion: null, hint: null, fx: [], activeRelics: [],
+  meta, daily, lastShards: null, lastAchievements: [], lastDaily: null, saved, notice, event: null, eventOutcome: null, selectedUid: null, selectedPotion: null, hint: null, fx: [], activeRelics: [],
 });
 
 export function createGameStore(opts: { save?: SaveManager; meta?: MetaManager; daily?: DailyManager } = {}) {
@@ -128,7 +131,8 @@ export function createGameStore(opts: { save?: SaveManager; meta?: MetaManager; 
         dailyStore?.save(dailyRecords);
         state = { ...state, lastDaily: { score, best: dailyRecords[d.key].best, won } };
       }
-      state = { ...state, lastShards: recordRun(meta, ex).shards };
+      const rec = recordRun(meta, ex);
+      state = { ...state, lastShards: rec.shards, lastAchievements: rec.achievements };
       metaStore?.save(meta);
     }
     listeners.forEach((l) => l());
@@ -288,6 +292,16 @@ export function createGameStore(opts: { save?: SaveManager; meta?: MetaManager; 
     setStarter(champion: ChampionId, gearId: string | null) {
       try {
         engineSetStarter(meta, champion, gearId);
+        metaStore?.save(meta);
+        emit({ hint: null });
+      } catch (err) {
+        fail((err as Error).message);
+      }
+    },
+    /** Sanatorio del menú: cura una herida o quita estrés a un campeón por Esquirlas. */
+    treatChampion(id: ChampionId, what: 'wound' | 'stress') {
+      try {
+        meta.shards = treatInSanatorium(meta.campaign, meta.shards, id, what);
         metaStore?.save(meta);
         emit({ hint: null });
       } catch (err) {
