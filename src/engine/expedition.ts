@@ -2,7 +2,7 @@ import { CARD_LIST, CARDS, STARTER_DECK, baseCardId, deckCardDef, isUpgradedId, 
 import { GEAR, GEAR_LIST } from '../data/gear';
 import { ascensionMods, type AscensionMods } from '../data/ascension';
 import { CHAMPION_IDS, CHAMPIONS, CRISIS, DEFAULT_PARTY, PARTY_SIZE } from '../data/champions';
-import { BASE_GOLD, ENCOUNTERS, ENEMIES, type EncounterKind } from '../data/enemies';
+import { ACT_ENCOUNTERS, BASE_GOLD, BOSS_ENCOUNTERS, ENEMIES, type EncounterKind } from '../data/enemies';
 import { alliesAfter, startCombat } from './combat';
 import { CONFIG } from './config';
 import { emptyGear, equip, finalStatsFor, freeSlot, syncMaxHp, type ChampionGear } from './gear';
@@ -251,7 +251,8 @@ export const encounterKind = (type: NodeType): EncounterKind | null =>
 export function combatFromExpedition(e: Expedition, kind: EncounterKind): CombatState {
   const { run } = e;
   e.inCombat = true;
-  const encounter = kind === 'boss' ? ENCOUNTERS.boss[Math.min(e.act, ENCOUNTERS.boss.length - 1)] : run.rng.pick(ENCOUNTERS[kind]);
+  const act = Math.min(e.act, ACT_ENCOUNTERS.length - 1);
+  const encounter = kind === 'boss' ? BOSS_ENCOUNTERS[Math.min(e.act, BOSS_ENCOUNTERS.length - 1)] : run.rng.pick(ACT_ENCOUNTERS[act][kind]);
   const actHp = F.actScaling.hp[e.act] ?? 1;
   const actAttack = F.actScaling.attack[e.act] ?? 1;
   const diff = modsOf(e);
