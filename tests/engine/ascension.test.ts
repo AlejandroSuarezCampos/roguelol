@@ -231,7 +231,7 @@ describe('cartas de campeones muertos', () => {
       for (const c of openShop(e).cards) expect(['lux', 'soraka']).not.toContain(CARDS[c.defId].owner);
       e.run.gold = 500;
       for (const ev of EVENTS) for (let i = 0; i < ev.choices.length; i++) resolveChoice(e, ev, i);
-      expect(e.deck.every((id) => !['lux', 'soraka'].includes(CARDS[id].owner))).toBe(true);
+      expect(e.deck.every((id) => !['lux', 'soraka'].includes(CARDS[id.replace('+', '')].owner))).toBe(true);
     }
   });
 

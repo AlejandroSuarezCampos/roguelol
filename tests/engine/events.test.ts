@@ -148,8 +148,8 @@ import { RELIC_LIST } from '../../src/data/relics';
 import { maxHpFor } from '../../src/engine/gear';
 
 describe('santuarios', () => {
-  it('hay 3, con 3 opciones y una salida sin coste, y todas se pueden resolver', () => {
-    expect(SHRINES).toHaveLength(3);
+  it('hay al menos 8, con 3 opciones y una salida sin coste, y todas se pueden resolver', () => {
+    expect(SHRINES.length).toBeGreaterThanOrEqual(8);
     for (const x of SHRINES) {
       expect(x.choices).toHaveLength(3);
       expect(x.choices.some((c) => c.effects.length === 0)).toBe(true);
@@ -204,5 +204,32 @@ describe('santuarios', () => {
     resolveChoice(e, SHRINES[0], 1);
     expect(e.bonusHp).toBe(4);
     expect(createExpedition(6).bonusHp).toBe(0);
+  });
+});
+
+describe('contenido de eventos', () => {
+  it('hay al menos 20 eventos y 8 santuarios, con ids únicos y tres opciones cada uno', async () => {
+    const { EVENTS, SHRINES } = await import('../../src/data/events');
+    expect(EVENTS.length).toBeGreaterThanOrEqual(20);
+    expect(SHRINES.length).toBeGreaterThanOrEqual(8);
+    const all = [...EVENTS, ...SHRINES];
+    expect(new Set(all.map((x) => x.id)).size).toBe(all.length);
+    for (const x of all) expect(x.choices, x.id).toHaveLength(3);
+  });
+
+  it('mejorar al azar mejora cartas que no lo estaban y conseguir un objeto lo manda al inventario', async () => {
+    const { EVENTS, SHRINES } = await import('../../src/data/events');
+    const { GEAR } = await import('../../src/data/gear');
+    const smith = EVENTS.find((x) => x.id === 'blacksmith')!;
+    const e = createExpedition(4);
+    e.run.gold = 100;
+    resolveChoice(e, smith, 0);
+    expect(e.deck.filter((id) => id.endsWith('+'))).toHaveLength(2);
+    expect(e.run.gold).toBe(55);
+    const sun = SHRINES.find((x) => x.id === 'shrine_ascension')!;
+    e.run.gold = 100;
+    resolveChoice(e, sun, 1);
+    expect(e.inventory).toHaveLength(1);
+    expect(GEAR[e.inventory[0]].rarity).toBe('legendary');
   });
 });

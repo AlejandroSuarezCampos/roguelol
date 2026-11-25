@@ -1,7 +1,9 @@
 import { CARDS } from '../data/cards';
 import { EVENTS, SHRINES, type EventChoice, type EventDef, type EventEffect } from '../data/events';
 import { CONFIG } from './config';
-import { cardPool, claimPotion, relicPool, type Expedition } from './expedition';
+import { GEAR } from '../data/gear';
+import { baseCardId, isUpgradedId, upgradedId } from '../data/cards';
+import { cardPool, claimPotion, pickGear, relicPool, type Expedition } from './expedition';
 import { syncMaxHp } from './gear';
 import { POTIONS } from './potions';
 import type { PotionId } from './types';
@@ -88,6 +90,24 @@ function apply(e: Expedition, fx: EventEffect, lines: string[]): void {
         if (!c.downed) c.hp += fx.amount;
       }
       lines.push(`+${fx.amount} de vida máxima permanente a todos`);
+      break;
+    }
+    case 'upgradeRandom': {
+      const idx = e.deck.map((id, i) => ({ id, i })).filter(({ id }) => !isUpgradedId(id) && CARDS[baseCardId(id)]?.upgrade);
+      const picks = run.rng.shuffle(idx).slice(0, fx.count);
+      for (const { i } of picks) e.deck[i] = upgradedId(e.deck[i]);
+      lines.push(picks.length ? `Cartas mejoradas: ${picks.map(({ id }) => CARDS[baseCardId(id)].name).join(', ')}` : 'No queda ninguna carta que mejorar');
+      break;
+    }
+    case 'gear': {
+      const weights = { common: 0, rare: 0, legendary: 0, [fx.rarity]: 1 };
+      const [id] = pickGear(run.rng, weights, 1);
+      if (!id) {
+        lines.push('No hay ningún objeto que dar');
+        break;
+      }
+      e.inventory.push(id);
+      lines.push(`Nuevo objeto: ${GEAR[id].name} (al inventario)`);
       break;
     }
     case 'wound': {
