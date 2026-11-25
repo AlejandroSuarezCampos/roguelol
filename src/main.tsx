@@ -7,6 +7,7 @@ import { game } from './state/gameStore';
 import { applySettings, loadSettings } from './state/settings';
 import { IMG } from './ui/images';
 import { installTips } from './ui/tips';
+import { configureAudio } from './audio/audio';
 import './styles/index.css';
 
 document.documentElement.style.setProperty('--menu-bg', `url(${IMG.menuBg})`);
@@ -15,6 +16,7 @@ document.documentElement.style.setProperty('--camp-bg', `url(${IMG.camp})`);
 document.documentElement.style.setProperty('--shop-bg', `url(${IMG.shop})`);
 
 applySettings(loadSettings());
+configureAudio(loadSettings());
 // Marca la página cuando todas las pantallas están descargadas (las pruebas e2e lo esperan antes de empezar).
 void screensReady().then(() => (document.documentElement.dataset.ready = '1'));
 installTips();

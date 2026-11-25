@@ -40,6 +40,8 @@ Plan original de la fase:
 
 ## Fase 2 — Contenido de la versión final (3–4 semanas)
 
+**Estado (2026-11-25): hecha.** 170 campeones (Brand, Swain y Heimerdinger añadidos; Locke, Yunara y Zaahen, del catálogo 16.23.1, quedan fuera porque su kit es posterior a lo que se puede diseñar con fidelidad), 26 enemigos con encuentros y 3–4 élites propias por acto (incluidos los dragones de hextech y químtech con el icono genérico de dragón), 20 eventos, 8 santuarios, 35 reliquias (12 runas del LoL y 2 de jefe nuevas), 60 objetos (todos los `itemId` comprobados con `npm run import:lol`). El bot pasa de ≈17 % a ≈20 % en A0.
+
 Meta propuesta (a confirmar con el usuario):
 | Elemento | Hoy | Objetivo |
 |---|---|---|
@@ -54,17 +56,21 @@ Orden: campeones y sus cartas (con tests de datos y de balance por campeón) →
 
 ## Fase 3 — Metaprogresión y reglas de campaña (2 semanas)
 
+**Estado (2026-11-25): hecha.** Reglas de campaña elegidas por el usuario: las heridas graves y la mitad del estrés se arrastran a la siguiente expedición; quien no sale descansa (−1 herida, −25 de estrés); sanatorio en Equipo del menú (25 Esquirlas por herida, 15 por −20 de estrés); quien muere para siempre no puede salir en 2 expediciones (si no quedan 4 campeones disponibles, la campaña cede). 16 logros que dan Esquirlas una vez (no se consiguen retirándose sin jugar). Archivo con pestañas de logros, cartas y reliquias vistas. Progreso permanente v4 (`engine/campaign.ts`, `data/achievements.ts`). Los desafíos diarios no tocan la campaña.
+
 - Estado de campeones y heridas entre expediciones (spec §14, «reglas de campaña»): ronda previa de preguntas al usuario, que el spec original exige para esta fase.
 - Logros y Archivo ampliado (bestiario, cartas vistas, reliquias vistas).
 - ✅ **Hecho** — Desafíos diarios (sí): semilla derivada de la fecha, un campeón/modificador fijo por día, resultado guardado en local; más pantalla de semilla personalizada. El motor ya es determinista. Sin multijugador ni ranking en línea. Implementado: `engine/daily.ts` (equipo de 4, Ascensión 0–4 y modificador salen de la clave `YYYY-MM-DD` o `seed:texto`), `save/dailyManager.ts` (mejor puntuación, intentos, racha, historial de 80 entradas, incluido en la copia de seguridad), pantalla «Desafío diario» y preparación con equipo/Ascensión fijos. Las Esquirlas se ganan igual; un reto no sube la Ascensión máxima.
 
 ## Fase 4 — Presentación visual (2 semanas)
 
+**Estado (2026-11-25): hecha.** Fondo de combate pintado por acto (`design/tools/paint_battles.py` → `design/assets/battle/`), embestida de quien ataca (cartas de ataque y enemigos que atacan). Ya existían el daño flotante, la sacudida al recibir daño y la transición entre pantallas; comerciante, evento, descanso y tesoro ya tenían su escena.
+
 - Fondo de combate por acto, animaciones de ataque, daño flotante, transiciones entre pantallas, escenas de comerciante/evento (alinear con `design/`).
 
 ## Fase 5 — Accesibilidad y móvil (1–2 semanas)
 
-**Estado (2026-10-23):** hecha la parte técnica; falta la prueba con dispositivos y lector de pantalla reales.
+**Estado (2026-11-25):** hecha la parte técnica, incluidos los pendientes: ayudas emergentes al tocar y con el teclado (`ui/tips.ts`) y cartas de la mano legibles en móvil (≥11 px; el combate en móvil se desplaza en vertical). Falta solo la prueba con dispositivos y lector de pantalla reales.
 - ✅ Móvil vertical: combate con enemigos arriba y equipo debajo, controles en dos filas, mano con scroll horizontal, barra superior en dos filas, objetivos táctiles ≥44 px. Pantallas bajas (móvil apaisado o 360×640): el combate se desplaza en vertical. Se corrigieron dos causas de recorte: columnas de rejilla `1fr` que crecían con su contenido (ahora `minmax(0,1fr)`) y una colisión de clase `.hand` entre la mano y la carta.
 - ✅ `tests/e2e/mobile.mjs`: recorre menú, preparación, mapa, 8 tipos de nodo, equipo, campeones, desbloqueos y archivo, y falla si hay botones fuera de pantalla o desbordamiento (probado a 390×844, 360×640, 412×915 y 768×1024).
 - ✅ Teclado: `tests/e2e/keyboard.mjs` juega 6 turnos de combate solo con teclado (atajos 1–5, Tab hasta el objetivo, Intro, E).
@@ -80,12 +86,16 @@ Plan original de la fase:
 
 ## Fase 6 — Rendimiento y cierre técnico (1 semana)
 
+**Estado (2026-11-25): hecha.** Pantallas en trozos aparte que se descargan en segundo plano al arrancar (el código inicial pasa de 1,24 MB a 78 kB; las cartas van en su propio trozo de 762 kB, 87 kB comprimido); presupuesto en `npm run check:bundle`; integración continua en GitHub Actions (tipos, tests, build, presupuesto y e2e en Chromium); «Copiar diagnóstico» cuando una pantalla falla (`app/ErrorBoundary.tsx`). Las pruebas e2e funcionan con cualquier Chromium (`CHROMIUM_PATH`).
+
 - Rendimiento: división de código por pantalla, carga diferida del arte, presupuesto de bundle.
 - CI con tests + typecheck + build + e2e en cada push a `main`. Despliegue estático opcional (uso personal).
 - Botón «copiar diagnóstico» para errores.
 - Arte: se mantiene enlazado de Riot con crédito (uso personal; si algún día se publica, se sustituye).
 
 ## Fase 7 — Audio y tutorial (lo último, 2 semanas)
+
+**Estado (2026-11-25): hecha.** Audio generado con Web Audio (`src/audio/`): música ambiental por zona (menú, cada acto, descanso) y efectos de golpe, bloqueo, curación, estrés, oro, victoria y derrota; silencio y volúmenes de música y efectos en el menú, guardados en el navegador. Sin archivos de audio, así que no hay licencias ni créditos que añadir. Tutorial de la primera expedición (`data/tutorial.ts`, 8 pasos: posiciones, Presagio, mapa y Niebla, energía, intenciones, intercambio y estrés, botín, descanso) con «Saltar tutorial», «Repetir tutorial» en el menú y glosario in-game.
 
 - Audio: música por acto y efectos; mute/volumen persistentes; fuentes con licencia libre y créditos.
 - Tutorial interactivo de la primera expedición (posiciones, intercambio, estrés, Presagio), enlazado con el glosario in-game.

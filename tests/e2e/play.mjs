@@ -13,6 +13,8 @@ export async function open(out, w = 1600, h = 900) {
   const executablePath = process.env.CHROMIUM_PATH ?? (existsSync(cloud) ? cloud : undefined);
   const browser = await chromium.launch({ executablePath, args: ['--no-sandbox'] });
   const page = await browser.newPage({ viewport: { width: w, height: h } });
+  // El tutorial se da por visto (si no, su aviso tapa botones); con E2E_TUTORIAL=1 se deja activo.
+  if (!process.env.E2E_TUTORIAL) await page.addInitScript(() => { if (!localStorage.getItem('shattered-runeterra:settings')) localStorage.setItem('shattered-runeterra:settings', JSON.stringify({ tutorial: 999 })); });
   const errors = [];
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   page.on('pageerror', (e) => errors.push(String(e)));

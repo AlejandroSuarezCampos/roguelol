@@ -55,7 +55,7 @@ describe('menú y preparación', () => {
     await user.click(screen.getByLabelText('Reducir movimiento'));
     await user.click(screen.getByLabelText('Alto contraste'));
     expect(document.body).toHaveClass('calm', 'hc');
-    expect(JSON.parse(localStorage.getItem('shattered-runeterra:settings')!)).toEqual({ calm: true, contrast: true });
+    expect(JSON.parse(localStorage.getItem('shattered-runeterra:settings')!)).toMatchObject({ calm: true, contrast: true });
     await user.click(screen.getByLabelText('Reducir movimiento'));
     await user.click(screen.getByLabelText('Alto contraste'));
     expect(document.body).not.toHaveClass('calm');

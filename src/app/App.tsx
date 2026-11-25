@@ -1,6 +1,8 @@
 import { MainMenuScreen } from '../screens/MainMenuScreen';
 import { lazy, Suspense, type ComponentType } from 'react';
 import { useGame } from '../state/gameStore';
+import { AudioDirector } from '../audio/AudioDirector';
+import { Coach } from '../components/Coach';
 
 /**
  * Pantallas en trozos aparte: el menú va en el paquete inicial y el resto se descarga en segundo plano nada más arrancar. Mientras no ha
@@ -9,9 +11,10 @@ import { useGame } from '../state/gameStore';
 const pending: Promise<unknown>[] = [];
 function screen(load: () => Promise<Record<string, ComponentType>>, name: string): ComponentType {
   let ready: ComponentType | null = null;
-  const p = load().then((m) => (ready = m[name]));
+  // Descarga anticipada: si falla (red cortada), no rompe nada; al entrar en la pantalla se vuelve a intentar.
+  const p = load().then((m) => (ready = m[name])).catch(() => null);
   pending.push(p);
-  const Lazy = lazy(() => p.then(() => ({ default: ready! })));
+  const Lazy = lazy(() => (ready ? Promise.resolve({ default: ready }) : load().then((m) => ({ default: (ready = m[name]) }))));
   return function Screen() {
     const C = ready ?? Lazy;
     return <C />;
@@ -39,6 +42,7 @@ export function App() {
   const { screen } = useGame();
   return (
     <main className="app">
+      <AudioDirector />
       <Suspense fallback={<p className="sub loading" role="status">Cargando…</p>}>
       {screen === 'menu' && <MainMenuScreen />}
       {screen === 'prep' && <PartySetupScreen />}
@@ -56,6 +60,7 @@ export function App() {
       {screen === 'roster' && <RosterScreen />}
       {screen === 'daily' && <DailyScreen />}
       </Suspense>
+      <Coach />
     </main>
   );
 }

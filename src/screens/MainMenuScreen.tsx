@@ -4,6 +4,8 @@ import { Icon } from '../components/Icon';
 import { exportBackup, importBackup } from '../save/backup';
 import { appStorage, game, useGame } from '../state/gameStore';
 import { applySettings, loadSettings, saveSettings, type Settings } from '../state/settings';
+import { configureAudio } from '../audio/audio';
+import { Glossary } from '../components/Coach';
 
 const SECTIONS = [
   { screen: 'roster', icon: 'team', name: 'Equipo', text: 'Campeones, cartas y objeto inicial' },
@@ -60,16 +62,34 @@ function SettingsPanel() {
     setS(next);
     saveSettings(next);
     applySettings(next);
+    configureAudio(next);
   };
+  const [glossary, setGlossary] = useState(false);
   return (
     <fieldset className="settings">
-      <legend className="sr">Accesibilidad</legend>
+      <legend className="sr">Accesibilidad, sonido y ayuda</legend>
       <label>
         <input type="checkbox" checked={s.calm} onChange={(ev) => set({ calm: ev.target.checked })} /> Reducir movimiento
       </label>
       <label>
         <input type="checkbox" checked={s.contrast} onChange={(ev) => set({ contrast: ev.target.checked })} /> Alto contraste
       </label>
+      <label>
+        <input type="checkbox" checked={s.muted} onChange={(ev) => set({ muted: ev.target.checked })} /> Silenciar
+      </label>
+      <label>
+        Música <input type="range" min={0} max={1} step={0.1} value={s.music} disabled={s.muted} onChange={(ev) => set({ music: Number(ev.target.value) })} aria-label="Volumen de la música" />
+      </label>
+      <label>
+        Efectos <input type="range" min={0} max={1} step={0.1} value={s.sfx} disabled={s.muted} onChange={(ev) => set({ sfx: Number(ev.target.value) })} aria-label="Volumen de los efectos" />
+      </label>
+      <button className="btn sm" onClick={() => set({ tutorial: 0 })} disabled={s.tutorial === 0}>
+        {s.tutorial === 0 ? 'Tutorial activado' : 'Repetir tutorial'}
+      </button>
+      <button className="btn sm" onClick={() => setGlossary(true)}>
+        Glosario
+      </button>
+      {glossary && <Glossary onClose={() => setGlossary(false)} />}
     </fieldset>
   );
 }

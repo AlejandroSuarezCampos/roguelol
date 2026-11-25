@@ -14,15 +14,16 @@ describe('preferencias', () => {
   });
   it('ida y vuelta', () => {
     const m = memory();
-    saveSettings({ calm: true, contrast: true }, m);
-    expect(loadSettings(m)).toEqual({ calm: true, contrast: true });
+    const s = { calm: true, contrast: true, muted: true, music: 0.2, sfx: 1, tutorial: 3 };
+    saveSettings(s, m);
+    expect(loadSettings(m)).toEqual(s);
   });
   it('datos dañados o de otro tipo no rompen: se vuelve a los valores por defecto', () => {
     const m = memory();
     m.setItem(SETTINGS_KEY, '{{');
     expect(loadSettings(m)).toEqual(DEFAULT_SETTINGS);
-    m.setItem(SETTINGS_KEY, JSON.stringify({ calm: 'sí', contrast: 1 }));
-    expect(loadSettings(m)).toEqual(DEFAULT_SETTINGS);
+    m.setItem(SETTINGS_KEY, JSON.stringify({ calm: 'sí', contrast: 1, music: 7, sfx: 'alto', tutorial: -2 }));
+    expect(loadSettings(m)).toEqual({ ...DEFAULT_SETTINGS, music: 1 });
   });
   it('sin almacenamiento, o con uno que lanza, no falla', () => {
     expect(loadSettings(null)).toEqual(DEFAULT_SETTINGS);
@@ -32,7 +33,7 @@ describe('preferencias', () => {
     expect(() => saveSettings(DEFAULT_SETTINGS, bad)).not.toThrow();
   });
   it('aplicar pone y quita las clases del body', () => {
-    applySettings({ calm: true, contrast: true });
+    applySettings({ ...DEFAULT_SETTINGS, calm: true, contrast: true });
     expect(document.body.classList.contains('calm') && document.body.classList.contains('hc')).toBe(true);
     applySettings(DEFAULT_SETTINGS);
     expect(document.body.classList.contains('calm') || document.body.classList.contains('hc')).toBe(false);

@@ -269,3 +269,12 @@
 .achlist li.got{opacity:1;border-color:var(--ok)}
 .errorscreen{max-width:760px;margin:40px auto;gap:14px}
 .diag{white-space:pre-wrap;font-size:11px;color:var(--ink2);background:rgba(0,0,0,.4);padding:10px;max-height:40vh;overflow:auto}
+/* tutorial y glosario */
+.coach{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:70;width:min(420px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;border-color:var(--magic)}
+.coach h2{font-size:15px;display:flex;align-items:center;gap:8px;margin:0}.coach h2 small{margin-left:auto}
+.coach p{margin:0;font-size:13.5px;line-height:1.45}
+.glossary{max-width:min(720px,94vw)!important;max-height:84vh;overflow:auto;align-items:stretch!important}
+.glossary h3{margin-top:6px}
+.glossary .gl{display:grid;grid-template-columns:minmax(110px,30%) 1fr;gap:4px 12px;padding:4px 0;border-bottom:1px solid var(--line2)}
+.glossary dt{font-weight:700;color:var(--gold-hi)}.glossary dd{margin:0;color:var(--ink2);font-size:13px}
+.settings input[type=range]{width:110px;vertical-align:middle}

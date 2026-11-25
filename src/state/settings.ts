@@ -8,16 +8,34 @@ export interface Settings {
   calm: boolean;
   /** Más contraste en textos y bordes. */
   contrast: boolean;
+  /** Sonido apagado. */
+  muted: boolean;
+  /** Volumen de la música y de los efectos (0–1). */
+  music: number;
+  sfx: number;
+  /** Siguiente paso del tutorial de la primera expedición (`TUTORIAL_DONE` = terminado o saltado). */
+  tutorial: number;
 }
 
-export const DEFAULT_SETTINGS: Settings = { calm: false, contrast: false };
+export const TUTORIAL_DONE = 999;
+export const DEFAULT_SETTINGS: Settings = { calm: false, contrast: false, muted: false, music: 0.5, sfx: 0.7, tutorial: 0 };
+
+const vol = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : d);
 
 export function loadSettings(storage: StorageLike | null = browserStorage()): Settings {
   try {
     const raw = storage?.getItem(SETTINGS_KEY);
     if (!raw) return { ...DEFAULT_SETTINGS };
     const d = JSON.parse(raw);
-    return { calm: d?.calm === true, contrast: d?.contrast === true };
+    const D = DEFAULT_SETTINGS;
+    return {
+      calm: d?.calm === true,
+      contrast: d?.contrast === true,
+      muted: d?.muted === true,
+      music: vol(d?.music, D.music),
+      sfx: vol(d?.sfx, D.sfx),
+      tutorial: Number.isInteger(d?.tutorial) && d.tutorial >= 0 ? d.tutorial : D.tutorial,
+    };
   } catch {
     return { ...DEFAULT_SETTINGS };
   }

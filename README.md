@@ -23,8 +23,13 @@ Rebanada jugable sobre el motor real: Menú → Preparación → Mapa → {Comba
     npm run dev        # http://localhost:5173
     npm run build      # typecheck + build de producción en dist/
     npm run balance    # simula 300 expediciones con un bot (Ascensión 0 y 10) y muestra tasas de victoria
+    npm run check:bundle   # tras el build: presupuesto de tamaño del paquete
+    npm run import:lol     # catálogo de Data Dragon (campeones y objetos) y comprobación de los itemId
+    CHROMIUM_PATH=<chrome> node tests/e2e/features.mjs shots   # pruebas de punta a punta en Chromium (tras el build)
 
-Estructura: `src/app` (raíz), `src/screens` (una por pantalla), `src/components` (carta, unidad, intención, barras…), `src/state` (store y selectores), `src/save` (guardado), `src/data` (cartas, enemigos, campeones, glosario), `src/styles` (tokens y CSS), `tests/` (motor, datos, estado, pantallas, equilibrio y `e2e/` con capturas en Chromium real).
+También: reglas de campaña entre expediciones (heridas, estrés, sanatorio), logros, desafíos diarios, música y efectos generados en el navegador (Web Audio, sin archivos) con volumen en el menú, tutorial de la primera expedición y glosario. La integración continua (`.github/workflows/ci.yml`) pasa tipos, tests, build, presupuesto y e2e en cada push.
+
+Estructura: `src/app` (raíz), `src/screens` (una por pantalla), `src/components` (carta, unidad, intención, barras…), `src/state` (store y selectores), `src/save` (guardado), `src/audio` (sonido), `src/data` (cartas, enemigos, campeones, logros, tutorial, glosario), `src/styles` (tokens y CSS), `tests/` (motor, datos, estado, pantallas, equilibrio y `e2e/` con capturas en Chromium real).
 
 Tesoro y Santuario: [`specs/2026-10-19-tesoro-santuario-design.md`](docs/superpowers/specs/2026-10-19-tesoro-santuario-design.md).
 
