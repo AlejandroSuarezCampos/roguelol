@@ -1,13 +1,17 @@
 // Juega la app en Chromium real y captura pantallas. Uso: node tests/e2e/play.mjs <carpeta> [paso...]
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 
 export async function open(out, w = 1600, h = 900) {
   mkdirSync(out, { recursive: true });
-  const server = spawn('npx', ['vite', 'preview', '--port', '4173', '--strictPort'], { stdio: 'ignore' });
+  // Vite se arranca con el mismo Node (sin `npx`), así funciona igual en Windows, Linux y la integración continua.
+  const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', '4173', '--strictPort'], { stdio: 'ignore' });
   await new Promise((r) => setTimeout(r, 2500));
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--no-sandbox'] });
+  // Navegador: CHROMIUM_PATH (p. ej. el Chrome instalado), el de la sesión en la nube o, si no, el que instala `npx playwright-core install chromium`.
+  const cloud = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+  const executablePath = process.env.CHROMIUM_PATH ?? (existsSync(cloud) ? cloud : undefined);
+  const browser = await chromium.launch({ executablePath, args: ['--no-sandbox'] });
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   const errors = [];
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
@@ -23,6 +27,13 @@ export async function open(out, w = 1600, h = 900) {
       route.fulfill({ status: 200, contentType: 'image/svg+xml', body: svg });
     });
   }
+  // Tras cada carga, espera a que la app haya descargado todas sus pantallas (main.tsx marca `data-ready`).
+  const goto = page.goto.bind(page);
+  page.goto = async (...args) => {
+    const r = await goto(...args);
+    await page.waitForSelector('html[data-ready]', { timeout: 15000 });
+    return r;
+  };
   await page.goto('http://localhost:4173/');
   return { page, errors: () => errors.filter((e) => !/net::|Failed to load resource|ERR_/.test(e)), close: async () => { await browser.close(); server.kill(); } };
 }

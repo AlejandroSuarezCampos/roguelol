@@ -3,8 +3,20 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [react()],
-  // Los datos de 167 campeones y 3340 cartas pasan de 500 kB; el reparto en trozos queda para la fase 6 del plan.
-  build: { chunkSizeWarningLimit: 1500 },
+  // Trozos estables para la caché: React, los datos de cartas (los más pesados) y el resto de datos van aparte; las pantallas se cargan
+  // bajo demanda (App.tsx). El presupuesto lo vigila `npm run check:bundle`.
+  build: {
+    chunkSizeWarningLimit: 900,
+    rollupOptions: {
+      output: {
+        manualChunks(id: string) {
+          if (id.includes('node_modules/react')) return 'react';
+          if (/src[\/]data[\/](cards|cardGen|cardHelpers)/.test(id)) return 'cards';
+          if (/src[\/]data[\/]/.test(id)) return 'data';
+        },
+      },
+    },
+  },
   test: {
     include: ['tests/**/*.test.{ts,tsx}'],
     setupFiles: ['tests/setup.ts'],

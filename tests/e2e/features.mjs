@@ -76,6 +76,7 @@ for (const node of ['event', 'chest', 'shrine']) {
 // ——— Combate: teclado, pociones, retirada ———
 await start(8, 'combat');
 const e0 = await page.evaluate(() => window.__game.getState().combat.energy);
+await page.locator('.hand .card').first().waitFor(); // la pantalla de combate carga en su propio trozo
 await page.keyboard.press('1');
 const sel = await page.locator('.hand .card.sel').count();
 check('teclado: la tecla 1 elige la primera carta', sel === 1);

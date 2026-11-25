@@ -1,0 +1,40 @@
+# Integración continua: en cada push a main y en cada pull request se comprueban tipos, tests, build, presupuesto del paquete y las
+# pruebas de punta a punta en Chromium.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run check:bundle
+      - name: Chromium para las pruebas e2e
+        run: npx playwright-core install --with-deps chromium
+      - name: Pruebas e2e
+        run: |
+          node tests/e2e/features.mjs shots
+          node tests/e2e/features2.mjs shots
+          node tests/e2e/keyboard.mjs shots
+          node tests/e2e/mobile.mjs shots
+          node tests/e2e/daily.mjs shots
+          node tests/e2e/full.mjs shots
+      - name: Capturas de las pruebas
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots
