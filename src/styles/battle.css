@@ -6,7 +6,7 @@
 .cbtop{grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:8px 18px 0;z-index:9;position:relative}
 .btn.sm{min-height:30px;padding:4px 12px;font-size:11.5px}
 .stage{grid-row:3;position:relative;min-height:0;container-type:size;display:flex;align-items:flex-end;justify-content:space-between;padding:0 3% 56px;gap:5%}
-.scene{position:absolute;inset:0;pointer-events:none;
+.scene{position:absolute;inset:0;pointer-events:none;background-size:cover!important;background-position:center 60%!important;
  background:radial-gradient(ellipse 70% 50% at 25% 80%,rgba(255,170,80,.16),transparent 70%),radial-gradient(ellipse 70% 55% at 80% 60%,rgba(10,200,185,.12),transparent 70%),
   linear-gradient(180deg,#071224 0,#0a1a2c 55%,#101a22 72%,#0b0f12 100%)}
 .scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55)),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 2px,transparent 2px 90px)}
@@ -198,3 +198,12 @@
 @media (max-height:700px){
  .cb{height:auto;min-height:100%;overflow:visible;grid-template-rows:auto auto minmax(340px,auto) var(--bot)}
 }
+/* embestida al atacar (dos nombres por dirección para que se repita en cada ataque) */
+.ftr .spr.lunge-ra,.ftr .spr.lunge-rb{animation:lungeR .42s cubic-bezier(.3,.7,.3,1)}
+.ftr .spr.lunge-rb{animation-name:lungeR2}
+.ftr .spr.lunge-la,.ftr .spr.lunge-lb{animation:lungeL .42s cubic-bezier(.3,.7,.3,1)}
+.ftr .spr.lunge-lb{animation-name:lungeL2}
+@keyframes lungeR{30%{transform:translateX(28px) scale(1.04)}}
+@keyframes lungeR2{30%{transform:translateX(28px) scale(1.04)}}
+@keyframes lungeL{30%{transform:translateX(-28px) scale(1.04)}}
+@keyframes lungeL2{30%{transform:translateX(-28px) scale(1.04)}}

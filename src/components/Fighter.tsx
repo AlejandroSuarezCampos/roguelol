@@ -22,7 +22,7 @@ interface Props {
 }
 
 const FX_TEXT: Record<FxEvent['kind'], (n: number) => string> = {
-  damage: (n) => `−${n}`, blocked: (n) => `Bloqueado ${n}`, heal: (n) => `+${n}`, block: (n) => `+${n}`, stress: (n) => `+${n}`, calm: (n) => `−${n}`,
+  damage: (n) => `−${n}`, blocked: (n) => `Bloqueado ${n}`, heal: (n) => `+${n}`, block: (n) => `+${n}`, stress: (n) => `+${n}`, calm: (n) => `−${n}`, lunge: () => '',
 };
 
 export function Fighter({ unit, s, mode = 'none', tag, fx = [], onClick }: Props) {
@@ -39,6 +39,8 @@ export function Fighter({ unit, s, mode = 'none', tag, fx = [], onClick }: Props
   const hurt = !unit.downed && unit.hp <= unit.maxHp * 0.3;
   // Al recibir daño la figura se sacude; la paridad de la última cifra alterna entre dos animaciones para que se repita en cada golpe.
   const lastHit = [...fx].reverse().find((f) => f.kind === 'damage');
+  // Al atacar, la figura embiste hacia el rival (aliados a la derecha, enemigos a la izquierda).
+  const lastLunge = [...fx].reverse().find((f) => f.kind === 'lunge');
   const clickable = mode !== 'none' && mode !== 'affected';
   return (
     <div
@@ -52,7 +54,7 @@ export function Fighter({ unit, s, mode = 'none', tag, fx = [], onClick }: Props
     >
       {!ally && !unit.downed && <EnemyIntent unit={unit} s={s} />}
       <div className="spr-wrap">
-        <div className={`spr ${ally ? '' : 'mon'} ${lastHit ? (lastHit.key % 2 ? 'hit-a' : 'hit-b') : ''}`}>
+        <div className={`spr ${ally ? '' : 'mon'} ${lastHit ? (lastHit.key % 2 ? 'hit-a' : 'hit-b') : lastLunge ? `lunge-${ally ? 'r' : 'l'}${lastLunge.key % 2 ? 'a' : 'b'}` : ''}`}>
           {ally ? (
             <Portrait src={loadingArt(champ!.ddragon)} mono={unit.name[0]} color={champ!.color} bg={champ!.bg} alt="" />
           ) : (
@@ -62,7 +64,7 @@ export function Fighter({ unit, s, mode = 'none', tag, fx = [], onClick }: Props
         {(mode === 'legal' || mode === 'illegal' || mode === 'swap-legal' || mode === 'swap-from') && tag && <span className="tg">{tag}</span>}
         {unit.downed && <span className="downlbl">{ally ? 'DERRIBADO' : 'DERROTADO'}</span>}
         <div className="fxs" aria-hidden>
-          {fx.map((f) => (
+          {fx.filter((f) => f.kind !== 'lunge').map((f) => (
             <span key={f.key} className={`fx ${f.kind}`}>
               {FX_TEXT[f.kind](f.amount)}
             </span>

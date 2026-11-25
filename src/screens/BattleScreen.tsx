@@ -16,6 +16,7 @@ import { POTIONS } from '../engine/potions';
 import type { CardInstance, Pos, Unit } from '../engine/types';
 import { cardAvailability } from '../state/selectors';
 import { game, useGame } from '../state/gameStore';
+import { BATTLE_BG } from '../ui/images';
 
 const KIND_TITLE = { combat: 'Combate', elite: 'Combate de élite', boss: 'Jefe' } as const;
 
@@ -176,7 +177,7 @@ export function BattleScreen() {
         </p>
       )}
       <section className="stage" aria-label="Escenario de combate">
-        <div className="scene" aria-hidden />
+        <div className="scene" aria-hidden style={{ backgroundImage: `linear-gradient(180deg, rgba(1,10,19,.25), rgba(1,10,19,.15) 55%, rgba(1,10,19,.7)), url(${BATTLE_BG[Math.min(e.act, BATTLE_BG.length - 1)]})` }} />
         <div className="team">
           {([4, 3, 2, 1] as Pos[]).map((p) => {
             const u = allies.find((a) => a.pos === p);

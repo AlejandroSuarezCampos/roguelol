@@ -29,7 +29,8 @@ export type Screen = 'menu' | 'prep' | 'map' | 'battle' | 'reward' | 'rest' | 's
 export interface FxEvent {
   key: number;
   unitId: string;
-  kind: 'damage' | 'heal' | 'block' | 'stress' | 'calm' | 'blocked';
+  /** `lunge`: la unidad ataca (sin cifra; solo anima la figura). */
+  kind: 'damage' | 'heal' | 'block' | 'stress' | 'calm' | 'blocked' | 'lunge';
   amount: number;
 }
 
@@ -146,7 +147,12 @@ export function createGameStore(opts: { save?: SaveManager; meta?: MetaManager; 
   };
 
   /** Ejecuta una acción del motor, traduce sus errores a un aviso y calcula los efectos flotantes. */
-  function act(fn: (s: CombatState) => void, extra: Partial<GameState> = {}, expectedHits?: (s: CombatState) => Map<string, number>): boolean {
+  function act(
+    fn: (s: CombatState) => void,
+    extra: Partial<GameState> = {},
+    expectedHits?: (s: CombatState) => Map<string, number>,
+    attackers: string[] = [],
+  ): boolean {
     const s = state.combat;
     if (!s) return false;
     const before = snapshot(s);
@@ -172,6 +178,8 @@ export function createGameStore(opts: { save?: SaveManager; meta?: MetaManager; 
       const hit = expected?.get(u.id) ?? 0;
       if (hit > 0 && b.hp - u.hp < hit && !u.downed) push('blocked', hit - (b.hp - u.hp));
     }
+    // Quien ataca embiste hacia el rival (solo si de verdad hizo daño a alguien).
+    if (fx.some((f) => f.kind === 'damage' || f.kind === 'blocked')) for (const id of attackers) fx.push({ key: ++fxKey, unitId: id, kind: 'lunge', amount: 0 });
     const activeRelics = [...new Set(s.relicLog.slice(logBefore).map((l) => l.relic))];
     emit({ hint: null, fx, activeRelics, selectedUid: null, selectedPotion: null, ...extra });
     return true;
@@ -383,7 +391,10 @@ export function createGameStore(opts: { save?: SaveManager; meta?: MetaManager; 
     },
     playCard(uid: string, targetId?: string | null) {
       const target = targetId ?? undefined; // un diario guardado trae `null` donde no había objetivo
-      if (act((s) => enginePlayCard(s, uid, target))) record('playCard', uid, target);
+      const s = state.combat;
+      const inst = s?.hand.find((c) => c.uid === uid);
+      const attacker = s && inst && cardOf(s, inst).type === 'attack' ? [cardOf(s, inst).owner] : [];
+      if (act((st) => enginePlayCard(st, uid, target), {}, undefined, attacker)) record('playCard', uid, target);
     },
     /** Clic en una unidad: juega la carta seleccionada o usa la poción seleccionada sobre ella. */
     clickUnit(unitId: string) {
@@ -425,6 +436,8 @@ export function createGameStore(opts: { save?: SaveManager; meta?: MetaManager; 
       }
     },
     endTurn() {
+      const s0 = state.combat;
+      const attackers = s0 ? s0.units.filter((u) => u.side === 'enemy' && !u.downed && !u.statuses.stun && (s0.intents[u.id] ?? []).some((i) => i.kind === 'attack')).map((u) => u.id) : [];
       const ok = act(
         (s) => endTeamTurn(s),
         {},
@@ -434,6 +447,7 @@ export function createGameStore(opts: { save?: SaveManager; meta?: MetaManager; 
             for (const v of intentView(s, e)) if (v.intent.kind === 'attack' && v.target) hits.set(v.target.id, (hits.get(v.target.id) ?? 0) + v.value);
           return hits;
         },
+        attackers,
       );
       if (ok) record('endTurn');
     },
