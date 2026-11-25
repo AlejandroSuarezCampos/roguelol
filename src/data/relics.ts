@@ -16,7 +16,7 @@ export type RelicEffect =
   | { type: 'heal'; amount: number; to: AllyTarget }
   /** Daño verdadero; con `perStack`, por cada acumulación consumida (evento `statusConsumed`). */
   | { type: 'damage'; amount: number; to: EnemyTarget; perStack?: boolean }
-  | { type: 'status'; status: StatusId; stacks: number; to: 'wearer' | EnemyTarget }
+  | { type: 'status'; status: StatusId; stacks: number; to: 'wearer' | 'owner' | EnemyTarget }
   /** Levanta al portador derribado con esa fracción de su vida máxima. */
   | { type: 'revive'; fraction: number }
   | { type: 'energy'; amount: number }
@@ -77,6 +77,30 @@ export const RELIC_LIST: RelicDef[] = [
     on: 'criticalHit', limit: 'turn', effects: [{ type: 'energy', amount: 1 }] },
   { id: 'sunfire', name: 'Égida de fuego solar', rarity: 'legendary', text: 'Al empezar cada turno, aplica 1 Quemadura a todos los enemigos.',
     on: 'turnStart', effects: [{ type: 'status', status: 'burn', stacks: 1, to: 'allEnemies' }] },
+  // Runas del LoL (comunes, raras y legendarias).
+  { id: 'conqueror', name: 'Conquistador', rarity: 'rare', text: 'Al jugar tu segundo ataque del turno, el lanzador gana 1 Carga.',
+    on: 'cardPlayed', limit: 'turn', when: (s) => s.relicState.attacksThisTurn === 2, effects: [{ type: 'status', status: 'charge', stacks: 1, to: 'owner' }] },
+  { id: 'electrocute', name: 'Electrocutar', rarity: 'rare', text: 'Al jugar tu segundo ataque del turno, inflige 6 de daño verdadero al enemigo con menos vida.',
+    on: 'cardPlayed', limit: 'turn', when: (s) => s.relicState.attacksThisTurn === 2, effects: [{ type: 'damage', amount: 6, to: 'weakestEnemy' }] },
+  { id: 'aftershock', name: 'Réplica', rarity: 'common', text: 'Cuando un aliado cae, aplica 1 Vulnerable a todos los enemigos (una vez por turno).',
+    on: 'championDowned', limit: 'turn', effects: [{ type: 'status', status: 'vulnerable', stacks: 1, to: 'allEnemies' }] },
+  { id: 'secondwind', name: 'Segundo aliento', rarity: 'common', text: 'Al recibir un golpe, el campeón golpeado recupera 2 de vida (una vez por turno).',
+    on: 'allyHit', limit: 'turn', effects: [{ type: 'heal', amount: 2, to: 'owner' }] },
+  { id: 'boneplating', name: 'Revestimiento óseo', rarity: 'common', text: 'El primer golpe que recibe el equipo en cada combate le da 8 de bloqueo al golpeado.',
+    on: 'allyHit', limit: 'combat', effects: [{ type: 'block', amount: 8, to: 'owner' }] },
+  { id: 'darkharvest', name: 'Cosecha oscura', rarity: 'rare', text: 'Al consumir Marcas o Cargas, el lanzador recupera 3 de vida.',
+    on: 'statusConsumed', effects: [{ type: 'heal', amount: 3, to: 'owner' }] },
+  { id: 'hailblades', name: 'Lluvia de espadas', rarity: 'common', text: 'Al jugar tu primer ataque del turno, roba 1 carta.',
+    on: 'cardPlayed', limit: 'turn', when: (s) => s.relicState.attacksThisTurn === 1, effects: [{ type: 'draw', amount: 1 }] },
+  { id: 'unflinching', name: 'Inquebrantable', rarity: 'rare', text: 'Cuando un campeón llega a «agobiado» (50 de estrés), gana 6 de bloqueo.',
+    on: 'stressThreshold', when: (_s, ev) => ev.type === 'stressThreshold' && ev.tier === 'overwhelmed', effects: [{ type: 'block', amount: 6, to: 'owner' }] },
+  { id: 'presence', name: 'Presencia de espíritu', rarity: 'rare', text: 'Al hacer un crítico, el que lo hace pierde 3 de estrés.',
+    on: 'criticalHit', effects: [{ type: 'stress', amount: -3, to: 'owner' }] },
+  { id: 'cosmic', name: 'Perspicacia cósmica', rarity: 'legendary', text: 'A partir del turno 3, robas 1 carta extra cada turno.',
+    on: 'turnStart', when: (s) => s.turn >= 3, effects: [{ type: 'draw', amount: 1 }] },
+  { id: 'biscuit', name: 'Galletas de reposición', rarity: 'common', text: 'Al ganar un combate, cada campeón en pie recupera 3 de vida.', run: { on: 'combatEnd', healAll: 3 } },
+  { id: 'zeal', name: 'Celo', rarity: 'rare', text: 'Al jugar tu primer ataque del turno, aplica 1 Marca al enemigo con menos vida.',
+    on: 'cardPlayed', limit: 'turn', when: (s) => s.relicState.attacksThisTurn === 1, effects: [{ type: 'status', status: 'mark', stacks: 1, to: 'weakestEnemy' }] },
   // De jefe: se elige una de tres tras vencer a los jefes de los actos 1 y 2. Muy fuertes, casi todas con un coste.
   { id: 'baronhand', name: 'Mano del Barón', rarity: 'boss', text: '+1 de energía cada turno. Coste: al empezar cada turno, todos ganan 2 de estrés.',
     on: 'turnStart', effects: [{ type: 'energy', amount: 1 }, { type: 'stress', amount: 2, to: 'allies' }] },
@@ -88,6 +112,10 @@ export const RELIC_LIST: RelicDef[] = [
     on: 'criticalHit', limit: 'turn', effects: [{ type: 'damage', amount: 10, to: 'allEnemies' }] },
   { id: 'shadowpact', name: 'Pacto de las Sombras', rarity: 'boss', text: 'Roba 1 carta extra cada turno. Coste: al entrar en un nodo, la Niebla sube 2 más.',
     on: 'turnStart', effects: [{ type: 'draw', amount: 1 }], run: { on: 'nodeEntered', mist: 2 } },
+  { id: 'atakhaneye', name: 'Ojo de Atakhan', rarity: 'boss', text: 'Al empezar cada turno, aplica 1 Vulnerable a todos los enemigos. Coste: al empezar cada turno, todos ganan 2 de estrés.',
+    on: 'turnStart', effects: [{ type: 'status', status: 'vulnerable', stacks: 1, to: 'allEnemies' }, { type: 'stress', amount: 2, to: 'allies' }] },
+  { id: 'heraldeye', name: 'Ojo del Heraldo', rarity: 'boss', text: 'Al empezar el combate, inflige 15 de daño verdadero a todos los enemigos. Coste: al entrar en un nodo, la Niebla sube 2 más.',
+    on: 'turnStart', limit: 'combat', when: firstTurn, effects: [{ type: 'damage', amount: 15, to: 'allEnemies' }], run: { on: 'nodeEntered', mist: 2 } },
 ];
 
 export const RELICS: Record<string, RelicDef> = Object.fromEntries(RELIC_LIST.map((r) => [r.id, r]));

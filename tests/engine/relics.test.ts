@@ -369,3 +369,40 @@ describe('reliquias nuevas', () => {
     expect(run.mist).toBe(5 + 3);
   });
 });
+
+describe('runas del LoL', () => {
+  it('hay al menos 35 reliquias', () => {
+    expect(RELIC_LIST.length).toBeGreaterThanOrEqual(35);
+  });
+
+  it('Conquistador da Carga al lanzador del segundo ataque, y Electrocutar daña al más débil', () => {
+    const s = withRelics(['conqueror', 'electrocute']);
+    const [a, b] = give(s, 'strike', 'strike');
+    playCard(s, a, 'e1');
+    expect(u(s, 'leona').statuses.charge).toBeUndefined();
+    const before = u(s, 'e2').hp;
+    playCard(s, b, 'e1');
+    expect(u(s, 'leona').statuses.charge).toBe(1);
+    expect(u(s, 'e2').hp + u(s, 'e1').hp).toBeLessThan(before + 30);
+  });
+
+  it('Revestimiento óseo protege al primer golpeado del combate y solo una vez', () => {
+    const s = withRelics(['boneplating']);
+    s.relicQueue.push({ type: 'allyHit', unit: 'lux', attacker: 'e1', crit: false });
+    processRelics(s);
+    expect(u(s, 'lux').block).toBe(8);
+    s.relicQueue.push({ type: 'allyHit', unit: 'leona', attacker: 'e1', crit: false });
+    processRelics(s);
+    expect(u(s, 'leona').block).toBe(0);
+  });
+
+  it('Perspicacia cósmica solo roba desde el turno 3', () => {
+    const s = withRelics(['cosmic']);
+    s.drawPile = [{ uid: 'd1', defId: 'strike' }, { uid: 'd2', defId: 'strike' }];
+    turnStart(s);
+    expect(s.hand).toHaveLength(0);
+    s.turn = 3;
+    turnStart(s);
+    expect(s.hand).toHaveLength(1);
+  });
+});

@@ -65,7 +65,8 @@ function apply(s: CombatState, fx: RelicEffect, ev: RelicEvent, wearer?: Unit): 
       break;
     }
     case 'status': {
-      const targets = fx.to === 'wearer' ? (wearer && !wearer.downed ? [wearer] : []) : enemies(s, fx.to, ev);
+      const self = fx.to === 'wearer' ? wearer : fx.to === 'owner' ? owner : undefined;
+      const targets = fx.to === 'wearer' || fx.to === 'owner' ? (self && !self.downed ? [self] : []) : enemies(s, fx.to, ev);
       for (const u of targets) u.statuses[fx.status] = (u.statuses[fx.status] ?? 0) + fx.stacks;
       break;
     }
