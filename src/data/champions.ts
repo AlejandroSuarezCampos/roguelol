@@ -28,6 +28,9 @@ export const CRISIS: Record<ChampionId, CrisisKind> = {
   yuumi: 'despair',
   zilean: 'selfish',
   zyra: 'selfish',
+  brand: 'rage',
+  heimerdinger: 'panic',
+  swain: 'rage',
   morgana: 'despair',
   aphelios: 'despair',
   ashe: 'despair',
@@ -173,7 +176,7 @@ export const CRISIS: Record<ChampionId, CrisisKind> = {
 
 /** Todos los campeones del juego. Una expedición lleva 4 (`Expedition.party`). */
 export const CHAMPION_IDS: ChampionId[] = ['leona', 'yasuo', 'lux', 'soraka', 'lulu', 'janna', 'nami', 'sona', 'thresh',
-  'alistar', 'bard', 'blitzcrank', 'braum', 'karma', 'milio', 'nautilus', 'pyke', 'rakan', 'rell', 'renata', 'senna', 'seraphine', 'taric', 'yuumi', 'zilean', 'zyra', 'morgana',
+  'alistar', 'bard', 'blitzcrank', 'braum', 'karma', 'milio', 'nautilus', 'pyke', 'rakan', 'rell', 'renata', 'senna', 'seraphine', 'taric', 'yuumi', 'zilean', 'zyra', 'morgana', 'brand', 'swain', 'heimerdinger',
   'aphelios', 'ashe', 'caitlyn', 'draven', 'ezreal', 'jhin', 'jinx', 'kaisa', 'kalista', 'kogmaw', 'lucian', 'missfortune', 'nilah', 'samira', 'sivir', 'smolder', 'tristana', 'twitch', 'varus', 'vayne', 'xayah', 'zeri',
   'ahri', 'akali', 'akshan', 'anivia', 'annie', 'aurelionsol', 'azir', 'cassiopeia', 'corki', 'diana', 'ekko', 'fizz', 'galio', 'hwei', 'kassadin', 'katarina', 'leblanc', 'lissandra', 'malzahar', 'naafiri', 'neeko', 'orianna', 'qiyana', 'ryze', 'sylas', 'syndra', 'taliyah', 'talon', 'twistedfate', 'veigar', 'velkoz', 'vex', 'viktor', 'vladimir', 'xerath', 'yone', 'zed', 'ziggs', 'zoe', 'mel', 'aurora',
   'aatrox', 'ambessa', 'camille', 'chogath', 'darius', 'drmundo', 'fiora', 'gangplank', 'garen', 'gnar', 'gwen', 'illaoi', 'irelia', 'jax', 'jayce', 'kayle', 'kennen', 'kled', 'ksante', 'malphite', 'maokai', 'mordekaiser', 'nasus', 'ornn', 'pantheon', 'poppy', 'quinn', 'renekton', 'riven', 'rumble', 'sett', 'shen', 'singed', 'sion', 'tahmkench', 'teemo', 'trundle', 'tryndamere', 'urgot', 'volibear', 'yorick',
@@ -255,6 +258,12 @@ export const CHAMPIONS: Record<ChampionId, ChampionDef> = {
     color: '#ffd98a', bg: '#4a3a1a', stats: { ap: 65, mr: 20 }, ddragon: 'Zilean' },
   zyra: { id: 'zyra', name: 'Zyra', role: 'Mago / Apoyo', traits: ['Quemadura', 'Marcas', 'Área'], maxHp: 46, startPos: 3, sweetSpot: [3, 4],
     color: '#8fe05a', bg: '#1a3a14', stats: { ap: 70, mr: 15 }, ddragon: 'Zyra' },
+  brand: { id: 'brand', name: 'Brand', role: 'Mago / Venganza ardiente', traits: ['Quemadura', 'Marcas', 'Área'], maxHp: 44, startPos: 3, sweetSpot: [3, 4],
+    color: '#ff8a3a', bg: '#4a1a0a', stats: { ap: 75, mr: 10 }, ddragon: 'Brand' },
+  heimerdinger: { id: 'heimerdinger', name: 'Heimerdinger', role: 'Mago / Inventor', traits: ['Cargas', 'Aturdimientos', 'Robo de cartas'], maxHp: 46, startPos: 3, sweetSpot: [3, 4],
+    color: '#ffd45a', bg: '#3a3014', stats: { ap: 60, mr: 15 }, ddragon: 'Heimerdinger' },
+  swain: { id: 'swain', name: 'Swain', role: 'Mago / Gran general noxiano', traits: ['Marcas', 'Robo de vida', 'Aturdimientos'], maxHp: 58, startPos: 3, sweetSpot: [3, 4],
+    color: '#d0404a', bg: '#2a0a14', stats: { ap: 55, armor: 15, mr: 15 }, ddragon: 'Swain' },
   morgana: { id: 'morgana', name: 'Morgana', role: 'Apoyo / Maga oscura', traits: ['Marcas', 'Quemadura', 'Protección'], maxHp: 48, startPos: 3, sweetSpot: [3, 4],
     color: '#b87aff', bg: '#2a1a4a', stats: { ap: 65, mr: 25 }, ddragon: 'Morgana' },
   aphelios: { id: 'aphelios', name: 'Aphelios', role: 'Tirador / Armas', traits: ['Crítico', 'Cambio de arma', 'Quemadura'], maxHp: 46, startPos: 4, sweetSpot: [3, 4],
@@ -542,9 +551,9 @@ export const CHAMPIONS: Record<ChampionId, ChampionDef> = {
 /** Línea del LoL en la que juega cada campeón (para filtrar listas largas). */
 export type Lane = 'Apoyo' | 'Tirador' | 'Central' | 'Superior' | 'Jungla';
 export const LANES: Record<Lane, ChampionId[]> = {
-  Apoyo: ['leona', 'lux', 'soraka', 'lulu', 'janna', 'nami', 'sona', 'thresh', 'alistar', 'bard', 'blitzcrank', 'braum', 'karma', 'milio', 'nautilus', 'pyke', 'rakan', 'rell', 'renata', 'senna', 'seraphine', 'taric', 'yuumi', 'zilean', 'zyra', 'morgana'],
+  Apoyo: ['leona', 'lux', 'soraka', 'lulu', 'janna', 'nami', 'sona', 'thresh', 'alistar', 'bard', 'blitzcrank', 'braum', 'karma', 'milio', 'nautilus', 'pyke', 'rakan', 'rell', 'renata', 'senna', 'seraphine', 'taric', 'yuumi', 'zilean', 'zyra', 'morgana', 'brand', 'swain'],
   Tirador: ['aphelios', 'ashe', 'caitlyn', 'draven', 'ezreal', 'jhin', 'jinx', 'kaisa', 'kalista', 'kogmaw', 'lucian', 'missfortune', 'nilah', 'samira', 'sivir', 'smolder', 'tristana', 'twitch', 'varus', 'vayne', 'xayah', 'zeri'],
-  Central: ['yasuo', 'ahri', 'akali', 'akshan', 'anivia', 'annie', 'aurelionsol', 'azir', 'cassiopeia', 'corki', 'diana', 'ekko', 'fizz', 'galio', 'hwei', 'kassadin', 'katarina', 'leblanc', 'lissandra', 'malzahar', 'naafiri', 'neeko', 'orianna', 'qiyana', 'ryze', 'sylas', 'syndra', 'taliyah', 'talon', 'twistedfate', 'veigar', 'velkoz', 'vex', 'viktor', 'vladimir', 'xerath', 'yone', 'zed', 'ziggs', 'zoe', 'mel', 'aurora'],
+  Central: ['yasuo', 'ahri', 'akali', 'akshan', 'anivia', 'annie', 'aurelionsol', 'azir', 'cassiopeia', 'corki', 'diana', 'ekko', 'fizz', 'galio', 'hwei', 'kassadin', 'katarina', 'leblanc', 'lissandra', 'malzahar', 'naafiri', 'neeko', 'orianna', 'qiyana', 'ryze', 'sylas', 'syndra', 'taliyah', 'talon', 'twistedfate', 'veigar', 'velkoz', 'vex', 'viktor', 'vladimir', 'xerath', 'yone', 'zed', 'ziggs', 'zoe', 'mel', 'aurora', 'heimerdinger'],
   Superior: ['aatrox', 'ambessa', 'camille', 'chogath', 'darius', 'drmundo', 'fiora', 'gangplank', 'garen', 'gnar', 'gwen', 'illaoi', 'irelia', 'jax', 'jayce', 'kayle', 'kennen', 'kled', 'ksante', 'malphite', 'maokai', 'mordekaiser', 'nasus', 'ornn', 'pantheon', 'poppy', 'quinn', 'renekton', 'riven', 'rumble', 'sett', 'shen', 'singed', 'sion', 'tahmkench', 'teemo', 'trundle', 'tryndamere', 'urgot', 'volibear', 'yorick'],
   Jungla: ['amumu', 'belveth', 'briar', 'elise', 'evelynn', 'fiddlesticks', 'gragas', 'graves', 'hecarim', 'ivern', 'jarvaniv', 'karthus', 'kayn', 'khazix', 'kindred', 'leesin', 'lillia', 'masteryi', 'nidalee', 'nocturne', 'nunu', 'olaf', 'rammus', 'reksai', 'rengar', 'sejuani', 'shaco', 'shyvana', 'skarner', 'udyr', 'vi', 'viego', 'warwick', 'monkeyking', 'xinzhao', 'zac'],
 };

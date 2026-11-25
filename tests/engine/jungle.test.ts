@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CARD_LIST, CARDS, STARTER_DECK } from '../../src/data/cards';
-import { CHAMPIONS } from '../../src/data/champions';
+import { CHAMPIONS, CHAMPION_IDS } from '../../src/data/champions';
 import { playCard } from '../../src/engine/cards';
 import { createExpedition } from '../../src/engine/expedition';
 import { championAvailable, newMeta, setParty, setupFor } from '../../src/engine/meta';
@@ -12,9 +12,9 @@ import { ally, enemy, give, makeState, u } from './fixtures';
 const JUNGLE: ChampionId[] = ['amumu', 'belveth', 'briar', 'elise', 'evelynn', 'fiddlesticks', 'gragas', 'graves', 'hecarim', 'ivern', 'jarvaniv', 'karthus', 'kayn', 'khazix', 'kindred', 'leesin', 'lillia', 'masteryi', 'nidalee', 'nocturne', 'nunu', 'olaf', 'rammus', 'reksai', 'rengar', 'sejuani', 'shaco', 'shyvana', 'skarner', 'udyr', 'vi', 'viego', 'warwick', 'monkeyking', 'xinzhao', 'zac'];
 
 describe('jungla: datos', () => {
-  it('son 36 y hay 167 campeones con 3340 cartas en total', () => {
+  it('son 36 y cada campeón tiene 20 cartas', () => {
     expect(JUNGLE).toHaveLength(36);
-    expect(CARD_LIST).toHaveLength(167 * 20);
+    expect(CARD_LIST).toHaveLength(CHAMPION_IDS.length * 20);
   });
 
   for (const id of JUNGLE) {

@@ -8,5 +8,7 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.{ts,tsx}'],
     setupFiles: ['tests/setup.ts'],
+    // Las pantallas con la lista entera de campeones tardan ~3,5 s solas; con toda la suite en paralelo pasaban de 5 s.
+    testTimeout: 15000,
   },
 });

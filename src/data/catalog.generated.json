@@ -1,0 +1,6394 @@
+{
+ "version": "16.23.1",
+ "generatedAt": "2026-11-25T08:59:22.217Z",
+ "champions": [
+  {
+   "id": "Aatrox",
+   "key": 266,
+   "name": "Aatrox",
+   "title": "la Espada de los Oscuros",
+   "roles": [
+    "Fighter"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 4,
+    "magic": 3,
+    "difficulty": 4
+   },
+   "hp": 650,
+   "armor": 38,
+   "mr": 32,
+   "ad": 60,
+   "range": 175
+  },
+  {
+   "id": "Ahri",
+   "key": 103,
+   "name": "Ahri",
+   "title": "La Mujer Zorro de nueve Colas",
+   "roles": [
+    "Mage",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 3,
+    "defense": 4,
+    "magic": 8,
+    "difficulty": 5
+   },
+   "hp": 590,
+   "armor": 21,
+   "mr": 30,
+   "ad": 53,
+   "range": 550
+  },
+  {
+   "id": "Akali",
+   "key": 84,
+   "name": "Akali",
+   "title": "la Asesina Sigilosa",
+   "roles": [
+    "Assassin"
+   ],
+   "info": {
+    "attack": 5,
+    "defense": 3,
+    "magic": 8,
+    "difficulty": 7
+   },
+   "hp": 600,
+   "armor": 23,
+   "mr": 37,
+   "ad": 62,
+   "range": 125
+  },
+  {
+   "id": "Akshan",
+   "key": 166,
+   "name": "Akshan",
+   "title": "el Centinela Rebelde",
+   "roles": [
+    "Marksman",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 0,
+    "defense": 0,
+    "magic": 0,
+    "difficulty": 0
+   },
+   "hp": 610,
+   "armor": 26,
+   "mr": 33,
+   "ad": 52,
+   "range": 500
+  },
+  {
+   "id": "Alistar",
+   "key": 12,
+   "name": "Alistar",
+   "title": "El Minotauro",
+   "roles": [
+    "Tank",
+    "Support"
+   ],
+   "info": {
+    "attack": 6,
+    "defense": 9,
+    "magic": 5,
+    "difficulty": 7
+   },
+   "hp": 685,
+   "armor": 40,
+   "mr": 32,
+   "ad": 62,
+   "range": 125
+  },
+  {
+   "id": "Ambessa",
+   "key": 799,
+   "name": "Ambessa",
+   "title": "La Matriarca de la Guerra",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 2,
+    "magic": 0,
+    "difficulty": 10
+   },
+   "hp": 630,
+   "armor": 35,
+   "mr": 32,
+   "ad": 63,
+   "range": 125
+  },
+  {
+   "id": "Amumu",
+   "key": 32,
+   "name": "Amumu",
+   "title": "La Momia Triste",
+   "roles": [
+    "Tank",
+    "Support"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 6,
+    "magic": 8,
+    "difficulty": 3
+   },
+   "hp": 685,
+   "armor": 33,
+   "mr": 32,
+   "ad": 57,
+   "range": 125
+  },
+  {
+   "id": "Anivia",
+   "key": 34,
+   "name": "Anivia",
+   "title": "La Criofénix",
+   "roles": [
+    "Mage"
+   ],
+   "info": {
+    "attack": 1,
+    "defense": 4,
+    "magic": 10,
+    "difficulty": 10
+   },
+   "hp": 550,
+   "armor": 19,
+   "mr": 30,
+   "ad": 51,
+   "range": 600
+  },
+  {
+   "id": "Annie",
+   "key": 1,
+   "name": "Annie",
+   "title": "La Hija de la Oscuridad",
+   "roles": [
+    "Mage",
+    "Support"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 3,
+    "magic": 10,
+    "difficulty": 6
+   },
+   "hp": 560,
+   "armor": 23,
+   "mr": 30,
+   "ad": 50,
+   "range": 625
+  },
+  {
+   "id": "Aphelios",
+   "key": 523,
+   "name": "Aphelios",
+   "title": "el Arma de los Fieles",
+   "roles": [
+    "Marksman"
+   ],
+   "info": {
+    "attack": 6,
+    "defense": 2,
+    "magic": 1,
+    "difficulty": 10
+   },
+   "hp": 600,
+   "armor": 26,
+   "mr": 33,
+   "ad": 55,
+   "range": 550
+  },
+  {
+   "id": "Ashe",
+   "key": 22,
+   "name": "Ashe",
+   "title": "La Arquera de Hielo",
+   "roles": [
+    "Marksman",
+    "Support"
+   ],
+   "info": {
+    "attack": 7,
+    "defense": 3,
+    "magic": 2,
+    "difficulty": 4
+   },
+   "hp": 610,
+   "armor": 26,
+   "mr": 33,
+   "ad": 59,
+   "range": 600
+  },
+  {
+   "id": "AurelionSol",
+   "key": 136,
+   "name": "Aurelion Sol",
+   "title": "El Forjador de Estrellas",
+   "roles": [
+    "Mage"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 3,
+    "magic": 8,
+    "difficulty": 7
+   },
+   "hp": 600,
+   "armor": 22,
+   "mr": 30,
+   "ad": 58,
+   "range": 550
+  },
+  {
+   "id": "Aurora",
+   "key": 893,
+   "name": "Aurora",
+   "title": "la Bruja entre Mundos",
+   "roles": [
+    "Mage",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 3,
+    "defense": 4,
+    "magic": 8,
+    "difficulty": 5
+   },
+   "hp": 607,
+   "armor": 23,
+   "mr": 32,
+   "ad": 53,
+   "range": 550
+  },
+  {
+   "id": "Azir",
+   "key": 268,
+   "name": "Azir",
+   "title": "El Emperador de las Arenas",
+   "roles": [
+    "Mage",
+    "Marksman"
+   ],
+   "info": {
+    "attack": 6,
+    "defense": 3,
+    "magic": 8,
+    "difficulty": 9
+   },
+   "hp": 575,
+   "armor": 25,
+   "mr": 30,
+   "ad": 56,
+   "range": 550
+  },
+  {
+   "id": "Bard",
+   "key": 432,
+   "name": "Bardo",
+   "title": "El Guardián Errante",
+   "roles": [
+    "Support",
+    "Mage"
+   ],
+   "info": {
+    "attack": 4,
+    "defense": 4,
+    "magic": 5,
+    "difficulty": 9
+   },
+   "hp": 630,
+   "armor": 32,
+   "mr": 30,
+   "ad": 52,
+   "range": 500
+  },
+  {
+   "id": "Belveth",
+   "key": 200,
+   "name": "Bel'Veth",
+   "title": "la Emperatriz del Vacío",
+   "roles": [
+    "Fighter"
+   ],
+   "info": {
+    "attack": 4,
+    "defense": 2,
+    "magic": 7,
+    "difficulty": 10
+   },
+   "hp": 580,
+   "armor": 28,
+   "mr": 32,
+   "ad": 55,
+   "range": 150
+  },
+  {
+   "id": "Blitzcrank",
+   "key": 53,
+   "name": "Blitzcrank",
+   "title": "El Gran Gólem de Vapor",
+   "roles": [
+    "Tank",
+    "Support"
+   ],
+   "info": {
+    "attack": 4,
+    "defense": 8,
+    "magic": 5,
+    "difficulty": 4
+   },
+   "hp": 600,
+   "armor": 37,
+   "mr": 32,
+   "ad": 62,
+   "range": 125
+  },
+  {
+   "id": "Brand",
+   "key": 63,
+   "name": "Brand",
+   "title": "La Venganza Ardiente",
+   "roles": [
+    "Mage",
+    "Support"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 2,
+    "magic": 9,
+    "difficulty": 4
+   },
+   "hp": 570,
+   "armor": 24,
+   "mr": 30,
+   "ad": 57,
+   "range": 550
+  },
+  {
+   "id": "Braum",
+   "key": 201,
+   "name": "Braum",
+   "title": "El Corazón de Freljord",
+   "roles": [
+    "Tank",
+    "Support"
+   ],
+   "info": {
+    "attack": 3,
+    "defense": 9,
+    "magic": 4,
+    "difficulty": 3
+   },
+   "hp": 610,
+   "armor": 35,
+   "mr": 32,
+   "ad": 55,
+   "range": 125
+  },
+  {
+   "id": "Briar",
+   "key": 233,
+   "name": "Briar",
+   "title": "la Gula Confinada",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 5,
+    "magic": 3,
+    "difficulty": 3
+   },
+   "hp": 625,
+   "armor": 30,
+   "mr": 32,
+   "ad": 60,
+   "range": 125
+  },
+  {
+   "id": "Caitlyn",
+   "key": 51,
+   "name": "Caitlyn",
+   "title": "La Sheriff de Piltover",
+   "roles": [
+    "Marksman"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 2,
+    "magic": 2,
+    "difficulty": 6
+   },
+   "hp": 580,
+   "armor": 27,
+   "mr": 33,
+   "ad": 62,
+   "range": 650
+  },
+  {
+   "id": "Camille",
+   "key": 164,
+   "name": "Camille",
+   "title": "la Sombra de Acero",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 6,
+    "magic": 3,
+    "difficulty": 4
+   },
+   "hp": 650,
+   "armor": 35,
+   "mr": 32,
+   "ad": 68,
+   "range": 125
+  },
+  {
+   "id": "Cassiopeia",
+   "key": 69,
+   "name": "Cassiopeia",
+   "title": "El Abrazo de la Serpiente",
+   "roles": [
+    "Mage"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 3,
+    "magic": 9,
+    "difficulty": 10
+   },
+   "hp": 610,
+   "armor": 18,
+   "mr": 32,
+   "ad": 53,
+   "range": 550
+  },
+  {
+   "id": "Chogath",
+   "key": 31,
+   "name": "Cho'Gath",
+   "title": "El Terror del Vacío",
+   "roles": [
+    "Tank",
+    "Mage"
+   ],
+   "info": {
+    "attack": 3,
+    "defense": 7,
+    "magic": 7,
+    "difficulty": 5
+   },
+   "hp": 644,
+   "armor": 38,
+   "mr": 32,
+   "ad": 69,
+   "range": 125
+  },
+  {
+   "id": "Corki",
+   "key": 42,
+   "name": "Corki",
+   "title": "El Bombardero Osado",
+   "roles": [
+    "Marksman",
+    "Mage"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 3,
+    "magic": 6,
+    "difficulty": 6
+   },
+   "hp": 610,
+   "armor": 27,
+   "mr": 33,
+   "ad": 52,
+   "range": 550
+  },
+  {
+   "id": "Darius",
+   "key": 122,
+   "name": "Darius",
+   "title": "La Mano de Noxus",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 5,
+    "magic": 1,
+    "difficulty": 2
+   },
+   "hp": 652,
+   "armor": 37,
+   "mr": 32,
+   "ad": 64,
+   "range": 175
+  },
+  {
+   "id": "Diana",
+   "key": 131,
+   "name": "Diana",
+   "title": "El Desdén de la Luna",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 7,
+    "defense": 6,
+    "magic": 8,
+    "difficulty": 4
+   },
+   "hp": 640,
+   "armor": 31,
+   "mr": 32,
+   "ad": 57,
+   "range": 150
+  },
+  {
+   "id": "DrMundo",
+   "key": 36,
+   "name": "Dr. Mundo",
+   "title": "El Loco de Zaun",
+   "roles": [
+    "Tank",
+    "Fighter"
+   ],
+   "info": {
+    "attack": 5,
+    "defense": 7,
+    "magic": 6,
+    "difficulty": 5
+   },
+   "hp": 640,
+   "armor": 32,
+   "mr": 29,
+   "ad": 61,
+   "range": 125
+  },
+  {
+   "id": "Draven",
+   "key": 119,
+   "name": "Draven",
+   "title": "El Ejecutor Glorioso",
+   "roles": [
+    "Marksman"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 3,
+    "magic": 1,
+    "difficulty": 8
+   },
+   "hp": 675,
+   "armor": 29,
+   "mr": 33,
+   "ad": 64,
+   "range": 550
+  },
+  {
+   "id": "Ekko",
+   "key": 245,
+   "name": "Ekko",
+   "title": "El Chico que Quebró el Tiempo",
+   "roles": [
+    "Assassin",
+    "Mage"
+   ],
+   "info": {
+    "attack": 5,
+    "defense": 3,
+    "magic": 7,
+    "difficulty": 8
+   },
+   "hp": 655,
+   "armor": 32,
+   "mr": 32,
+   "ad": 58,
+   "range": 125
+  },
+  {
+   "id": "Elise",
+   "key": 60,
+   "name": "Elise",
+   "title": "La Reina de las Arañas",
+   "roles": [
+    "Assassin",
+    "Mage"
+   ],
+   "info": {
+    "attack": 6,
+    "defense": 5,
+    "magic": 7,
+    "difficulty": 9
+   },
+   "hp": 620,
+   "armor": 30,
+   "mr": 30,
+   "ad": 55,
+   "range": 550
+  },
+  {
+   "id": "Evelynn",
+   "key": 28,
+   "name": "Evelynn",
+   "title": "El Abrazo Agónico",
+   "roles": [
+    "Assassin",
+    "Mage"
+   ],
+   "info": {
+    "attack": 4,
+    "defense": 2,
+    "magic": 7,
+    "difficulty": 10
+   },
+   "hp": 642,
+   "armor": 37,
+   "mr": 32,
+   "ad": 61,
+   "range": 125
+  },
+  {
+   "id": "Ezreal",
+   "key": 81,
+   "name": "Ezreal",
+   "title": "El Explorador Pródigo",
+   "roles": [
+    "Marksman",
+    "Mage"
+   ],
+   "info": {
+    "attack": 7,
+    "defense": 2,
+    "magic": 6,
+    "difficulty": 7
+   },
+   "hp": 600,
+   "armor": 24,
+   "mr": 33,
+   "ad": 60,
+   "range": 550
+  },
+  {
+   "id": "Fiddlesticks",
+   "key": 9,
+   "name": "Fiddlesticks",
+   "title": "el Terror Ancestral",
+   "roles": [
+    "Mage",
+    "Support"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 3,
+    "magic": 9,
+    "difficulty": 9
+   },
+   "hp": 650,
+   "armor": 34,
+   "mr": 30,
+   "ad": 55,
+   "range": 480
+  },
+  {
+   "id": "Fiora",
+   "key": 114,
+   "name": "Fiora",
+   "title": "La Estocada Excelsa",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 10,
+    "defense": 4,
+    "magic": 2,
+    "difficulty": 3
+   },
+   "hp": 620,
+   "armor": 33,
+   "mr": 32,
+   "ad": 66,
+   "range": 150
+  },
+  {
+   "id": "Fizz",
+   "key": 105,
+   "name": "Fizz",
+   "title": "El Gamberro de las Mareas",
+   "roles": [
+    "Assassin",
+    "Fighter"
+   ],
+   "info": {
+    "attack": 6,
+    "defense": 4,
+    "magic": 7,
+    "difficulty": 6
+   },
+   "hp": 640,
+   "armor": 26,
+   "mr": 32,
+   "ad": 58,
+   "range": 175
+  },
+  {
+   "id": "Galio",
+   "key": 3,
+   "name": "Galio",
+   "title": "el Coloso",
+   "roles": [
+    "Tank",
+    "Mage"
+   ],
+   "info": {
+    "attack": 1,
+    "defense": 10,
+    "magic": 6,
+    "difficulty": 5
+   },
+   "hp": 600,
+   "armor": 24,
+   "mr": 32,
+   "ad": 59,
+   "range": 150
+  },
+  {
+   "id": "Gangplank",
+   "key": 41,
+   "name": "Gangplank",
+   "title": "El Azote de los Mares",
+   "roles": [
+    "Fighter"
+   ],
+   "info": {
+    "attack": 7,
+    "defense": 6,
+    "magic": 4,
+    "difficulty": 9
+   },
+   "hp": 630,
+   "armor": 31,
+   "mr": 32,
+   "ad": 64,
+   "range": 125
+  },
+  {
+   "id": "Garen",
+   "key": 86,
+   "name": "Garen",
+   "title": "El Poder de Demacia",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 7,
+    "defense": 7,
+    "magic": 1,
+    "difficulty": 5
+   },
+   "hp": 690,
+   "armor": 38,
+   "mr": 32,
+   "ad": 69,
+   "range": 175
+  },
+  {
+   "id": "Gnar",
+   "key": 150,
+   "name": "Gnar",
+   "title": "El Eslabón Perdido",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 6,
+    "defense": 5,
+    "magic": 5,
+    "difficulty": 8
+   },
+   "hp": 540,
+   "armor": 32,
+   "mr": 30,
+   "ad": 60,
+   "range": 175
+  },
+  {
+   "id": "Gragas",
+   "key": 79,
+   "name": "Gragas",
+   "title": "El Camorrista",
+   "roles": [
+    "Fighter",
+    "Mage"
+   ],
+   "info": {
+    "attack": 4,
+    "defense": 7,
+    "magic": 6,
+    "difficulty": 5
+   },
+   "hp": 640,
+   "armor": 38,
+   "mr": 32,
+   "ad": 64,
+   "range": 125
+  },
+  {
+   "id": "Graves",
+   "key": 104,
+   "name": "Graves",
+   "title": "El Forajido",
+   "roles": [
+    "Marksman"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 5,
+    "magic": 3,
+    "difficulty": 3
+   },
+   "hp": 625,
+   "armor": 33,
+   "mr": 33,
+   "ad": 66,
+   "range": 425
+  },
+  {
+   "id": "Gwen",
+   "key": 887,
+   "name": "Gwen",
+   "title": "La Costurera Consagrada",
+   "roles": [
+    "Fighter"
+   ],
+   "info": {
+    "attack": 7,
+    "defense": 4,
+    "magic": 5,
+    "difficulty": 5
+   },
+   "hp": 620,
+   "armor": 39,
+   "mr": 32,
+   "ad": 63,
+   "range": 150
+  },
+  {
+   "id": "Hecarim",
+   "key": 120,
+   "name": "Hecarim",
+   "title": "La Sombra de la Guerra",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 6,
+    "magic": 4,
+    "difficulty": 6
+   },
+   "hp": 625,
+   "armor": 32,
+   "mr": 32,
+   "ad": 66,
+   "range": 175
+  },
+  {
+   "id": "Heimerdinger",
+   "key": 74,
+   "name": "Heimerdinger",
+   "title": "El Inventor Venerado",
+   "roles": [
+    "Mage",
+    "Support"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 6,
+    "magic": 8,
+    "difficulty": 8
+   },
+   "hp": 558,
+   "armor": 19,
+   "mr": 30,
+   "ad": 56,
+   "range": 550
+  },
+  {
+   "id": "Hwei",
+   "key": 910,
+   "name": "Hwei",
+   "title": "el Visionario",
+   "roles": [
+    "Mage",
+    "Support"
+   ],
+   "info": {
+    "attack": 7,
+    "defense": 1,
+    "magic": 8,
+    "difficulty": 9
+   },
+   "hp": 580,
+   "armor": 21,
+   "mr": 30,
+   "ad": 54,
+   "range": 550
+  },
+  {
+   "id": "Illaoi",
+   "key": 420,
+   "name": "Illaoi",
+   "title": "La Sacerdotisa del Kraken",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 6,
+    "magic": 3,
+    "difficulty": 4
+   },
+   "hp": 656,
+   "armor": 35,
+   "mr": 32,
+   "ad": 65,
+   "range": 125
+  },
+  {
+   "id": "Irelia",
+   "key": 39,
+   "name": "Irelia",
+   "title": "la Danza de las Cuchillas",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 7,
+    "defense": 4,
+    "magic": 5,
+    "difficulty": 5
+   },
+   "hp": 630,
+   "armor": 36,
+   "mr": 30,
+   "ad": 65,
+   "range": 200
+  },
+  {
+   "id": "Ivern",
+   "key": 427,
+   "name": "Ivern",
+   "title": "El Padre Arborescente",
+   "roles": [
+    "Support",
+    "Mage"
+   ],
+   "info": {
+    "attack": 3,
+    "defense": 5,
+    "magic": 7,
+    "difficulty": 7
+   },
+   "hp": 630,
+   "armor": 27,
+   "mr": 30,
+   "ad": 50,
+   "range": 475
+  },
+  {
+   "id": "Janna",
+   "key": 40,
+   "name": "Janna",
+   "title": "La Furia de la Tormenta",
+   "roles": [
+    "Support",
+    "Mage"
+   ],
+   "info": {
+    "attack": 3,
+    "defense": 5,
+    "magic": 7,
+    "difficulty": 7
+   },
+   "hp": 570,
+   "armor": 28,
+   "mr": 30,
+   "ad": 47,
+   "range": 550
+  },
+  {
+   "id": "JarvanIV",
+   "key": 59,
+   "name": "Jarvan IV",
+   "title": "El Ejemplo de Demacia",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 6,
+    "defense": 8,
+    "magic": 3,
+    "difficulty": 5
+   },
+   "hp": 640,
+   "armor": 36,
+   "mr": 32,
+   "ad": 64,
+   "range": 175
+  },
+  {
+   "id": "Jax",
+   "key": 24,
+   "name": "Jax",
+   "title": "El Maestro de Armas",
+   "roles": [
+    "Fighter"
+   ],
+   "info": {
+    "attack": 7,
+    "defense": 5,
+    "magic": 7,
+    "difficulty": 5
+   },
+   "hp": 650,
+   "armor": 36,
+   "mr": 32,
+   "ad": 68,
+   "range": 125
+  },
+  {
+   "id": "Jayce",
+   "key": 126,
+   "name": "Jayce",
+   "title": "El Defensor del Mañana",
+   "roles": [
+    "Fighter",
+    "Marksman"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 4,
+    "magic": 3,
+    "difficulty": 7
+   },
+   "hp": 590,
+   "armor": 22,
+   "mr": 30,
+   "ad": 59,
+   "range": 125
+  },
+  {
+   "id": "Jhin",
+   "key": 202,
+   "name": "Jhin",
+   "title": "El Virtuoso",
+   "roles": [
+    "Marksman",
+    "Mage"
+   ],
+   "info": {
+    "attack": 10,
+    "defense": 2,
+    "magic": 6,
+    "difficulty": 6
+   },
+   "hp": 655,
+   "armor": 24,
+   "mr": 33,
+   "ad": 61,
+   "range": 550
+  },
+  {
+   "id": "Jinx",
+   "key": 222,
+   "name": "Jinx",
+   "title": "La Bala Perdida",
+   "roles": [
+    "Marksman"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 2,
+    "magic": 4,
+    "difficulty": 6
+   },
+   "hp": 610,
+   "armor": 26,
+   "mr": 33,
+   "ad": 59,
+   "range": 525
+  },
+  {
+   "id": "KSante",
+   "key": 897,
+   "name": "K'Sante",
+   "title": "el Orgullo de Nazumah",
+   "roles": [
+    "Tank",
+    "Fighter"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 8,
+    "magic": 7,
+    "difficulty": 9
+   },
+   "hp": 625,
+   "armor": 36,
+   "mr": 30,
+   "ad": 64,
+   "range": 150
+  },
+  {
+   "id": "Kaisa",
+   "key": 145,
+   "name": "Kai'Sa",
+   "title": "La Hija del Vacío",
+   "roles": [
+    "Marksman",
+    "Mage"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 5,
+    "magic": 3,
+    "difficulty": 6
+   },
+   "hp": 640,
+   "armor": 25,
+   "mr": 33,
+   "ad": 59,
+   "range": 525
+  },
+  {
+   "id": "Kalista",
+   "key": 429,
+   "name": "Kalista",
+   "title": "El Espíritu de la Venganza",
+   "roles": [
+    "Marksman"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 2,
+    "magic": 4,
+    "difficulty": 7
+   },
+   "hp": 560,
+   "armor": 24,
+   "mr": 33,
+   "ad": 57,
+   "range": 525
+  },
+  {
+   "id": "Karma",
+   "key": 43,
+   "name": "Karma",
+   "title": "La Iluminada",
+   "roles": [
+    "Mage",
+    "Support"
+   ],
+   "info": {
+    "attack": 1,
+    "defense": 7,
+    "magic": 8,
+    "difficulty": 5
+   },
+   "hp": 630,
+   "armor": 28,
+   "mr": 30,
+   "ad": 49,
+   "range": 525
+  },
+  {
+   "id": "Karthus",
+   "key": 30,
+   "name": "Karthus",
+   "title": "La Voz de la Muerte",
+   "roles": [
+    "Mage"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 2,
+    "magic": 10,
+    "difficulty": 7
+   },
+   "hp": 620,
+   "armor": 21,
+   "mr": 30,
+   "ad": 46,
+   "range": 450
+  },
+  {
+   "id": "Kassadin",
+   "key": 38,
+   "name": "Kassadin",
+   "title": "El Caminante del Vacío",
+   "roles": [
+    "Assassin",
+    "Mage"
+   ],
+   "info": {
+    "attack": 3,
+    "defense": 5,
+    "magic": 8,
+    "difficulty": 8
+   },
+   "hp": 646,
+   "armor": 21,
+   "mr": 30,
+   "ad": 59,
+   "range": 150
+  },
+  {
+   "id": "Katarina",
+   "key": 55,
+   "name": "Katarina",
+   "title": "La Cuchilla Siniestra",
+   "roles": [
+    "Assassin",
+    "Mage"
+   ],
+   "info": {
+    "attack": 4,
+    "defense": 3,
+    "magic": 9,
+    "difficulty": 8
+   },
+   "hp": 672,
+   "armor": 32,
+   "mr": 32,
+   "ad": 58,
+   "range": 125
+  },
+  {
+   "id": "Kayle",
+   "key": 10,
+   "name": "Kayle",
+   "title": "la Justa",
+   "roles": [
+    "Marksman",
+    "Mage"
+   ],
+   "info": {
+    "attack": 6,
+    "defense": 6,
+    "magic": 7,
+    "difficulty": 7
+   },
+   "hp": 670,
+   "armor": 26,
+   "mr": 22,
+   "ad": 50,
+   "range": 175
+  },
+  {
+   "id": "Kayn",
+   "key": 141,
+   "name": "Kayn",
+   "title": "la Guadaña de las Sombras",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 10,
+    "defense": 6,
+    "magic": 1,
+    "difficulty": 8
+   },
+   "hp": 655,
+   "armor": 38,
+   "mr": 32,
+   "ad": 68,
+   "range": 175
+  },
+  {
+   "id": "Kennen",
+   "key": 85,
+   "name": "Kennen",
+   "title": "El Corazón de la Tempestad",
+   "roles": [
+    "Mage"
+   ],
+   "info": {
+    "attack": 6,
+    "defense": 4,
+    "magic": 7,
+    "difficulty": 4
+   },
+   "hp": 580,
+   "armor": 29,
+   "mr": 30,
+   "ad": 48,
+   "range": 550
+  },
+  {
+   "id": "Khazix",
+   "key": 121,
+   "name": "Kha'Zix",
+   "title": "El Saqueador del Vacío",
+   "roles": [
+    "Assassin"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 4,
+    "magic": 3,
+    "difficulty": 6
+   },
+   "hp": 643,
+   "armor": 32,
+   "mr": 32,
+   "ad": 60,
+   "range": 125
+  },
+  {
+   "id": "Kindred",
+   "key": 203,
+   "name": "Kindred",
+   "title": "Los Cazadores Eternos",
+   "roles": [
+    "Marksman"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 2,
+    "magic": 2,
+    "difficulty": 4
+   },
+   "hp": 595,
+   "armor": 29,
+   "mr": 33,
+   "ad": 65,
+   "range": 500
+  },
+  {
+   "id": "Kled",
+   "key": 240,
+   "name": "Kled",
+   "title": "El Jinete Cascarrabias",
+   "roles": [
+    "Fighter"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 2,
+    "magic": 2,
+    "difficulty": 7
+   },
+   "hp": 410,
+   "armor": 35,
+   "mr": 28,
+   "ad": 65,
+   "range": 125
+  },
+  {
+   "id": "KogMaw",
+   "key": 96,
+   "name": "Kog'Maw",
+   "title": "La Boca del Abismo",
+   "roles": [
+    "Marksman",
+    "Mage"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 2,
+    "magic": 5,
+    "difficulty": 6
+   },
+   "hp": 635,
+   "armor": 24,
+   "mr": 33,
+   "ad": 61,
+   "range": 500
+  },
+  {
+   "id": "Leblanc",
+   "key": 7,
+   "name": "LeBlanc",
+   "title": "La Embaucadora",
+   "roles": [
+    "Assassin",
+    "Mage"
+   ],
+   "info": {
+    "attack": 1,
+    "defense": 4,
+    "magic": 10,
+    "difficulty": 9
+   },
+   "hp": 598,
+   "armor": 22,
+   "mr": 30,
+   "ad": 55,
+   "range": 525
+  },
+  {
+   "id": "LeeSin",
+   "key": 64,
+   "name": "Lee Sin",
+   "title": "El Monje Ciego",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 5,
+    "magic": 3,
+    "difficulty": 6
+   },
+   "hp": 645,
+   "armor": 36,
+   "mr": 32,
+   "ad": 66,
+   "range": 125
+  },
+  {
+   "id": "Leona",
+   "key": 89,
+   "name": "Leona",
+   "title": "El Amanecer Radiante",
+   "roles": [
+    "Tank",
+    "Support"
+   ],
+   "info": {
+    "attack": 4,
+    "defense": 8,
+    "magic": 3,
+    "difficulty": 4
+   },
+   "hp": 646,
+   "armor": 43,
+   "mr": 32,
+   "ad": 60,
+   "range": 125
+  },
+  {
+   "id": "Lillia",
+   "key": 876,
+   "name": "Lillia",
+   "title": "el Tímido Florecer",
+   "roles": [
+    "Fighter",
+    "Mage"
+   ],
+   "info": {
+    "attack": 0,
+    "defense": 2,
+    "magic": 10,
+    "difficulty": 8
+   },
+   "hp": 605,
+   "armor": 24,
+   "mr": 32,
+   "ad": 61,
+   "range": 325
+  },
+  {
+   "id": "Lissandra",
+   "key": 127,
+   "name": "Lissandra",
+   "title": "La Bruja de Hielo",
+   "roles": [
+    "Mage"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 5,
+    "magic": 8,
+    "difficulty": 6
+   },
+   "hp": 620,
+   "armor": 22,
+   "mr": 30,
+   "ad": 55,
+   "range": 550
+  },
+  {
+   "id": "Locke",
+   "key": 805,
+   "name": "Locke",
+   "title": "el Exorcista Ceniciento",
+   "roles": [
+    "Assassin",
+    "Mage"
+   ],
+   "info": {
+    "attack": 6,
+    "defense": 4,
+    "magic": 2,
+    "difficulty": 5
+   },
+   "hp": 620,
+   "armor": 32,
+   "mr": 32,
+   "ad": 58,
+   "range": 125
+  },
+  {
+   "id": "Lucian",
+   "key": 236,
+   "name": "Lucian",
+   "title": "El Destello Purificador",
+   "roles": [
+    "Marksman",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 5,
+    "magic": 3,
+    "difficulty": 6
+   },
+   "hp": 641,
+   "armor": 28,
+   "mr": 33,
+   "ad": 60,
+   "range": 500
+  },
+  {
+   "id": "Lulu",
+   "key": 117,
+   "name": "Lulu",
+   "title": "El Hada Hechicera",
+   "roles": [
+    "Support",
+    "Mage"
+   ],
+   "info": {
+    "attack": 4,
+    "defense": 5,
+    "magic": 7,
+    "difficulty": 5
+   },
+   "hp": 565,
+   "armor": 26,
+   "mr": 30,
+   "ad": 47,
+   "range": 550
+  },
+  {
+   "id": "Lux",
+   "key": 99,
+   "name": "Lux",
+   "title": "La Dama Luminosa",
+   "roles": [
+    "Mage",
+    "Support"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 4,
+    "magic": 9,
+    "difficulty": 5
+   },
+   "hp": 580,
+   "armor": 21,
+   "mr": 30,
+   "ad": 54,
+   "range": 550
+  },
+  {
+   "id": "MasterYi",
+   "key": 11,
+   "name": "Maestro Yi",
+   "title": "El Espadachín Wuju",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 10,
+    "defense": 4,
+    "magic": 2,
+    "difficulty": 4
+   },
+   "hp": 640,
+   "armor": 33,
+   "mr": 32,
+   "ad": 65,
+   "range": 175
+  },
+  {
+   "id": "Malphite",
+   "key": 54,
+   "name": "Malphite",
+   "title": "El Fragmento del Monolito",
+   "roles": [
+    "Tank",
+    "Mage"
+   ],
+   "info": {
+    "attack": 5,
+    "defense": 9,
+    "magic": 7,
+    "difficulty": 2
+   },
+   "hp": 665,
+   "armor": 40,
+   "mr": 28,
+   "ad": 62,
+   "range": 125
+  },
+  {
+   "id": "Malzahar",
+   "key": 90,
+   "name": "Malzahar",
+   "title": "El Profeta del Vacío",
+   "roles": [
+    "Mage"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 2,
+    "magic": 9,
+    "difficulty": 6
+   },
+   "hp": 580,
+   "armor": 18,
+   "mr": 30,
+   "ad": 55,
+   "range": 500
+  },
+  {
+   "id": "Maokai",
+   "key": 57,
+   "name": "Maokai",
+   "title": "El Treant Retorcido",
+   "roles": [
+    "Tank",
+    "Support"
+   ],
+   "info": {
+    "attack": 3,
+    "defense": 8,
+    "magic": 6,
+    "difficulty": 3
+   },
+   "hp": 665,
+   "armor": 35,
+   "mr": 32,
+   "ad": 64,
+   "range": 125
+  },
+  {
+   "id": "Mel",
+   "key": 800,
+   "name": "Mel",
+   "title": "el Reflejo del Alma",
+   "roles": [
+    "Mage",
+    "Support"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 4,
+    "magic": 9,
+    "difficulty": 5
+   },
+   "hp": 590,
+   "armor": 21,
+   "mr": 30,
+   "ad": 52,
+   "range": 550
+  },
+  {
+   "id": "Milio",
+   "key": 902,
+   "name": "Milio",
+   "title": "la Llama Serena",
+   "roles": [
+    "Support",
+    "Mage"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 4,
+    "magic": 8,
+    "difficulty": 5
+   },
+   "hp": 560,
+   "armor": 26,
+   "mr": 30,
+   "ad": 48,
+   "range": 525
+  },
+  {
+   "id": "MissFortune",
+   "key": 21,
+   "name": "Miss Fortune",
+   "title": "La Cazarrecompensas",
+   "roles": [
+    "Marksman",
+    "Mage"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 2,
+    "magic": 5,
+    "difficulty": 1
+   },
+   "hp": 625,
+   "armor": 25,
+   "mr": 33,
+   "ad": 55,
+   "range": 550
+  },
+  {
+   "id": "Mordekaiser",
+   "key": 82,
+   "name": "Mordekaiser",
+   "title": "La Pesadilla de Hierro",
+   "roles": [
+    "Fighter",
+    "Mage"
+   ],
+   "info": {
+    "attack": 4,
+    "defense": 6,
+    "magic": 7,
+    "difficulty": 4
+   },
+   "hp": 645,
+   "armor": 37,
+   "mr": 32,
+   "ad": 61,
+   "range": 175
+  },
+  {
+   "id": "Morgana",
+   "key": 25,
+   "name": "Morgana",
+   "title": "la Caída",
+   "roles": [
+    "Support",
+    "Mage"
+   ],
+   "info": {
+    "attack": 1,
+    "defense": 6,
+    "magic": 8,
+    "difficulty": 1
+   },
+   "hp": 630,
+   "armor": 25,
+   "mr": 30,
+   "ad": 56,
+   "range": 450
+  },
+  {
+   "id": "Naafiri",
+   "key": 950,
+   "name": "Naafiri",
+   "title": "Sabuesa de las Mil Dentelladas",
+   "roles": [
+    "Assassin",
+    "Fighter"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 5,
+    "magic": 0,
+    "difficulty": 2
+   },
+   "hp": 610,
+   "armor": 28,
+   "mr": 32,
+   "ad": 55,
+   "range": 125
+  },
+  {
+   "id": "Nami",
+   "key": 267,
+   "name": "Nami",
+   "title": "La Invocadora de Mareas",
+   "roles": [
+    "Support",
+    "Mage"
+   ],
+   "info": {
+    "attack": 4,
+    "defense": 3,
+    "magic": 7,
+    "difficulty": 5
+   },
+   "hp": 560,
+   "armor": 29,
+   "mr": 30,
+   "ad": 54,
+   "range": 550
+  },
+  {
+   "id": "Nasus",
+   "key": 75,
+   "name": "Nasus",
+   "title": "El Guardián de las Arenas",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 7,
+    "defense": 5,
+    "magic": 6,
+    "difficulty": 6
+   },
+   "hp": 650,
+   "armor": 34,
+   "mr": 32,
+   "ad": 67,
+   "range": 125
+  },
+  {
+   "id": "Nautilus",
+   "key": 111,
+   "name": "Nautilus",
+   "title": "El Titán Abisal",
+   "roles": [
+    "Tank",
+    "Support"
+   ],
+   "info": {
+    "attack": 4,
+    "defense": 6,
+    "magic": 6,
+    "difficulty": 6
+   },
+   "hp": 646,
+   "armor": 39,
+   "mr": 32,
+   "ad": 58,
+   "range": 175
+  },
+  {
+   "id": "Neeko",
+   "key": 518,
+   "name": "Neeko",
+   "title": "la Camaleona Curiosa",
+   "roles": [
+    "Mage",
+    "Support"
+   ],
+   "info": {
+    "attack": 1,
+    "defense": 1,
+    "magic": 9,
+    "difficulty": 5
+   },
+   "hp": 610,
+   "armor": 21,
+   "mr": 30,
+   "ad": 48,
+   "range": 550
+  },
+  {
+   "id": "Nidalee",
+   "key": 76,
+   "name": "Nidalee",
+   "title": "La Cazadora Bestial",
+   "roles": [
+    "Assassin",
+    "Mage"
+   ],
+   "info": {
+    "attack": 5,
+    "defense": 4,
+    "magic": 7,
+    "difficulty": 8
+   },
+   "hp": 610,
+   "armor": 32,
+   "mr": 30,
+   "ad": 58,
+   "range": 525
+  },
+  {
+   "id": "Nilah",
+   "key": 895,
+   "name": "Nilah",
+   "title": "la Alegría Desatada",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 4,
+    "magic": 4,
+    "difficulty": 10
+   },
+   "hp": 570,
+   "armor": 27,
+   "mr": 32,
+   "ad": 58,
+   "range": 225
+  },
+  {
+   "id": "Nocturne",
+   "key": 56,
+   "name": "Nocturne",
+   "title": "La Pesadilla Eterna",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 5,
+    "magic": 2,
+    "difficulty": 4
+   },
+   "hp": 640,
+   "armor": 36,
+   "mr": 32,
+   "ad": 62,
+   "range": 125
+  },
+  {
+   "id": "Nunu",
+   "key": 20,
+   "name": "Nunu y Willump",
+   "title": "Un Niño y su Yeti",
+   "roles": [
+    "Tank",
+    "Mage"
+   ],
+   "info": {
+    "attack": 4,
+    "defense": 6,
+    "magic": 7,
+    "difficulty": 4
+   },
+   "hp": 610,
+   "armor": 29,
+   "mr": 32,
+   "ad": 61,
+   "range": 125
+  },
+  {
+   "id": "Olaf",
+   "key": 2,
+   "name": "Olaf",
+   "title": "El Berserker",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 5,
+    "magic": 3,
+    "difficulty": 3
+   },
+   "hp": 645,
+   "armor": 35,
+   "mr": 32,
+   "ad": 68,
+   "range": 125
+  },
+  {
+   "id": "Orianna",
+   "key": 61,
+   "name": "Orianna",
+   "title": "La Dama Mecánica",
+   "roles": [
+    "Mage",
+    "Support"
+   ],
+   "info": {
+    "attack": 4,
+    "defense": 3,
+    "magic": 9,
+    "difficulty": 7
+   },
+   "hp": 565,
+   "armor": 20,
+   "mr": 26,
+   "ad": 44,
+   "range": 525
+  },
+  {
+   "id": "Ornn",
+   "key": 516,
+   "name": "Ornn",
+   "title": "Las Llamas de la Forja",
+   "roles": [
+    "Tank"
+   ],
+   "info": {
+    "attack": 5,
+    "defense": 9,
+    "magic": 3,
+    "difficulty": 5
+   },
+   "hp": 660,
+   "armor": 33,
+   "mr": 32,
+   "ad": 69,
+   "range": 175
+  },
+  {
+   "id": "Pantheon",
+   "key": 80,
+   "name": "Pantheon",
+   "title": "la Lanza Inquebrantable",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 4,
+    "magic": 3,
+    "difficulty": 4
+   },
+   "hp": 650,
+   "armor": 40,
+   "mr": 28,
+   "ad": 64,
+   "range": 175
+  },
+  {
+   "id": "Poppy",
+   "key": 78,
+   "name": "Poppy",
+   "title": "La Guardiana del Martillo",
+   "roles": [
+    "Tank",
+    "Fighter"
+   ],
+   "info": {
+    "attack": 6,
+    "defense": 7,
+    "magic": 2,
+    "difficulty": 6
+   },
+   "hp": 610,
+   "armor": 35,
+   "mr": 32,
+   "ad": 56,
+   "range": 125
+  },
+  {
+   "id": "Pyke",
+   "key": 555,
+   "name": "Pyke",
+   "title": "el Destripador de los Puertos",
+   "roles": [
+    "Support",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 3,
+    "magic": 1,
+    "difficulty": 7
+   },
+   "hp": 670,
+   "armor": 37,
+   "mr": 32,
+   "ad": 62,
+   "range": 150
+  },
+  {
+   "id": "Qiyana",
+   "key": 246,
+   "name": "Qiyana",
+   "title": "La Emperatriz de los Elementos",
+   "roles": [
+    "Assassin"
+   ],
+   "info": {
+    "attack": 0,
+    "defense": 2,
+    "magic": 4,
+    "difficulty": 8
+   },
+   "hp": 590,
+   "armor": 31,
+   "mr": 32,
+   "ad": 64,
+   "range": 150
+  },
+  {
+   "id": "Quinn",
+   "key": 133,
+   "name": "Quinn",
+   "title": "Las Alas de Demacia",
+   "roles": [
+    "Marksman",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 4,
+    "magic": 2,
+    "difficulty": 5
+   },
+   "hp": 565,
+   "armor": 28,
+   "mr": 33,
+   "ad": 59,
+   "range": 525
+  },
+  {
+   "id": "Rakan",
+   "key": 497,
+   "name": "Rakan",
+   "title": "El Encantador",
+   "roles": [
+    "Support"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 4,
+    "magic": 8,
+    "difficulty": 5
+   },
+   "hp": 610,
+   "armor": 30,
+   "mr": 32,
+   "ad": 62,
+   "range": 300
+  },
+  {
+   "id": "Rammus",
+   "key": 33,
+   "name": "Rammus",
+   "title": "El Armadurillo",
+   "roles": [
+    "Tank"
+   ],
+   "info": {
+    "attack": 4,
+    "defense": 10,
+    "magic": 5,
+    "difficulty": 5
+   },
+   "hp": 645,
+   "armor": 35,
+   "mr": 32,
+   "ad": 65,
+   "range": 125
+  },
+  {
+   "id": "RekSai",
+   "key": 421,
+   "name": "Rek'Sai",
+   "title": "La Amenaza Subterránea",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 5,
+    "magic": 2,
+    "difficulty": 3
+   },
+   "hp": 600,
+   "armor": 35,
+   "mr": 32,
+   "ad": 62,
+   "range": 175
+  },
+  {
+   "id": "Rell",
+   "key": 526,
+   "name": "Rell",
+   "title": "la Dama de Hierro",
+   "roles": [
+    "Tank",
+    "Support"
+   ],
+   "info": {
+    "attack": 0,
+    "defense": 0,
+    "magic": 0,
+    "difficulty": 0
+   },
+   "hp": 620,
+   "armor": 30,
+   "mr": 28,
+   "ad": 55,
+   "range": 175
+  },
+  {
+   "id": "Renata",
+   "key": 888,
+   "name": "Renata Glasc",
+   "title": "la Baronesa Química",
+   "roles": [
+    "Support",
+    "Mage"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 6,
+    "magic": 9,
+    "difficulty": 8
+   },
+   "hp": 545,
+   "armor": 27,
+   "mr": 30,
+   "ad": 49,
+   "range": 550
+  },
+  {
+   "id": "Renekton",
+   "key": 58,
+   "name": "Renekton",
+   "title": "El Carnicero de las Arenas",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 5,
+    "magic": 2,
+    "difficulty": 3
+   },
+   "hp": 660,
+   "armor": 35,
+   "mr": 28,
+   "ad": 69,
+   "range": 125
+  },
+  {
+   "id": "Rengar",
+   "key": 107,
+   "name": "Rengar",
+   "title": "El Acechador Orgulloso",
+   "roles": [
+    "Assassin",
+    "Fighter"
+   ],
+   "info": {
+    "attack": 7,
+    "defense": 4,
+    "magic": 2,
+    "difficulty": 8
+   },
+   "hp": 590,
+   "armor": 34,
+   "mr": 32,
+   "ad": 68,
+   "range": 125
+  },
+  {
+   "id": "Riven",
+   "key": 92,
+   "name": "Riven",
+   "title": "La Exiliada",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 5,
+    "magic": 1,
+    "difficulty": 8
+   },
+   "hp": 630,
+   "armor": 33,
+   "mr": 32,
+   "ad": 64,
+   "range": 125
+  },
+  {
+   "id": "Rumble",
+   "key": 68,
+   "name": "Rumble",
+   "title": "La Amenaza Mecánica",
+   "roles": [
+    "Fighter",
+    "Mage"
+   ],
+   "info": {
+    "attack": 3,
+    "defense": 6,
+    "magic": 8,
+    "difficulty": 10
+   },
+   "hp": 640,
+   "armor": 36,
+   "mr": 28,
+   "ad": 64,
+   "range": 125
+  },
+  {
+   "id": "Ryze",
+   "key": 13,
+   "name": "Ryze",
+   "title": "El Hechicero Rúnico",
+   "roles": [
+    "Mage"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 2,
+    "magic": 10,
+    "difficulty": 7
+   },
+   "hp": 620,
+   "armor": 22,
+   "mr": 32,
+   "ad": 55,
+   "range": 550
+  },
+  {
+   "id": "Samira",
+   "key": 360,
+   "name": "Samira",
+   "title": "la Rosa del Desierto",
+   "roles": [
+    "Marksman",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 5,
+    "magic": 3,
+    "difficulty": 6
+   },
+   "hp": 630,
+   "armor": 26,
+   "mr": 33,
+   "ad": 57,
+   "range": 500
+  },
+  {
+   "id": "Sejuani",
+   "key": 113,
+   "name": "Sejuani",
+   "title": "La Furia del Norte",
+   "roles": [
+    "Tank"
+   ],
+   "info": {
+    "attack": 5,
+    "defense": 7,
+    "magic": 6,
+    "difficulty": 4
+   },
+   "hp": 630,
+   "armor": 34,
+   "mr": 32,
+   "ad": 66,
+   "range": 150
+  },
+  {
+   "id": "Senna",
+   "key": 235,
+   "name": "Senna",
+   "title": "la Redentora",
+   "roles": [
+    "Support",
+    "Marksman"
+   ],
+   "info": {
+    "attack": 7,
+    "defense": 2,
+    "magic": 6,
+    "difficulty": 7
+   },
+   "hp": 530,
+   "armor": 25,
+   "mr": 33,
+   "ad": 50,
+   "range": 600
+  },
+  {
+   "id": "Seraphine",
+   "key": 147,
+   "name": "Seraphine",
+   "title": "la Cantante Soñadora",
+   "roles": [
+    "Support",
+    "Mage"
+   ],
+   "info": {
+    "attack": 0,
+    "defense": 0,
+    "magic": 0,
+    "difficulty": 0
+   },
+   "hp": 570,
+   "armor": 26,
+   "mr": 30,
+   "ad": 50,
+   "range": 525
+  },
+  {
+   "id": "Sett",
+   "key": 875,
+   "name": "Sett",
+   "title": "el Jefe",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 5,
+    "magic": 1,
+    "difficulty": 2
+   },
+   "hp": 670,
+   "armor": 33,
+   "mr": 28,
+   "ad": 60,
+   "range": 125
+  },
+  {
+   "id": "Shaco",
+   "key": 35,
+   "name": "Shaco",
+   "title": "El Bufón Siniestro",
+   "roles": [
+    "Assassin"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 4,
+    "magic": 6,
+    "difficulty": 9
+   },
+   "hp": 630,
+   "armor": 30,
+   "mr": 32,
+   "ad": 63,
+   "range": 125
+  },
+  {
+   "id": "Shen",
+   "key": 98,
+   "name": "Shen",
+   "title": "El Ojo del Crepúsculo",
+   "roles": [
+    "Tank"
+   ],
+   "info": {
+    "attack": 3,
+    "defense": 9,
+    "magic": 3,
+    "difficulty": 4
+   },
+   "hp": 610,
+   "armor": 34,
+   "mr": 32,
+   "ad": 64,
+   "range": 125
+  },
+  {
+   "id": "Shyvana",
+   "key": 102,
+   "name": "Shyvana",
+   "title": "la Medio Dragón",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 6,
+    "magic": 3,
+    "difficulty": 4
+   },
+   "hp": 625,
+   "armor": 35,
+   "mr": 32,
+   "ad": 62,
+   "range": 150
+  },
+  {
+   "id": "Singed",
+   "key": 27,
+   "name": "Singed",
+   "title": "El Químico Loco",
+   "roles": [
+    "Tank",
+    "Mage"
+   ],
+   "info": {
+    "attack": 4,
+    "defense": 8,
+    "magic": 7,
+    "difficulty": 5
+   },
+   "hp": 650,
+   "armor": 34,
+   "mr": 32,
+   "ad": 63,
+   "range": 125
+  },
+  {
+   "id": "Sion",
+   "key": 14,
+   "name": "Sion",
+   "title": "El Coloso no Muerto",
+   "roles": [
+    "Tank",
+    "Fighter"
+   ],
+   "info": {
+    "attack": 5,
+    "defense": 9,
+    "magic": 3,
+    "difficulty": 5
+   },
+   "hp": 655,
+   "armor": 36,
+   "mr": 32,
+   "ad": 68,
+   "range": 175
+  },
+  {
+   "id": "Sivir",
+   "key": 15,
+   "name": "Sivir",
+   "title": "La Señora de la Batalla",
+   "roles": [
+    "Marksman"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 3,
+    "magic": 1,
+    "difficulty": 4
+   },
+   "hp": 600,
+   "armor": 30,
+   "mr": 33,
+   "ad": 60,
+   "range": 500
+  },
+  {
+   "id": "Skarner",
+   "key": 72,
+   "name": "Skarner",
+   "title": "el Soberano Primigenio",
+   "roles": [
+    "Tank",
+    "Fighter"
+   ],
+   "info": {
+    "attack": 7,
+    "defense": 8,
+    "magic": 5,
+    "difficulty": 5
+   },
+   "hp": 630,
+   "armor": 33,
+   "mr": 32,
+   "ad": 63,
+   "range": 150
+  },
+  {
+   "id": "Smolder",
+   "key": 901,
+   "name": "Smolder",
+   "title": "el Heredero de las Llamas",
+   "roles": [
+    "Marksman",
+    "Mage"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 2,
+    "magic": 5,
+    "difficulty": 6
+   },
+   "hp": 575,
+   "armor": 24,
+   "mr": 33,
+   "ad": 58,
+   "range": 550
+  },
+  {
+   "id": "Sona",
+   "key": 37,
+   "name": "Sona",
+   "title": "La Virtuosa de las Cuerdas",
+   "roles": [
+    "Support",
+    "Mage"
+   ],
+   "info": {
+    "attack": 5,
+    "defense": 2,
+    "magic": 8,
+    "difficulty": 4
+   },
+   "hp": 550,
+   "armor": 26,
+   "mr": 30,
+   "ad": 49,
+   "range": 550
+  },
+  {
+   "id": "Soraka",
+   "key": 16,
+   "name": "Soraka",
+   "title": "La Hija de las Estrellas",
+   "roles": [
+    "Support",
+    "Mage"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 5,
+    "magic": 7,
+    "difficulty": 3
+   },
+   "hp": 605,
+   "armor": 32,
+   "mr": 30,
+   "ad": 50,
+   "range": 550
+  },
+  {
+   "id": "Swain",
+   "key": 50,
+   "name": "Swain",
+   "title": "el Gran General de Noxus",
+   "roles": [
+    "Mage",
+    "Support"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 6,
+    "magic": 9,
+    "difficulty": 8
+   },
+   "hp": 595,
+   "armor": 23,
+   "mr": 34,
+   "ad": 58,
+   "range": 525
+  },
+  {
+   "id": "Sylas",
+   "key": 517,
+   "name": "Sylas",
+   "title": "el Desencadenado",
+   "roles": [
+    "Mage",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 3,
+    "defense": 4,
+    "magic": 8,
+    "difficulty": 5
+   },
+   "hp": 600,
+   "armor": 29,
+   "mr": 32,
+   "ad": 61,
+   "range": 175
+  },
+  {
+   "id": "Syndra",
+   "key": 134,
+   "name": "Syndra",
+   "title": "La Soberana Oscura",
+   "roles": [
+    "Mage"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 3,
+    "magic": 9,
+    "difficulty": 8
+   },
+   "hp": 583,
+   "armor": 25,
+   "mr": 30,
+   "ad": 54,
+   "range": 550
+  },
+  {
+   "id": "TahmKench",
+   "key": 223,
+   "name": "Tahm Kench",
+   "title": "El Rey del Río",
+   "roles": [
+    "Tank",
+    "Support"
+   ],
+   "info": {
+    "attack": 3,
+    "defense": 9,
+    "magic": 6,
+    "difficulty": 5
+   },
+   "hp": 640,
+   "armor": 39,
+   "mr": 32,
+   "ad": 56,
+   "range": 175
+  },
+  {
+   "id": "Taliyah",
+   "key": 163,
+   "name": "Taliyah",
+   "title": "La Tejedora de Piedra",
+   "roles": [
+    "Mage",
+    "Support"
+   ],
+   "info": {
+    "attack": 1,
+    "defense": 7,
+    "magic": 8,
+    "difficulty": 5
+   },
+   "hp": 550,
+   "armor": 18,
+   "mr": 28,
+   "ad": 58,
+   "range": 525
+  },
+  {
+   "id": "Talon",
+   "key": 91,
+   "name": "Talon",
+   "title": "La Sombra de la Espada",
+   "roles": [
+    "Assassin"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 3,
+    "magic": 1,
+    "difficulty": 7
+   },
+   "hp": 658,
+   "armor": 30,
+   "mr": 36,
+   "ad": 68,
+   "range": 125
+  },
+  {
+   "id": "Taric",
+   "key": 44,
+   "name": "Taric",
+   "title": "El Escudo de Valoran",
+   "roles": [
+    "Support",
+    "Tank"
+   ],
+   "info": {
+    "attack": 4,
+    "defense": 8,
+    "magic": 5,
+    "difficulty": 3
+   },
+   "hp": 645,
+   "armor": 40,
+   "mr": 28,
+   "ad": 55,
+   "range": 150
+  },
+  {
+   "id": "Teemo",
+   "key": 17,
+   "name": "Teemo",
+   "title": "El Explorador Veloz",
+   "roles": [
+    "Marksman",
+    "Mage"
+   ],
+   "info": {
+    "attack": 5,
+    "defense": 3,
+    "magic": 7,
+    "difficulty": 6
+   },
+   "hp": 615,
+   "armor": 24,
+   "mr": 30,
+   "ad": 54,
+   "range": 500
+  },
+  {
+   "id": "Thresh",
+   "key": 412,
+   "name": "Thresh",
+   "title": "El Carcelero Implacable",
+   "roles": [
+    "Support",
+    "Tank"
+   ],
+   "info": {
+    "attack": 5,
+    "defense": 6,
+    "magic": 6,
+    "difficulty": 7
+   },
+   "hp": 620,
+   "armor": 33,
+   "mr": 30,
+   "ad": 54,
+   "range": 450
+  },
+  {
+   "id": "Tristana",
+   "key": 18,
+   "name": "Tristana",
+   "title": "La Artillera Yordle",
+   "roles": [
+    "Marksman",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 3,
+    "magic": 5,
+    "difficulty": 4
+   },
+   "hp": 640,
+   "armor": 30,
+   "mr": 33,
+   "ad": 60,
+   "range": 550
+  },
+  {
+   "id": "Trundle",
+   "key": 48,
+   "name": "Trundle",
+   "title": "El Rey Trol",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 7,
+    "defense": 6,
+    "magic": 2,
+    "difficulty": 5
+   },
+   "hp": 650,
+   "armor": 37,
+   "mr": 32,
+   "ad": 68,
+   "range": 175
+  },
+  {
+   "id": "Tryndamere",
+   "key": 23,
+   "name": "Tryndamere",
+   "title": "El Rey Bárbaro",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 10,
+    "defense": 5,
+    "magic": 2,
+    "difficulty": 5
+   },
+   "hp": 696,
+   "armor": 33,
+   "mr": 32,
+   "ad": 66,
+   "range": 175
+  },
+  {
+   "id": "TwistedFate",
+   "key": 4,
+   "name": "Twisted Fate",
+   "title": "El Maestro de las Cartas",
+   "roles": [
+    "Mage",
+    "Marksman"
+   ],
+   "info": {
+    "attack": 6,
+    "defense": 2,
+    "magic": 6,
+    "difficulty": 9
+   },
+   "hp": 604,
+   "armor": 24,
+   "mr": 30,
+   "ad": 52,
+   "range": 525
+  },
+  {
+   "id": "Twitch",
+   "key": 29,
+   "name": "Twitch",
+   "title": "La Rata Apestada",
+   "roles": [
+    "Marksman",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 2,
+    "magic": 3,
+    "difficulty": 6
+   },
+   "hp": 630,
+   "armor": 27,
+   "mr": 33,
+   "ad": 59,
+   "range": 550
+  },
+  {
+   "id": "Udyr",
+   "key": 77,
+   "name": "Udyr",
+   "title": "El Caminante Espiritual",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 7,
+    "magic": 4,
+    "difficulty": 7
+   },
+   "hp": 664,
+   "armor": 31,
+   "mr": 32,
+   "ad": 62,
+   "range": 125
+  },
+  {
+   "id": "Urgot",
+   "key": 6,
+   "name": "Urgot",
+   "title": "la Pesadilla Mecánica",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 5,
+    "magic": 3,
+    "difficulty": 8
+   },
+   "hp": 655,
+   "armor": 36,
+   "mr": 32,
+   "ad": 63,
+   "range": 350
+  },
+  {
+   "id": "Varus",
+   "key": 110,
+   "name": "Varus",
+   "title": "La Flecha del Castigo",
+   "roles": [
+    "Marksman",
+    "Mage"
+   ],
+   "info": {
+    "attack": 7,
+    "defense": 3,
+    "magic": 4,
+    "difficulty": 2
+   },
+   "hp": 600,
+   "armor": 24,
+   "mr": 33,
+   "ad": 59,
+   "range": 575
+  },
+  {
+   "id": "Vayne",
+   "key": 67,
+   "name": "Vayne",
+   "title": "La Cazadora Noctívaga",
+   "roles": [
+    "Marksman",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 10,
+    "defense": 1,
+    "magic": 1,
+    "difficulty": 8
+   },
+   "hp": 580,
+   "armor": 23,
+   "mr": 33,
+   "ad": 60,
+   "range": 550
+  },
+  {
+   "id": "Veigar",
+   "key": 45,
+   "name": "Veigar",
+   "title": "El Pequeño Maestro del Mal",
+   "roles": [
+    "Mage"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 2,
+    "magic": 10,
+    "difficulty": 7
+   },
+   "hp": 580,
+   "armor": 18,
+   "mr": 32,
+   "ad": 52,
+   "range": 550
+  },
+  {
+   "id": "Velkoz",
+   "key": 161,
+   "name": "Vel'Koz",
+   "title": "El Ojo del Vacío",
+   "roles": [
+    "Mage",
+    "Support"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 2,
+    "magic": 10,
+    "difficulty": 8
+   },
+   "hp": 590,
+   "armor": 22,
+   "mr": 30,
+   "ad": 55,
+   "range": 525
+  },
+  {
+   "id": "Vex",
+   "key": 711,
+   "name": "Vex",
+   "title": "la Lúgubre",
+   "roles": [
+    "Mage"
+   ],
+   "info": {
+    "attack": 0,
+    "defense": 0,
+    "magic": 0,
+    "difficulty": 0
+   },
+   "hp": 590,
+   "armor": 23,
+   "mr": 28,
+   "ad": 54,
+   "range": 550
+  },
+  {
+   "id": "Vi",
+   "key": 254,
+   "name": "Vi",
+   "title": "La Agente de Piltover",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 5,
+    "magic": 3,
+    "difficulty": 4
+   },
+   "hp": 655,
+   "armor": 30,
+   "mr": 32,
+   "ad": 61,
+   "range": 125
+  },
+  {
+   "id": "Viego",
+   "key": 234,
+   "name": "Viego",
+   "title": "el Rey Arruinado",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 6,
+    "defense": 4,
+    "magic": 2,
+    "difficulty": 5
+   },
+   "hp": 630,
+   "armor": 34,
+   "mr": 32,
+   "ad": 57,
+   "range": 200
+  },
+  {
+   "id": "Viktor",
+   "key": 112,
+   "name": "Viktor",
+   "title": "el Heraldo de lo Arcano",
+   "roles": [
+    "Mage"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 4,
+    "magic": 10,
+    "difficulty": 9
+   },
+   "hp": 600,
+   "armor": 23,
+   "mr": 30,
+   "ad": 53,
+   "range": 525
+  },
+  {
+   "id": "Vladimir",
+   "key": 8,
+   "name": "Vladimir",
+   "title": "El Segador Carmesí",
+   "roles": [
+    "Mage",
+    "Fighter"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 6,
+    "magic": 8,
+    "difficulty": 7
+   },
+   "hp": 600,
+   "armor": 24,
+   "mr": 30,
+   "ad": 55,
+   "range": 450
+  },
+  {
+   "id": "Volibear",
+   "key": 106,
+   "name": "Volibear",
+   "title": "la Tormenta Incesante",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 7,
+    "defense": 7,
+    "magic": 4,
+    "difficulty": 3
+   },
+   "hp": 650,
+   "armor": 35,
+   "mr": 32,
+   "ad": 65,
+   "range": 150
+  },
+  {
+   "id": "Warwick",
+   "key": 19,
+   "name": "Warwick",
+   "title": "la Ira Descontrolada de Zaun",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 5,
+    "magic": 3,
+    "difficulty": 3
+   },
+   "hp": 620,
+   "armor": 33,
+   "mr": 32,
+   "ad": 65,
+   "range": 125
+  },
+  {
+   "id": "MonkeyKing",
+   "key": 62,
+   "name": "Wukong",
+   "title": "El Rey Mono",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 5,
+    "magic": 2,
+    "difficulty": 3
+   },
+   "hp": 610,
+   "armor": 31,
+   "mr": 28,
+   "ad": 66,
+   "range": 175
+  },
+  {
+   "id": "Xayah",
+   "key": 498,
+   "name": "Xayah",
+   "title": "La Rebelde",
+   "roles": [
+    "Marksman"
+   ],
+   "info": {
+    "attack": 10,
+    "defense": 6,
+    "magic": 1,
+    "difficulty": 5
+   },
+   "hp": 630,
+   "armor": 25,
+   "mr": 33,
+   "ad": 60,
+   "range": 525
+  },
+  {
+   "id": "Xerath",
+   "key": 101,
+   "name": "Xerath",
+   "title": "El Mago Ascendente",
+   "roles": [
+    "Mage",
+    "Support"
+   ],
+   "info": {
+    "attack": 1,
+    "defense": 3,
+    "magic": 10,
+    "difficulty": 8
+   },
+   "hp": 575,
+   "armor": 22,
+   "mr": 30,
+   "ad": 55,
+   "range": 525
+  },
+  {
+   "id": "XinZhao",
+   "key": 5,
+   "name": "Xin Zhao",
+   "title": "El Senescal de Demacia",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 6,
+    "magic": 3,
+    "difficulty": 2
+   },
+   "hp": 620,
+   "armor": 35,
+   "mr": 32,
+   "ad": 63,
+   "range": 175
+  },
+  {
+   "id": "Yasuo",
+   "key": 157,
+   "name": "Yasuo",
+   "title": "La Espada sin Honor",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 4,
+    "magic": 4,
+    "difficulty": 10
+   },
+   "hp": 590,
+   "armor": 32,
+   "mr": 32,
+   "ad": 60,
+   "range": 175
+  },
+  {
+   "id": "Yone",
+   "key": 777,
+   "name": "Yone",
+   "title": "el Imperecedero",
+   "roles": [
+    "Fighter",
+    "Assassin"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 4,
+    "magic": 4,
+    "difficulty": 8
+   },
+   "hp": 620,
+   "armor": 33,
+   "mr": 32,
+   "ad": 62,
+   "range": 175
+  },
+  {
+   "id": "Yorick",
+   "key": 83,
+   "name": "Yorick",
+   "title": "Pastor de las Almas Perdidas",
+   "roles": [
+    "Fighter",
+    "Tank"
+   ],
+   "info": {
+    "attack": 6,
+    "defense": 6,
+    "magic": 4,
+    "difficulty": 6
+   },
+   "hp": 650,
+   "armor": 36,
+   "mr": 32,
+   "ad": 62,
+   "range": 175
+  },
+  {
+   "id": "Yunara",
+   "key": 804,
+   "name": "Yunara",
+   "title": "la Fe Inquebrantable",
+   "roles": [
+    "Marksman"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 2,
+    "magic": 0,
+    "difficulty": 4
+   },
+   "hp": 590,
+   "armor": 25,
+   "mr": 33,
+   "ad": 55,
+   "range": 575
+  },
+  {
+   "id": "Yuumi",
+   "key": 350,
+   "name": "Yuumi",
+   "title": "la Gata Mágica",
+   "roles": [
+    "Support",
+    "Mage"
+   ],
+   "info": {
+    "attack": 5,
+    "defense": 1,
+    "magic": 8,
+    "difficulty": 2
+   },
+   "hp": 500,
+   "armor": 25,
+   "mr": 25,
+   "ad": 49,
+   "range": 425
+  },
+  {
+   "id": "Zaahen",
+   "key": 904,
+   "name": "Zaahen",
+   "title": "El Impertérrito",
+   "roles": [
+    "Fighter"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 6,
+    "magic": 1,
+    "difficulty": 2
+   },
+   "hp": 640,
+   "armor": 36,
+   "mr": 32,
+   "ad": 63,
+   "range": 175
+  },
+  {
+   "id": "Zac",
+   "key": 154,
+   "name": "Zac",
+   "title": "El Arma Secreta",
+   "roles": [
+    "Tank",
+    "Fighter"
+   ],
+   "info": {
+    "attack": 3,
+    "defense": 7,
+    "magic": 7,
+    "difficulty": 8
+   },
+   "hp": 685,
+   "armor": 33,
+   "mr": 32,
+   "ad": 60,
+   "range": 175
+  },
+  {
+   "id": "Zed",
+   "key": 238,
+   "name": "Zed",
+   "title": "El Maestro de las Sombras",
+   "roles": [
+    "Assassin"
+   ],
+   "info": {
+    "attack": 9,
+    "defense": 2,
+    "magic": 1,
+    "difficulty": 7
+   },
+   "hp": 654,
+   "armor": 32,
+   "mr": 29,
+   "ad": 63,
+   "range": 125
+  },
+  {
+   "id": "Zeri",
+   "key": 221,
+   "name": "Zeri",
+   "title": "La Chispa de Zaun",
+   "roles": [
+    "Marksman"
+   ],
+   "info": {
+    "attack": 8,
+    "defense": 5,
+    "magic": 3,
+    "difficulty": 6
+   },
+   "hp": 600,
+   "armor": 24,
+   "mr": 33,
+   "ad": 56,
+   "range": 550
+  },
+  {
+   "id": "Ziggs",
+   "key": 115,
+   "name": "Ziggs",
+   "title": "El Experto en Hexplosivos",
+   "roles": [
+    "Mage"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 4,
+    "magic": 9,
+    "difficulty": 4
+   },
+   "hp": 606,
+   "armor": 21,
+   "mr": 30,
+   "ad": 55,
+   "range": 550
+  },
+  {
+   "id": "Zilean",
+   "key": 26,
+   "name": "Zilean",
+   "title": "El Guardián del Tiempo",
+   "roles": [
+    "Support",
+    "Mage"
+   ],
+   "info": {
+    "attack": 2,
+    "defense": 5,
+    "magic": 8,
+    "difficulty": 6
+   },
+   "hp": 574,
+   "armor": 24,
+   "mr": 30,
+   "ad": 52,
+   "range": 550
+  },
+  {
+   "id": "Zoe",
+   "key": 142,
+   "name": "Zoe",
+   "title": "el Aspecto del Crepúsculo",
+   "roles": [
+    "Mage"
+   ],
+   "info": {
+    "attack": 1,
+    "defense": 7,
+    "magic": 8,
+    "difficulty": 5
+   },
+   "hp": 630,
+   "armor": 21,
+   "mr": 30,
+   "ad": 58,
+   "range": 550
+  },
+  {
+   "id": "Zyra",
+   "key": 143,
+   "name": "Zyra",
+   "title": "La Dama de Espinas",
+   "roles": [
+    "Mage",
+    "Support"
+   ],
+   "info": {
+    "attack": 4,
+    "defense": 3,
+    "magic": 8,
+    "difficulty": 7
+   },
+   "hp": 574,
+   "armor": 29,
+   "mr": 30,
+   "ad": 53,
+   "range": 575
+  }
+ ],
+ "items": [
+  {
+   "id": 2522,
+   "name": "Actualizador",
+   "gold": 2800,
+   "tags": [
+    "SpellDamage",
+    "Mana",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3145,
+   "name": "Alternador hextech",
+   "gold": 1100,
+   "tags": [
+    "SpellDamage"
+   ],
+   "final": false
+  },
+  {
+   "id": 2510,
+   "name": "Amanecer y anochecer",
+   "gold": 3100,
+   "tags": [
+    "Health",
+    "AttackSpeed",
+    "SpellDamage",
+    "OnHit",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 1004,
+   "name": "Amuleto de las hadas",
+   "gold": 200,
+   "tags": [
+    "ManaRegen"
+   ],
+   "final": false
+  },
+  {
+   "id": 3026,
+   "name": "Ángel de la guarda",
+   "gold": 3200,
+   "tags": [
+    "Armor",
+    "Damage"
+   ],
+   "final": true
+  },
+  {
+   "id": 1056,
+   "name": "Anillo de Doran",
+   "gold": 400,
+   "tags": [
+    "Health",
+    "Lane",
+    "ManaRegen",
+    "SpellDamage"
+   ],
+   "final": true
+  },
+  {
+   "id": 2503,
+   "name": "Antorcha de fuego negro",
+   "gold": 2800,
+   "tags": [
+    "SpellDamage",
+    "Mana",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 6696,
+   "name": "Arco axiomático",
+   "gold": 2750,
+   "tags": [
+    "Damage",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 1043,
+   "name": "Arco curvo",
+   "gold": 700,
+   "tags": [
+    "AttackSpeed",
+    "OnHit"
+   ],
+   "final": false
+  },
+  {
+   "id": 1086,
+   "name": "Arco de Doran",
+   "gold": 400,
+   "tags": [
+    "Damage",
+    "AttackSpeed",
+    "SpellVamp",
+    "Lane"
+   ],
+   "final": true
+  },
+  {
+   "id": 6673,
+   "name": "Arcoescudo inmortal",
+   "gold": 3000,
+   "tags": [
+    "Damage",
+    "CriticalStrike"
+   ],
+   "final": true
+  },
+  {
+   "id": 1029,
+   "name": "Armadura de tela",
+   "gold": 300,
+   "tags": [
+    "Armor"
+   ],
+   "final": false
+  },
+  {
+   "id": 3083,
+   "name": "Armadura de Warmog",
+   "gold": 3100,
+   "tags": [
+    "Health",
+    "HealthRegen"
+   ],
+   "final": true
+  },
+  {
+   "id": 3066,
+   "name": "Armadura lunar alada",
+   "gold": 800,
+   "tags": [
+    "Health",
+    "NonbootsMovement"
+   ],
+   "final": false
+  },
+  {
+   "id": 2525,
+   "name": "Arnés de protoplasma",
+   "gold": 2600,
+   "tags": [
+    "Health",
+    "NonbootsMovement",
+    "Tenacity",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3865,
+   "name": "Atlas mundial",
+   "gold": 400,
+   "tags": [
+    "Health",
+    "ManaRegen",
+    "Vision",
+    "GoldPer",
+    "Lane"
+   ],
+   "final": true
+  },
+  {
+   "id": 3174,
+   "name": "Avance blindado",
+   "gold": 1200,
+   "tags": [
+    "Armor",
+    "Boots"
+   ],
+   "final": true
+  },
+  {
+   "id": 3044,
+   "name": "Bacteriófago",
+   "gold": 1100,
+   "tags": [
+    "Health",
+    "Damage",
+    "NonbootsMovement"
+   ],
+   "final": false
+  },
+  {
+   "id": 3046,
+   "name": "Bailarín espectral",
+   "gold": 2650,
+   "tags": [
+    "CriticalStrike",
+    "AttackSpeed",
+    "NonbootsMovement"
+   ],
+   "final": true
+  },
+  {
+   "id": 6333,
+   "name": "Baile de la muerte",
+   "gold": 3300,
+   "tags": [
+    "Armor",
+    "Damage",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 2524,
+   "name": "Bandlemusa",
+   "gold": 2300,
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "Armor",
+    "AttackSpeed",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 4632,
+   "name": "Barrera frondosa",
+   "gold": 1600,
+   "tags": [
+    "SpellBlock",
+    "SpellDamage"
+   ],
+   "final": false
+  },
+  {
+   "id": 6616,
+   "name": "Bastón de aguas fluidas",
+   "gold": 2250,
+   "tags": [
+    "SpellDamage",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 326616,
+   "name": "Bastón de aguas fluidas",
+   "gold": 2600,
+   "tags": [
+    "SpellDamage",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3003,
+   "name": "Bastón del arcángel",
+   "gold": 2900,
+   "tags": [
+    "SpellDamage",
+    "Mana",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 323003,
+   "name": "Bastón del arcángel",
+   "gold": 2900,
+   "tags": [
+    "SpellDamage",
+    "Mana",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3135,
+   "name": "Bastón del Vacío",
+   "gold": 3000,
+   "tags": [
+    "MagicPenetration",
+    "SpellDamage"
+   ],
+   "final": true
+  },
+  {
+   "id": 3222,
+   "name": "Bendición de Mikael",
+   "gold": 2300,
+   "tags": [
+    "Health",
+    "ManaRegen",
+    "Active",
+    "CooldownReduction",
+    "Tenacity",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 323222,
+   "name": "Bendición de Mikael",
+   "gold": 2800,
+   "tags": [
+    "Health",
+    "ManaRegen",
+    "Active",
+    "CooldownReduction",
+    "Tenacity",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 1001,
+   "name": "Botas",
+   "gold": 300,
+   "tags": [
+    "Boots"
+   ],
+   "final": false
+  },
+  {
+   "id": 3047,
+   "name": "Botas blindadas",
+   "gold": 1200,
+   "tags": [
+    "Armor",
+    "Boots"
+   ],
+   "final": false
+  },
+  {
+   "id": 3020,
+   "name": "Botas de hechicero",
+   "gold": 1100,
+   "tags": [
+    "Boots",
+    "MagicPenetration"
+   ],
+   "final": false
+  },
+  {
+   "id": 3111,
+   "name": "Botas de mercurio",
+   "gold": 1250,
+   "tags": [
+    "Boots",
+    "SpellBlock",
+    "Tenacity"
+   ],
+   "final": false
+  },
+  {
+   "id": 3009,
+   "name": "Botas de rapidez",
+   "gold": 1000,
+   "tags": [
+    "Boots"
+   ],
+   "final": false
+  },
+  {
+   "id": 3175,
+   "name": "Botas del lanzahechizos",
+   "gold": 1100,
+   "tags": [
+    "Boots",
+    "MagicPenetration"
+   ],
+   "final": true
+  },
+  {
+   "id": 3158,
+   "name": "Botas jonias de la lucidez",
+   "gold": 900,
+   "tags": [
+    "Boots",
+    "CooldownReduction"
+   ],
+   "final": false
+  },
+  {
+   "id": 3801,
+   "name": "Brazal cristalino",
+   "gold": 800,
+   "tags": [
+    "Health",
+    "HealthRegen"
+   ],
+   "final": false
+  },
+  {
+   "id": 2420,
+   "name": "Brazalete de la buscadora",
+   "gold": 1600,
+   "tags": [
+    "Armor",
+    "SpellDamage",
+    "Active"
+   ],
+   "final": false
+  },
+  {
+   "id": 2421,
+   "name": "Brazalete quebrado",
+   "gold": 1600,
+   "tags": [],
+   "final": false
+  },
+  {
+   "id": 3057,
+   "name": "Brillo",
+   "gold": 900,
+   "tags": [
+    "OnHit",
+    "AbilityHaste"
+   ],
+   "final": false
+  },
+  {
+   "id": 3113,
+   "name": "Brisa de éter",
+   "gold": 900,
+   "tags": [
+    "NonbootsMovement",
+    "SpellDamage"
+   ],
+   "final": false
+  },
+  {
+   "id": 3024,
+   "name": "Broquel glacial",
+   "gold": 900,
+   "tags": [
+    "Armor",
+    "Mana",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": false
+  },
+  {
+   "id": 1103,
+   "name": "Brote de Brincamontes",
+   "gold": 450,
+   "tags": [
+    "Jungle"
+   ],
+   "final": true
+  },
+  {
+   "id": 1105,
+   "name": "Brote de Brincamontes",
+   "gold": 450,
+   "tags": [
+    "Jungle"
+   ],
+   "final": true
+  },
+  {
+   "id": 1101,
+   "name": "Cachorro de Garra ígnea",
+   "gold": 450,
+   "tags": [
+    "Jungle"
+   ],
+   "final": true
+  },
+  {
+   "id": 1107,
+   "name": "Cachorro de Garra ígnea",
+   "gold": 450,
+   "tags": [
+    "Jungle"
+   ],
+   "final": true
+  },
+  {
+   "id": 3053,
+   "name": "Calibrador de Sterak",
+   "gold": 3200,
+   "tags": [
+    "Health",
+    "Damage",
+    "Tenacity"
+   ],
+   "final": true
+  },
+  {
+   "id": 2065,
+   "name": "Canción de batalla de Shurelya",
+   "gold": 2200,
+   "tags": [
+    "SpellDamage",
+    "ManaRegen",
+    "Active",
+    "CooldownReduction",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 322065,
+   "name": "Canción de batalla de Shurelya",
+   "gold": 2600,
+   "tags": [
+    "SpellDamage",
+    "ManaRegen",
+    "Active",
+    "CooldownReduction",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3094,
+   "name": "Cañón de fuego rápido",
+   "gold": 2650,
+   "tags": [
+    "CriticalStrike",
+    "AttackSpeed",
+    "NonbootsMovement"
+   ],
+   "final": true
+  },
+  {
+   "id": 1018,
+   "name": "Capa de agilidad",
+   "gold": 600,
+   "tags": [
+    "CriticalStrike"
+   ],
+   "final": false
+  },
+  {
+   "id": 663059,
+   "name": "Capa de la noche estrellada",
+   "gold": 2500,
+   "tags": [
+    "Health",
+    "SpellBlock"
+   ],
+   "final": true
+  },
+  {
+   "id": 1057,
+   "name": "Capa negatrón",
+   "gold": 850,
+   "tags": [
+    "SpellBlock"
+   ],
+   "final": false
+  },
+  {
+   "id": 3802,
+   "name": "Capítulo perdido",
+   "gold": 1200,
+   "tags": [
+    "SpellDamage",
+    "Mana",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": false
+  },
+  {
+   "id": 6670,
+   "name": "Carcaj del mediodía",
+   "gold": 1300,
+   "tags": [
+    "Damage",
+    "CriticalStrike"
+   ],
+   "final": false
+  },
+  {
+   "id": 3803,
+   "name": "Catalizador de eones",
+   "gold": 1300,
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "Mana",
+    "ManaRegen"
+   ],
+   "final": false
+  },
+  {
+   "id": 663172,
+   "name": "Céfiro",
+   "gold": 2500,
+   "tags": [
+    "AttackSpeed",
+    "CooldownReduction",
+    "OnHit",
+    "NonbootsMovement",
+    "Tenacity"
+   ],
+   "final": true
+  },
+  {
+   "id": 2508,
+   "name": "Cenizas predestinadas",
+   "gold": 900,
+   "tags": [
+    "SpellDamage"
+   ],
+   "final": false
+  },
+  {
+   "id": 3116,
+   "name": "Cetro de cristal de Rylai",
+   "gold": 2600,
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "Slow"
+   ],
+   "final": true
+  },
+  {
+   "id": 1053,
+   "name": "Cetro vampírico",
+   "gold": 900,
+   "tags": [
+    "Damage",
+    "LifeSteal"
+   ],
+   "final": false
+  },
+  {
+   "id": 1031,
+   "name": "Chaleco de cadenas",
+   "gold": 800,
+   "tags": [
+    "Armor"
+   ],
+   "final": false
+  },
+  {
+   "id": 3076,
+   "name": "Chaleco de zarzas",
+   "gold": 800,
+   "tags": [
+    "Armor"
+   ],
+   "final": false
+  },
+  {
+   "id": 3139,
+   "name": "Cimitarra mercurial",
+   "gold": 3200,
+   "tags": [
+    "SpellBlock",
+    "Damage",
+    "LifeSteal",
+    "Active",
+    "NonbootsMovement",
+    "Tenacity"
+   ],
+   "final": true
+  },
+  {
+   "id": 3152,
+   "name": "Cintomisil hextech",
+   "gold": 2650,
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "Active",
+    "CooldownReduction",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 1011,
+   "name": "Cinturón de gigante",
+   "gold": 900,
+   "tags": [
+    "Health"
+   ],
+   "final": false
+  },
+  {
+   "id": 3108,
+   "name": "Códice diabólico",
+   "gold": 850,
+   "tags": [
+    "SpellDamage",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": false
+  },
+  {
+   "id": 6695,
+   "name": "Colmillo de serpiente",
+   "gold": 2500,
+   "tags": [
+    "Damage",
+    "ArmorPenetration"
+   ],
+   "final": true
+  },
+  {
+   "id": 667112,
+   "name": "Comecarne",
+   "gold": 2500,
+   "tags": [
+    "Damage",
+    "SpellDamage",
+    "MagicPenetration",
+    "ArmorPenetration"
+   ],
+   "final": true
+  },
+  {
+   "id": 3050,
+   "name": "Convergencia de Zeke",
+   "gold": 2200,
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "Armor",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 323050,
+   "name": "Convergencia de Zeke",
+   "gold": 2300,
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "Armor",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3742,
+   "name": "Coraza del muerto",
+   "gold": 2900,
+   "tags": [
+    "Health",
+    "Armor",
+    "Slow",
+    "NonbootsMovement"
+   ],
+   "final": true
+  },
+  {
+   "id": 3084,
+   "name": "Corazón de acero",
+   "gold": 3000,
+   "tags": [
+    "Health",
+    "HealthRegen"
+   ],
+   "final": true
+  },
+  {
+   "id": 3110,
+   "name": "Corazón de hielo",
+   "gold": 2500,
+   "tags": [
+    "Armor",
+    "Mana",
+    "Aura",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 323110,
+   "name": "Corazón de hielo",
+   "gold": 2700,
+   "tags": [
+    "Armor",
+    "Mana",
+    "Aura",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 664644,
+   "name": "Corona de la reina quebrada",
+   "gold": 2500,
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "Mana",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 663056,
+   "name": "Corona del rey demonio",
+   "gold": 2500,
+   "tags": [
+    "Health",
+    "Armor",
+    "Damage",
+    "AttackSpeed",
+    "SpellDamage",
+    "MagicResist",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 6631,
+   "name": "Cortasendas",
+   "gold": 3300,
+   "tags": [
+    "Health",
+    "Damage",
+    "AttackSpeed",
+    "Slow"
+   ],
+   "final": true
+  },
+  {
+   "id": 4633,
+   "name": "Creagrietas",
+   "gold": 3100,
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "CooldownReduction",
+    "SpellVamp"
+   ],
+   "final": true
+  },
+  {
+   "id": 1102,
+   "name": "Cría de Caminabrisas",
+   "gold": 450,
+   "tags": [
+    "Jungle"
+   ],
+   "final": true
+  },
+  {
+   "id": 1106,
+   "name": "Cría de Caminabrisas",
+   "gold": 450,
+   "tags": [
+    "Jungle"
+   ],
+   "final": true
+  },
+  {
+   "id": 1028,
+   "name": "Cristal de rubí",
+   "gold": 400,
+   "tags": [
+    "Health"
+   ],
+   "final": false
+  },
+  {
+   "id": 1027,
+   "name": "Cristal de zafiro",
+   "gold": 300,
+   "tags": [
+    "Mana"
+   ],
+   "final": false
+  },
+  {
+   "id": 667109,
+   "name": "Crueldad",
+   "gold": 2500,
+   "tags": [
+    "Armor",
+    "SpellDamage",
+    "MagicResist"
+   ],
+   "final": true
+  },
+  {
+   "id": 3071,
+   "name": "Cuchilla negra",
+   "gold": 3000,
+   "tags": [
+    "Health",
+    "Damage",
+    "CooldownReduction",
+    "OnHit",
+    "NonbootsMovement",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 2051,
+   "name": "Cuerno del guardián",
+   "gold": 950,
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "Lane"
+   ],
+   "final": true
+  },
+  {
+   "id": 1042,
+   "name": "Daga",
+   "gold": 250,
+   "tags": [
+    "AttackSpeed"
+   ],
+   "final": false
+  },
+  {
+   "id": 3134,
+   "name": "Daga dentada",
+   "gold": 1000,
+   "tags": [
+    "Damage",
+    "ArmorPenetration"
+   ],
+   "final": false
+  },
+  {
+   "id": 2512,
+   "name": "Dardos rastreademonios",
+   "gold": 2650,
+   "tags": [
+    "CriticalStrike",
+    "AttackSpeed",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 2502,
+   "name": "Desesperanza eterna",
+   "gold": 2800,
+   "tags": [
+    "Health",
+    "Armor",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3869,
+   "name": "Detracción celestial",
+   "gold": 400,
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "ManaRegen",
+    "Vision",
+    "GoldPer",
+    "Lane"
+   ],
+   "final": true
+  },
+  {
+   "id": 2526,
+   "name": "Diadema susurrante",
+   "gold": 2250,
+   "tags": [
+    "Health",
+    "Mana",
+    "ManaRegen"
+   ],
+   "final": false
+  },
+  {
+   "id": 322526,
+   "name": "Diadema susurrante",
+   "gold": 2250,
+   "tags": [
+    "Health",
+    "Mana",
+    "ManaRegen"
+   ],
+   "final": false
+  },
+  {
+   "id": 3115,
+   "name": "Diente de Nashor",
+   "gold": 2900,
+   "tags": [
+    "AttackSpeed",
+    "SpellDamage",
+    "OnHit",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3147,
+   "name": "Disfraz encantado",
+   "gold": 1300,
+   "tags": [
+    "Health",
+    "SpellDamage"
+   ],
+   "final": false
+  },
+  {
+   "id": 6692,
+   "name": "Eclipse",
+   "gold": 2900,
+   "tags": [
+    "Damage",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 6655,
+   "name": "Eco de Luden",
+   "gold": 2750,
+   "tags": [
+    "SpellDamage",
+    "Mana",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 6620,
+   "name": "Ecos de Helia",
+   "gold": 2200,
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 326620,
+   "name": "Ecos de Helia",
+   "gold": 2600,
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3068,
+   "name": "Égida de fuego solar",
+   "gold": 2800,
+   "tags": [
+    "Health",
+    "Armor",
+    "Aura",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3302,
+   "name": "El final",
+   "gold": 3000,
+   "tags": [
+    "Damage",
+    "AttackSpeed",
+    "OnHit",
+    "MagicPenetration",
+    "ArmorPenetration"
+   ],
+   "final": true
+  },
+  {
+   "id": 2139,
+   "name": "Elixir de brujería",
+   "gold": 500,
+   "tags": [
+    "Consumable",
+    "ManaRegen",
+    "SpellDamage"
+   ],
+   "final": true
+  },
+  {
+   "id": 2140,
+   "name": "Elixir de cólera",
+   "gold": 500,
+   "tags": [
+    "Consumable",
+    "Damage",
+    "LifeSteal",
+    "SpellVamp"
+   ],
+   "final": true
+  },
+  {
+   "id": 2138,
+   "name": "Elixir de hierro",
+   "gold": 500,
+   "tags": [
+    "Health",
+    "Consumable",
+    "NonbootsMovement",
+    "Tenacity"
+   ],
+   "final": true
+  },
+  {
+   "id": 663064,
+   "name": "Emblema de la ascensión de Veigar",
+   "gold": 900,
+   "tags": [],
+   "final": true
+  },
+  {
+   "id": 2020,
+   "name": "Embrutecedor",
+   "gold": 1337,
+   "tags": [
+    "Damage",
+    "CooldownReduction",
+    "ArmorPenetration"
+   ],
+   "final": false
+  },
+  {
+   "id": 1054,
+   "name": "Escudo de Doran",
+   "gold": 450,
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "Lane"
+   ],
+   "final": true
+  },
+  {
+   "id": 663058,
+   "name": "Escudo de roca fundida",
+   "gold": 2500,
+   "tags": [
+    "Health",
+    "Armor"
+   ],
+   "final": true
+  },
+  {
+   "id": 6699,
+   "name": "Espada ciclovoltaica",
+   "gold": 3000,
+   "tags": [
+    "Damage",
+    "Active",
+    "CooldownReduction",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 1055,
+   "name": "Espada de Doran",
+   "gold": 450,
+   "tags": [
+    "Health",
+    "Damage",
+    "LifeSteal",
+    "SpellVamp",
+    "Lane"
+   ],
+   "final": true
+  },
+  {
+   "id": 663060,
+   "name": "Espada de los dioses",
+   "gold": 2500,
+   "tags": [
+    "Damage",
+    "CriticalStrike",
+    "SpellDamage"
+   ],
+   "final": true
+  },
+  {
+   "id": 664011,
+   "name": "Espada del amanecer floreciente",
+   "gold": 2500,
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "CooldownReduction",
+    "OnHit",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 667101,
+   "name": "Espada del apostador",
+   "gold": 2500,
+   "tags": [
+    "Damage",
+    "NonbootsMovement",
+    "MagicPenetration",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3177,
+   "name": "Espada del guardián",
+   "gold": 950,
+   "tags": [
+    "Health",
+    "Damage",
+    "Lane",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 1036,
+   "name": "Espada larga",
+   "gold": 350,
+   "tags": [
+    "Damage",
+    "Lane"
+   ],
+   "final": false
+  },
+  {
+   "id": 1038,
+   "name": "Espadón",
+   "gold": 1300,
+   "tags": [
+    "Damage"
+   ],
+   "final": false
+  },
+  {
+   "id": 4642,
+   "name": "Espejo de cristal de Bandle",
+   "gold": 900,
+   "tags": [
+    "SpellDamage",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": false
+  },
+  {
+   "id": 3073,
+   "name": "Experimento de hexarmadura",
+   "gold": 3000,
+   "tags": [
+    "Health",
+    "Damage",
+    "AttackSpeed",
+    "CooldownReduction",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3140,
+   "name": "Fajín de mercurio",
+   "gold": 1300,
+   "tags": [
+    "Active",
+    "SpellBlock"
+   ],
+   "final": false
+  },
+  {
+   "id": 3156,
+   "name": "Fauces de Malmortius",
+   "gold": 3100,
+   "tags": [
+    "SpellBlock",
+    "Damage",
+    "LifeSteal",
+    "SpellVamp",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3086,
+   "name": "Fervor",
+   "gold": 1200,
+   "tags": [
+    "CriticalStrike",
+    "AttackSpeed",
+    "NonbootsMovement"
+   ],
+   "final": false
+  },
+  {
+   "id": 3814,
+   "name": "Filo de la noche",
+   "gold": 3000,
+   "tags": [
+    "Health",
+    "Damage",
+    "ArmorPenetration"
+   ],
+   "final": true
+  },
+  {
+   "id": 3142,
+   "name": "Filo fantasmal de Youmuu",
+   "gold": 2800,
+   "tags": [
+    "Damage",
+    "Active",
+    "NonbootsMovement",
+    "ArmorPenetration"
+   ],
+   "final": true
+  },
+  {
+   "id": 3031,
+   "name": "Filo infinito",
+   "gold": 3500,
+   "tags": [
+    "CriticalStrike",
+    "Damage"
+   ],
+   "final": true
+  },
+  {
+   "id": 6675,
+   "name": "Filofugaz de Navori",
+   "gold": 2650,
+   "tags": [
+    "CriticalStrike",
+    "AttackSpeed",
+    "NonbootsMovement"
+   ],
+   "final": true
+  },
+  {
+   "id": 3091,
+   "name": "Final del ingenio",
+   "gold": 2800,
+   "tags": [
+    "SpellBlock",
+    "AttackSpeed",
+    "OnHit",
+    "Tenacity"
+   ],
+   "final": true
+  },
+  {
+   "id": 6610,
+   "name": "Firmamento desgarrado",
+   "gold": 3100,
+   "tags": [
+    "Health",
+    "Damage",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3032,
+   "name": "Flechas de los Yun Tal",
+   "gold": 3000,
+   "tags": [
+    "Damage",
+    "CriticalStrike",
+    "AttackSpeed"
+   ],
+   "final": true
+  },
+  {
+   "id": 3137,
+   "name": "Florescencia sepulcral",
+   "gold": 3000,
+   "tags": [
+    "SpellDamage",
+    "MagicPenetration",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 4401,
+   "name": "Fuerza de la naturaleza",
+   "gold": 2800,
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "NonbootsMovement"
+   ],
+   "final": true
+  },
+  {
+   "id": 3078,
+   "name": "Fuerza de trinidad",
+   "gold": 3333,
+   "tags": [
+    "Health",
+    "Damage",
+    "AttackSpeed",
+    "CooldownReduction",
+    "OnHit",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 6664,
+   "name": "Fulgor vano",
+   "gold": 2800,
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "HealthRegen",
+    "Aura",
+    "MagicResist",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3067,
+   "name": "Gema avivadora",
+   "gold": 800,
+   "tags": [
+    "Health",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": false
+  },
+  {
+   "id": 3008,
+   "name": "Grebas codiciosas",
+   "gold": 1100,
+   "tags": [
+    "LifeSteal",
+    "SpellVamp",
+    "Boots"
+   ],
+   "final": false
+  },
+  {
+   "id": 3006,
+   "name": "Grebas de berserker",
+   "gold": 1100,
+   "tags": [
+    "AttackSpeed",
+    "Boots"
+   ],
+   "final": false
+  },
+  {
+   "id": 3172,
+   "name": "Grebas de metal",
+   "gold": 1100,
+   "tags": [
+    "AttackSpeed",
+    "LifeSteal",
+    "NonbootsMovement"
+   ],
+   "final": true
+  },
+  {
+   "id": 6662,
+   "name": "Guantelete de hielo",
+   "gold": 2900,
+   "tags": [
+    "Health",
+    "Armor",
+    "CooldownReduction",
+    "Slow",
+    "OnHit",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 2055,
+   "name": "Guardián de control",
+   "gold": 75,
+   "tags": [
+    "Consumable",
+    "Lane",
+    "Stealth",
+    "Vision"
+   ],
+   "final": true
+  },
+  {
+   "id": 3179,
+   "name": "Guja sombría",
+   "gold": 2800,
+   "tags": [
+    "Damage",
+    "Vision",
+    "CooldownReduction",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3211,
+   "name": "Hábito del espectro",
+   "gold": 1250,
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "SpellBlock"
+   ],
+   "final": false
+  },
+  {
+   "id": 3051,
+   "name": "Hacha hogareña",
+   "gold": 1200,
+   "tags": [
+    "Damage",
+    "AttackSpeed"
+   ],
+   "final": false
+  },
+  {
+   "id": 2517,
+   "name": "Hambre insaciable",
+   "gold": 3100,
+   "tags": [
+    "Damage",
+    "LifeSteal",
+    "SpellVamp",
+    "Tenacity",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 6698,
+   "name": "Hidra profana",
+   "gold": 2850,
+   "tags": [
+    "Damage",
+    "Active",
+    "CooldownReduction",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3748,
+   "name": "Hidra titánica",
+   "gold": 3300,
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "Damage",
+    "OnHit"
+   ],
+   "final": true
+  },
+  {
+   "id": 3074,
+   "name": "Hidra voraz",
+   "gold": 3300,
+   "tags": [
+    "Damage",
+    "LifeSteal",
+    "CooldownReduction",
+    "OnHit",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3124,
+   "name": "Hoja de furia de Guinsoo",
+   "gold": 3000,
+   "tags": [
+    "Damage",
+    "AttackSpeed",
+    "SpellDamage",
+    "OnHit"
+   ],
+   "final": true
+  },
+  {
+   "id": 3153,
+   "name": "Hoja del rey arruinado",
+   "gold": 3200,
+   "tags": [
+    "Damage",
+    "AttackSpeed",
+    "LifeSteal",
+    "Slow",
+    "OnHit"
+   ],
+   "final": true
+  },
+  {
+   "id": 3144,
+   "name": "Honda de explorador",
+   "gold": 600,
+   "tags": [
+    "AttackSpeed"
+   ],
+   "final": false
+  },
+  {
+   "id": 3085,
+   "name": "Huracán de Runaan",
+   "gold": 2650,
+   "tags": [
+    "CriticalStrike",
+    "AttackSpeed",
+    "OnHit",
+    "NonbootsMovement"
+   ],
+   "final": true
+  },
+  {
+   "id": 3114,
+   "name": "Ídolo prohibido",
+   "gold": 600,
+   "tags": [
+    "ManaRegen"
+   ],
+   "final": false
+  },
+  {
+   "id": 4629,
+   "name": "Impulso cósmico",
+   "gold": 3000,
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3504,
+   "name": "Incensario ardiente",
+   "gold": 2200,
+   "tags": [
+    "AttackSpeed",
+    "SpellDamage",
+    "ManaRegen",
+    "NonbootsMovement"
+   ],
+   "final": true
+  },
+  {
+   "id": 323504,
+   "name": "Incensario ardiente",
+   "gold": 2600,
+   "tags": [
+    "AttackSpeed",
+    "SpellDamage",
+    "ManaRegen",
+    "NonbootsMovement"
+   ],
+   "final": true
+  },
+  {
+   "id": 6665,
+   "name": "Jak'Sho el Proteico",
+   "gold": 3200,
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "Armor",
+    "MagicResist"
+   ],
+   "final": true
+  },
+  {
+   "id": 4630,
+   "name": "Joya de la plaga",
+   "gold": 1100,
+   "tags": [
+    "MagicPenetration",
+    "SpellDamage"
+   ],
+   "final": false
+  },
+  {
+   "id": 663039,
+   "name": "Juicio de Atma",
+   "gold": 2500,
+   "tags": [
+    "Health",
+    "CriticalStrike",
+    "Lane"
+   ],
+   "final": true
+  },
+  {
+   "id": 3070,
+   "name": "Lágrima de la diosa",
+   "gold": 400,
+   "tags": [
+    "Mana",
+    "ManaRegen"
+   ],
+   "final": false
+  },
+  {
+   "id": 323070,
+   "name": "Lágrima de la diosa",
+   "gold": 400,
+   "tags": [
+    "Mana",
+    "ManaRegen"
+   ],
+   "final": false
+  },
+  {
+   "id": 3161,
+   "name": "Lanza de Shojin",
+   "gold": 3100,
+   "tags": [
+    "Health",
+    "Damage",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3123,
+   "name": "Llamada del verdugo",
+   "gold": 800,
+   "tags": [
+    "Damage"
+   ],
+   "final": false
+  },
+  {
+   "id": 4645,
+   "name": "Llamasombría",
+   "gold": 3200,
+   "tags": [
+    "SpellDamage",
+    "MagicPenetration"
+   ],
+   "final": true
+  },
+  {
+   "id": 3119,
+   "name": "Llegada del invierno",
+   "gold": 2400,
+   "tags": [
+    "Health",
+    "Mana",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 323119,
+   "name": "Llegada del invierno",
+   "gold": 2400,
+   "tags": [
+    "Health",
+    "Mana",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3171,
+   "name": "Lucidez carmesí",
+   "gold": 900,
+   "tags": [
+    "CooldownReduction",
+    "Boots"
+   ],
+   "final": true
+  },
+  {
+   "id": 8010,
+   "name": "Maldición sanguinolenta",
+   "gold": 2900,
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "CooldownReduction",
+    "MagicPenetration"
+   ],
+   "final": true
+  },
+  {
+   "id": 3118,
+   "name": "Malignidad",
+   "gold": 2700,
+   "tags": [
+    "SpellDamage",
+    "Mana",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3075,
+   "name": "Malla de espinas",
+   "gold": 2450,
+   "tags": [
+    "Health",
+    "Armor"
+   ],
+   "final": true
+  },
+  {
+   "id": 323075,
+   "name": "Malla de espinas",
+   "gold": 2650,
+   "tags": [
+    "Health",
+    "Armor"
+   ],
+   "final": true
+  },
+  {
+   "id": 3082,
+   "name": "Malla del guardián",
+   "gold": 1000,
+   "tags": [
+    "Armor"
+   ],
+   "final": false
+  },
+  {
+   "id": 3004,
+   "name": "Manamune",
+   "gold": 2900,
+   "tags": [
+    "Damage",
+    "Mana",
+    "CooldownReduction",
+    "OnHit",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 323004,
+   "name": "Manamune",
+   "gold": 2900,
+   "tags": [
+    "Damage",
+    "Mana",
+    "CooldownReduction",
+    "OnHit",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 4005,
+   "name": "Mandato imperial",
+   "gold": 2400,
+   "tags": [
+    "SpellDamage",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 324005,
+   "name": "Mandato imperial",
+   "gold": 2400,
+   "tags": [
+    "SpellDamage",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 1033,
+   "name": "Manto de anulación de magia",
+   "gold": 400,
+   "tags": [
+    "SpellBlock"
+   ],
+   "final": false
+  },
+  {
+   "id": 3170,
+   "name": "Marcha veloz",
+   "gold": 1000,
+   "tags": [
+    "Boots"
+   ],
+   "final": true
+  },
+  {
+   "id": 3133,
+   "name": "Martillo de guerra de Caulfield",
+   "gold": 1050,
+   "tags": [
+    "Damage",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": false
+  },
+  {
+   "id": 3184,
+   "name": "Martillo del guardián",
+   "gold": 950,
+   "tags": [
+    "Health",
+    "Damage",
+    "LifeSteal",
+    "Lane"
+   ],
+   "final": true
+  },
+  {
+   "id": 8020,
+   "name": "Máscara abisal",
+   "gold": 2650,
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "CooldownReduction",
+    "MagicResist",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 328020,
+   "name": "Máscara abisal",
+   "gold": 2850,
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "CooldownReduction",
+    "MagicResist",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 6609,
+   "name": "Mecanoespada punki",
+   "gold": 3000,
+   "tags": [
+    "Health",
+    "Damage",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3190,
+   "name": "Medallón de los Solari de Hierro",
+   "gold": 2200,
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "Armor",
+    "Aura",
+    "Active",
+    "MagicResist",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 323190,
+   "name": "Medallón de los Solari de Hierro",
+   "gold": 2600,
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "Armor",
+    "Aura",
+    "Active",
+    "MagicResist",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3165,
+   "name": "Morellonomicón",
+   "gold": 2850,
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 2022,
+   "name": "Mota brillante",
+   "gold": 250,
+   "tags": [
+    "CooldownReduction"
+   ],
+   "final": false
+  },
+  {
+   "id": 3095,
+   "name": "Navaja de asalto",
+   "gold": 3200,
+   "tags": [
+    "Damage",
+    "CriticalStrike",
+    "AttackSpeed",
+    "NonbootsMovement"
+   ],
+   "final": true
+  },
+  {
+   "id": 6621,
+   "name": "Núcleo albar",
+   "gold": 2500,
+   "tags": [
+    "SpellDamage",
+    "ManaRegen"
+   ],
+   "final": true
+  },
+  {
+   "id": 326621,
+   "name": "Núcleo albar",
+   "gold": 2900,
+   "tags": [
+    "SpellDamage",
+    "ManaRegen"
+   ],
+   "final": true
+  },
+  {
+   "id": 2523,
+   "name": "Óptica hextech C44",
+   "gold": 2800,
+   "tags": [
+    "Damage",
+    "CriticalStrike"
+   ],
+   "final": true
+  },
+  {
+   "id": 3112,
+   "name": "Orbe del guardián",
+   "gold": 950,
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "ManaRegen",
+    "Lane"
+   ],
+   "final": true
+  },
+  {
+   "id": 3916,
+   "name": "Orbe del olvido",
+   "gold": 800,
+   "tags": [
+    "SpellDamage"
+   ],
+   "final": false
+  },
+  {
+   "id": 3100,
+   "name": "Perdición del liche",
+   "gold": 2900,
+   "tags": [
+    "SpellDamage",
+    "OnHit",
+    "NonbootsMovement",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3871,
+   "name": "Perforaplanos de Zaz'Zak",
+   "gold": 400,
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "ManaRegen",
+    "Vision",
+    "GoldPer",
+    "Lane"
+   ],
+   "final": true
+  },
+  {
+   "id": 1006,
+   "name": "Perla de rejuvenecimiento",
+   "gold": 300,
+   "tags": [
+    "HealthRegen"
+   ],
+   "final": false
+  },
+  {
+   "id": 1037,
+   "name": "Pico",
+   "gold": 875,
+   "tags": [
+    "Damage"
+   ],
+   "final": false
+  },
+  {
+   "id": 2003,
+   "name": "Poción de vida",
+   "gold": 50,
+   "tags": [
+    "HealthRegen",
+    "Consumable",
+    "Lane",
+    "Jungle"
+   ],
+   "final": true
+  },
+  {
+   "id": 2031,
+   "name": "Poción reutilizable",
+   "gold": 150,
+   "tags": [
+    "HealthRegen",
+    "Consumable",
+    "Active",
+    "Lane",
+    "Jungle"
+   ],
+   "final": false
+  },
+  {
+   "id": 4628,
+   "name": "Precisión infalible",
+   "gold": 2700,
+   "tags": [
+    "SpellDamage",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 1083,
+   "name": "Preferencia",
+   "gold": 450,
+   "tags": [
+    "Damage",
+    "OnHit",
+    "Lane"
+   ],
+   "final": true
+  },
+  {
+   "id": 3143,
+   "name": "Presagio de Randuin",
+   "gold": 2700,
+   "tags": [
+    "Health",
+    "Armor",
+    "Active",
+    "Slow"
+   ],
+   "final": true
+  },
+  {
+   "id": 3109,
+   "name": "Promesa de caballero",
+   "gold": 2300,
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "Armor",
+    "Aura",
+    "Active",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 323109,
+   "name": "Promesa de caballero",
+   "gold": 2900,
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "Armor",
+    "Aura",
+    "Active",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 663193,
+   "name": "Protector pétreo de gárgola",
+   "gold": 2500,
+   "tags": [
+    "SpellBlock",
+    "Armor",
+    "Active",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3087,
+   "name": "Puñal de Statikk",
+   "gold": 3000,
+   "tags": [
+    "Damage",
+    "AttackSpeed",
+    "SpellDamage",
+    "OnHit",
+    "NonbootsMovement"
+   ],
+   "final": true
+  },
+  {
+   "id": 2520,
+   "name": "Quiebrabastiones",
+   "gold": 3000,
+   "tags": [
+    "Damage",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 6676,
+   "name": "Recaudadora",
+   "gold": 3000,
+   "tags": [
+    "Damage",
+    "CriticalStrike",
+    "ArmorPenetration"
+   ],
+   "final": true
+  },
+  {
+   "id": 667666,
+   "name": "Recaudadora",
+   "gold": 3000,
+   "tags": [
+    "Damage",
+    "CriticalStrike",
+    "ArmorPenetration"
+   ],
+   "final": true
+  },
+  {
+   "id": 3033,
+   "name": "Recordatorio letal",
+   "gold": 3000,
+   "tags": [
+    "Damage",
+    "CriticalStrike",
+    "ArmorPenetration"
+   ],
+   "final": true
+  },
+  {
+   "id": 6690,
+   "name": "Réctrice",
+   "gold": 775,
+   "tags": [
+    "Damage",
+    "NonbootsMovement"
+   ],
+   "final": false
+  },
+  {
+   "id": 3036,
+   "name": "Recuerdos de lord Dominik",
+   "gold": 3300,
+   "tags": [
+    "Damage",
+    "CriticalStrike",
+    "ArmorPenetration"
+   ],
+   "final": true
+  },
+  {
+   "id": 3107,
+   "name": "Redención",
+   "gold": 2300,
+   "tags": [
+    "SpellDamage",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 323107,
+   "name": "Redención",
+   "gold": 2800,
+   "tags": [
+    "SpellDamage",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3157,
+   "name": "Reloj de arena de Zhonya",
+   "gold": 3250,
+   "tags": [
+    "Armor",
+    "SpellDamage",
+    "Active"
+   ],
+   "final": true
+  },
+  {
+   "id": 6694,
+   "name": "Rencor de Serylda",
+   "gold": 3000,
+   "tags": [
+    "Damage",
+    "CooldownReduction",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 6617,
+   "name": "Renovación de piedra lunar",
+   "gold": 2200,
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 326617,
+   "name": "Renovación de piedra lunar",
+   "gold": 2900,
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "ManaRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 6660,
+   "name": "Rescoldo de Bami",
+   "gold": 900,
+   "tags": [
+    "Health",
+    "AbilityHaste"
+   ],
+   "final": false
+  },
+  {
+   "id": 3041,
+   "name": "Robaalmas de Mejai",
+   "gold": 1500,
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "NonbootsMovement"
+   ],
+   "final": true
+  },
+  {
+   "id": 3181,
+   "name": "Rompecascos",
+   "gold": 3000,
+   "tags": [
+    "Health",
+    "Damage",
+    "NonbootsMovement"
+   ],
+   "final": true
+  },
+  {
+   "id": 2504,
+   "name": "Rookern kaénico",
+   "gold": 2900,
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "HealthRegen"
+   ],
+   "final": true
+  },
+  {
+   "id": 3065,
+   "name": "Rostro espiritual",
+   "gold": 2700,
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "HealthRegen",
+    "CooldownReduction",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 3146,
+   "name": "Sable-pistola hextech",
+   "gold": 3000,
+   "tags": [
+    "Damage",
+    "LifeSteal",
+    "SpellDamage",
+    "Active",
+    "SpellVamp"
+   ],
+   "final": true
+  },
+  {
+   "id": 663146,
+   "name": "Sable-pistola hextech",
+   "gold": 2500,
+   "tags": [
+    "Damage",
+    "LifeSteal",
+    "SpellDamage",
+    "Active",
+    "SpellVamp"
+   ],
+   "final": true
+  },
+  {
+   "id": 2501,
+   "name": "Sangría del soberano",
+   "gold": 3300,
+   "tags": [
+    "Health",
+    "Damage"
+   ],
+   "final": true
+  },
+  {
+   "id": 3072,
+   "name": "Sanguinaria",
+   "gold": 3400,
+   "tags": [
+    "Damage",
+    "LifeSteal"
+   ],
+   "final": true
+  },
+  {
+   "id": 3508,
+   "name": "Segador de esencia",
+   "gold": 3050,
+   "tags": [
+    "Damage",
+    "CriticalStrike",
+    "ManaRegen",
+    "CooldownReduction",
+    "OnHit",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 2019,
+   "name": "Sello de acero",
+   "gold": 1100,
+   "tags": [
+    "Armor",
+    "Damage"
+   ],
+   "final": false
+  },
+  {
+   "id": 1082,
+   "name": "Sello oscuro",
+   "gold": 350,
+   "tags": [
+    "Health",
+    "SpellDamage",
+    "Lane"
+   ],
+   "final": false
+  },
+  {
+   "id": 3168,
+   "name": "Senda inmortal",
+   "gold": 1100,
+   "tags": [
+    "LifeSteal",
+    "SpellVamp",
+    "Boots"
+   ],
+   "final": true
+  },
+  {
+   "id": 6697,
+   "name": "Soberbia",
+   "gold": 2800,
+   "tags": [
+    "Damage",
+    "Active",
+    "CooldownReduction",
+    "ArmorPenetration",
+    "AbilityHaste"
+   ],
+   "final": true
+  },
+  {
+   "id": 4646,
+   "name": "Sobrecarga tormentosa",
+   "gold": 2800,
+   "tags": [
+    "SpellDamage",
+    "GoldPer",
+    "NonbootsMovement",
+    "MagicPenetration"
+   ],
+   "final": true
+  },
+  {
+   "id": 3089,
+   "name": "Sombrero mortal de Rabadon",
+   "gold": 3500,
+   "tags": [
+    "SpellDamage"
+   ],
+   "final": true
+  },
+  {
+   "id": 3155,
+   "name": "Sorbemaleficios",
+   "gold": 1300,
+   "tags": [
+    "Damage",
+    "SpellBlock"
+   ],
+   "final": false
+  },
+  {
+   "id": 3870,
+   "name": "Tejesueños",
+   "gold": 400,
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "ManaRegen",
+    "Vision",
+    "GoldPer",
+    "Lane"
+   ],
+   "final": true
+  },
+  {
+   "id": 3077,
+   "name": "Tiamat",
+   "gold": 1200,
+   "tags": [
+    "Damage",
+    "OnHit"
+   ],
+   "final": false
+  },
+  {
+   "id": 1052,
+   "name": "Tomo amplificador",
+   "gold": 400,
+   "tags": [
+    "SpellDamage"
+   ],
+   "final": false
+  },
+  {
+   "id": 3877,
+   "name": "Tonada sanguina",
+   "gold": 400,
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "ManaRegen",
+    "Vision",
+    "GoldPer",
+    "Lane"
+   ],
+   "final": true
+  },
+  {
+   "id": 6653,
+   "name": "Tormento de Liandry",
+   "gold": 3000,
+   "tags": [
+    "Health",
+    "SpellDamage"
+   ],
+   "final": true
+  },
+  {
+   "id": 3876,
+   "name": "Trineo del solsticio",
+   "gold": 400,
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "ManaRegen",
+    "Vision",
+    "GoldPer",
+    "Lane"
+   ],
+   "final": true
+  },
+  {
+   "id": 3173,
+   "name": "Trituradoras encadenadas",
+   "gold": 1250,
+   "tags": [
+    "SpellBlock",
+    "Boots",
+    "Tenacity",
+    "MagicResist"
+   ],
+   "final": true
+  },
+  {
+   "id": 2021,
+   "name": "Tuneladora",
+   "gold": 1150,
+   "tags": [
+    "Health",
+    "Damage"
+   ],
+   "final": false
+  },
+  {
+   "id": 3035,
+   "name": "Últimas palabras",
+   "gold": 1450,
+   "tags": [
+    "ArmorPenetration",
+    "Damage"
+   ],
+   "final": false
+  },
+  {
+   "id": 6657,
+   "name": "Vara de las edades",
+   "gold": 2600,
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "SpellDamage",
+    "Mana",
+    "ManaRegen"
+   ],
+   "final": true
+  },
+  {
+   "id": 326657,
+   "name": "Vara de las edades",
+   "gold": 2600,
+   "tags": [
+    "Health",
+    "HealthRegen",
+    "SpellDamage",
+    "Mana",
+    "ManaRegen"
+   ],
+   "final": true
+  },
+  {
+   "id": 1026,
+   "name": "Vara explosiva",
+   "gold": 850,
+   "tags": [
+    "SpellDamage"
+   ],
+   "final": false
+  },
+  {
+   "id": 1058,
+   "name": "Vara innecesariamente grande",
+   "gold": 1200,
+   "tags": [
+    "SpellDamage"
+   ],
+   "final": false
+  },
+  {
+   "id": 3102,
+   "name": "Velo del hada de la muerte",
+   "gold": 3000,
+   "tags": [
+    "SpellBlock",
+    "SpellDamage"
+   ],
+   "final": true
+  },
+  {
+   "id": 6672,
+   "name": "Verdugo de krakens",
+   "gold": 3000,
+   "tags": [
+    "Damage",
+    "AttackSpeed",
+    "OnHit",
+    "NonbootsMovement"
+   ],
+   "final": true
+  },
+  {
+   "id": 1120,
+   "name": "Yelmo de Doran",
+   "gold": 450,
+   "tags": [
+    "Health",
+    "SpellBlock",
+    "Armor",
+    "Lane"
+   ],
+   "final": true
+  },
+  {
+   "id": 2141,
+   "name": "Zumito de la risa",
+   "gold": 300,
+   "tags": [
+    "Damage",
+    "Consumable"
+   ],
+   "final": true
+  }
+ ]
+}

@@ -10,7 +10,7 @@ import { ally, enemy, give, makeState, u } from './fixtures';
 
 const SUPPORTS: ChampionId[] = ['janna', 'nami', 'sona', 'thresh'];
 /** Los demás campeones cuyo papel principal en el LoL es apoyo. */
-const MORE_SUPPORTS: ChampionId[] = ['alistar', 'bard', 'blitzcrank', 'braum', 'karma', 'milio', 'nautilus', 'pyke', 'rakan', 'rell', 'renata', 'senna', 'seraphine', 'taric', 'yuumi', 'zilean', 'zyra', 'morgana'];
+const MORE_SUPPORTS: ChampionId[] = ['alistar', 'bard', 'blitzcrank', 'braum', 'karma', 'milio', 'nautilus', 'pyke', 'rakan', 'rell', 'renata', 'senna', 'seraphine', 'taric', 'yuumi', 'zilean', 'zyra', 'morgana', 'brand', 'swain', 'heimerdinger'];
 const ALL_NEW = [...SUPPORTS, ...MORE_SUPPORTS];
 
 describe('apoyos nuevos: datos', () => {
@@ -215,8 +215,8 @@ describe('apoyos nuevos: expedición', () => {
 });
 
 describe('todos los apoyos del LoL', () => {
-  it('hay 49 campeones en total y los textos de los apoyos de sus cartas citan los números de sus efectos', () => {
-    expect(CHAMPION_IDS).toHaveLength(167);
+  it('hay 170 campeones en total y los textos de los apoyos de sus cartas citan los números de sus efectos', () => {
+    expect(CHAMPION_IDS).toHaveLength(170);
     for (const id of ALL_NEW) {
       for (const c of CARD_LIST.filter((x) => x.owner === id)) {
         for (const eff of [...c.effects, ...(c.upgrade?.effects ?? [])]) {

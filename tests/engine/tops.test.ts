@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CARD_LIST, CARDS, STARTER_DECK } from '../../src/data/cards';
-import { CHAMPIONS } from '../../src/data/champions';
+import { CHAMPIONS, CHAMPION_IDS } from '../../src/data/champions';
 import { playCard } from '../../src/engine/cards';
 import { createExpedition } from '../../src/engine/expedition';
 import { championAvailable, newMeta, setParty, setupFor } from '../../src/engine/meta';
@@ -12,9 +12,9 @@ import { ally, enemy, give, makeState, u } from './fixtures';
 const TOPS: ChampionId[] = ['aatrox', 'ambessa', 'camille', 'chogath', 'darius', 'drmundo', 'fiora', 'gangplank', 'garen', 'gnar', 'gwen', 'illaoi', 'irelia', 'jax', 'jayce', 'kayle', 'kennen', 'kled', 'ksante', 'malphite', 'maokai', 'mordekaiser', 'nasus', 'ornn', 'pantheon', 'poppy', 'quinn', 'renekton', 'riven', 'rumble', 'sett', 'shen', 'singed', 'sion', 'tahmkench', 'teemo', 'trundle', 'tryndamere', 'urgot', 'volibear', 'yorick'];
 
 describe('línea superior: datos', () => {
-  it('son 41, con 8 cartas cada uno (3340 cartas en total) y sin ids repetidos', () => {
+  it('son 41, con 20 cartas cada campeón del juego y sin ids repetidos', () => {
     expect(TOPS).toHaveLength(41);
-    expect(CARD_LIST).toHaveLength(167 * 20);
+    expect(CARD_LIST).toHaveLength(CHAMPION_IDS.length * 20);
   });
 
   for (const id of TOPS) {
