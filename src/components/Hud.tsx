@@ -17,7 +17,7 @@ export function Crest({ icon }: { icon: string }) {
 export function MistBadge({ mist }: { mist: number }) {
   const info = MIST_INFO[mistTier(mist)];
   return (
-    <span className="tag warn" title={`${info.name}: ${info.text}`}>
+    <span className="tag warn" tabIndex={0} title={`${info.name}: ${info.text}`}>
       <Icon name="void" /> {info.name} · {mist}
     </span>
   );
@@ -27,7 +27,7 @@ export function AscensionBadge({ level }: { level: number }) {
   if (!level) return null;
   const rules = ASCENSION_LEVELS.filter((l) => l.level <= level).map((l) => `${l.level}. ${l.text}`).join(' · ');
   return (
-    <span className="tag bad" title={`Ascensión ${level}: ${rules}`}>
+    <span className="tag bad" tabIndex={0} title={`Ascensión ${level}: ${rules}`}>
       <Icon name="up" /> Ascensión {level}
     </span>
   );
@@ -36,7 +36,7 @@ export function AscensionBadge({ level }: { level: number }) {
 export function OmenBadge({ omen }: { omen: Expedition['run']['omen'] }) {
   const info = OMEN_INFO[omen];
   return (
-    <span className="tag" title={`Presagio de los caídos — ${info.name}: ${info.text}`}>
+    <span className="tag" tabIndex={0} title={`Presagio de los caídos — ${info.name}: ${info.text}`}>
       <Icon name="down" /> Presagio: {info.name}
     </span>
   );

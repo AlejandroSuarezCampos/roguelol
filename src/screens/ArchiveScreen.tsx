@@ -57,7 +57,7 @@ export function ArchiveScreen() {
                   <h2 className="sh">{c.name}</h2>
                   <p className="sub">{c.role}</p>
                   <p className="sub">Rasgos: {c.traits.join(' · ')}</p>
-                  <span className="tag warn" title={crisis.text}>
+                  <span className="tag warn" tabIndex={0} title={crisis.text}>
                     <Icon name="warn" /> Crisis: {crisis.name}
                   </span>
                 </article>

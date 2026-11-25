@@ -74,7 +74,7 @@ export function Fighter({ unit, s, mode = 'none', tag, fx = [], onClick }: Props
       <div className="gnd" />
       <div className="bars">
         <div className="nml">
-          <span className="pn" aria-hidden>{unit.pos}</span> {unit.name}
+          <span className="pn" aria-hidden>{unit.pos}</span> <span className="nmt">{unit.name}</span>
         </div>
         <div className="hpl">
           <span className={`shd ${unit.block ? 'on' : ''}`} title="Bloqueo">

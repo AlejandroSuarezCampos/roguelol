@@ -5,6 +5,7 @@ import { CHAMPION_IDS } from './data/champions';
 import { game } from './state/gameStore';
 import { applySettings, loadSettings } from './state/settings';
 import { IMG } from './ui/images';
+import { installTips } from './ui/tips';
 import './styles/index.css';
 
 document.documentElement.style.setProperty('--menu-bg', `url(${IMG.menuBg})`);
@@ -13,6 +14,7 @@ document.documentElement.style.setProperty('--camp-bg', `url(${IMG.camp})`);
 document.documentElement.style.setProperty('--shop-bg', `url(${IMG.shop})`);
 
 applySettings(loadSettings());
+installTips();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

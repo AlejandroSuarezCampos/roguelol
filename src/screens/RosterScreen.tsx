@@ -68,7 +68,7 @@ export function RosterScreen() {
               <p className="sub">Rasgos: {c.traits.join(' · ')}</p>
               <span className="tag">Vida máxima {c.maxHp}</span>
               <span className="tag">Bonus de posición en {c.sweetSpot.join('–')}</span>
-              <span className="tag warn" title={crisis.text}>
+              <span className="tag warn" tabIndex={0} title={crisis.text}>
                 <Icon name="warn" /> Crisis: {crisis.name}
               </span>
               <p className="sub small">{crisis.text}</p>

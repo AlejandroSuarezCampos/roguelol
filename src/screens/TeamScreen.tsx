@@ -82,7 +82,7 @@ export function TeamScreen() {
                   <Icon name="wound" /> Herida grave ×{e.wounds[sel]} · vida máxima −{e.wounds[sel] * 10}%
                 </span>
               )}
-              <span className="tag warn" title={crisis.text}>
+              <span className="tag warn" tabIndex={0} title={crisis.text}>
                 <Icon name="warn" /> Crisis: {crisis.name}
               </span>
               <p className="sub small">{crisis.text}</p>

@@ -81,7 +81,7 @@ export function PartySetupScreen() {
                   <span className={`tag ${def.sweetSpot.includes(c.pos) ? 'ok' : ''}`}>
                     Bonus en {def.sweetSpot.join('–')} {def.sweetSpot.includes(c.pos) ? '✓' : ''}
                   </span>
-                  <span className="tag warn" title={`${crisis.name}: ${crisis.text}`}>
+                  <span className="tag warn" tabIndex={0} title={`${crisis.name}: ${crisis.text}`}>
                     <Icon name="warn" /> Crisis: {crisis.name}
                   </span>
                   <div className="row mv">
