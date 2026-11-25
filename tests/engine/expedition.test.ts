@@ -7,6 +7,7 @@ import {
   generateMap, rest, retreat, upgradeCard, advanceAct, claimBossRelic, type Expedition,
 } from '../../src/engine/expedition';
 import { RELICS } from '../../src/data/relics';
+import { ENEMIES } from '../../src/data/enemies';
 import { Rng } from '../../src/engine/rng';
 
 const firstOfType = (e: Expedition, type: string) => e.map.nodes.find((n) => n.type === type)!;
@@ -228,14 +229,15 @@ describe('fin de combate', () => {
     expect(last.bossRelics).toBeUndefined();
   });
 
-  it('los enemigos de los actos 2 y 3 son más duros', () => {
-    const hp = (x: Expedition) => combatFromExpedition(x, 'combat').units.filter((u) => u.side === 'enemy').map((u) => u.maxHp);
-    const a1 = hp(createExpedition(9));
-    const f = createExpedition(9);
-    f.act = 2;
-    const a3 = hp(f);
-    expect(a3.length).toBe(a1.length);
-    a3.forEach((v, i) => expect(v).toBeGreaterThan(a1[i]));
+  it('los enemigos de los actos 2 y 3 son más duros: su vida se multiplica por el escalado del acto', () => {
+    for (const act of [0, 2]) {
+      const f = createExpedition(9);
+      f.act = act;
+      const s = combatFromExpedition(f, 'combat');
+      for (const u of s.units.filter((x) => x.side === 'enemy'))
+        expect(u.maxHp, `${act} ${u.id}`).toBe(Math.round(ENEMIES[s.enemyOf[u.id]].maxHp * CONFIG.expedition.actScaling.hp[act]));
+    }
+    expect(CONFIG.expedition.actScaling.hp[2]).toBeGreaterThan(CONFIG.expedition.actScaling.hp[0]);
   });
 
   it('el botín añade oro, y la carta elegida va al mazo (o se omite)', () => {
