@@ -172,6 +172,9 @@ export const CRISIS: Record<ChampionId, CrisisKind> = {
   monkeyking: 'selfish',
   xinzhao: 'selfish',
   zac: 'despair',
+  locke: 'rage',
+  yunara: 'selfish',
+  zaahen: 'rage',
 };
 
 /** Todos los campeones del juego. Una expedición lleva 4 (`Expedition.party`). */
@@ -181,6 +184,7 @@ export const CHAMPION_IDS: ChampionId[] = ['leona', 'yasuo', 'lux', 'soraka', 'l
   'ahri', 'akali', 'akshan', 'anivia', 'annie', 'aurelionsol', 'azir', 'cassiopeia', 'corki', 'diana', 'ekko', 'fizz', 'galio', 'hwei', 'kassadin', 'katarina', 'leblanc', 'lissandra', 'malzahar', 'naafiri', 'neeko', 'orianna', 'qiyana', 'ryze', 'sylas', 'syndra', 'taliyah', 'talon', 'twistedfate', 'veigar', 'velkoz', 'vex', 'viktor', 'vladimir', 'xerath', 'yone', 'zed', 'ziggs', 'zoe', 'mel', 'aurora',
   'aatrox', 'ambessa', 'camille', 'chogath', 'darius', 'drmundo', 'fiora', 'gangplank', 'garen', 'gnar', 'gwen', 'illaoi', 'irelia', 'jax', 'jayce', 'kayle', 'kennen', 'kled', 'ksante', 'malphite', 'maokai', 'mordekaiser', 'nasus', 'ornn', 'pantheon', 'poppy', 'quinn', 'renekton', 'riven', 'rumble', 'sett', 'shen', 'singed', 'sion', 'tahmkench', 'teemo', 'trundle', 'tryndamere', 'urgot', 'volibear', 'yorick',
   'amumu', 'belveth', 'briar', 'elise', 'evelynn', 'fiddlesticks', 'gragas', 'graves', 'hecarim', 'ivern', 'jarvaniv', 'karthus', 'kayn', 'khazix', 'kindred', 'leesin', 'lillia', 'masteryi', 'nidalee', 'nocturne', 'nunu', 'olaf', 'rammus', 'reksai', 'rengar', 'sejuani', 'shaco', 'shyvana', 'skarner', 'udyr', 'vi', 'viego', 'warwick', 'monkeyking', 'xinzhao', 'zac',
+  'locke', 'yunara', 'zaahen',
 ];
 /** Equipo por defecto (los 4 disponibles desde el principio). Lulu, Janna, Nami, Sona y Thresh se desbloquean con Esquirlas. */
 export const DEFAULT_PARTY: ChampionId[] = ['leona', 'yasuo', 'lux', 'soraka'];
@@ -544,6 +548,12 @@ export const CHAMPIONS: Record<ChampionId, ChampionDef> = {
     color: '#ffd04a', bg: '#4a3414', stats: { ad: 55, armor: 15, mr: 10 }, ddragon: 'MonkeyKing' },
   xinzhao: { id: 'xinzhao', name: 'Xin Zhao', role: 'Luchador / Senescal de Demacia', traits: ['Ráfagas', 'Aturdimientos', 'Vulnerable'], maxHp: 62, startPos: 1, sweetSpot: [1, 2],
     color: '#ffd86a', bg: '#3a2a14', stats: { ad: 55, armor: 20, mr: 10 }, ddragon: 'XinZhao' },
+  locke: { id: 'locke', name: 'Locke', role: 'Asesino / Exorcista ceniciento', traits: ['Marcas', 'Cargas', 'Desplazamiento'], maxHp: 56, startPos: 2, sweetSpot: [1, 2],
+    color: '#e8c89a', bg: '#2a1a10', stats: { ad: 55, armor: 15, mr: 10 }, ddragon: 'Locke' },
+  yunara: { id: 'yunara', name: 'Yunara', role: 'Tiradora / Fe inquebrantable', traits: ['Crítico', 'Cargas', 'Área'], maxHp: 50, startPos: 3, sweetSpot: [3, 4],
+    color: '#ffb0d8', bg: '#3a1430', stats: { ad: 60, critChance: 0.2, armor: 5 }, ddragon: 'Yunara' },
+  zaahen: { id: 'zaahen', name: 'Zaahen', role: 'Luchador / El Impertérrito', traits: ['Cargas', 'Curación', 'Desplazamiento'], maxHp: 66, startPos: 1, sweetSpot: [1, 2],
+    color: '#ffd27a', bg: '#3a2a10', stats: { ad: 55, armor: 25, mr: 10 }, ddragon: 'Zaahen' },
   zac: { id: 'zac', name: 'Zac', role: 'Tanque / Arma secreta', traits: ['Curación', 'Aturdimientos', 'Área'], maxHp: 68, startPos: 1, sweetSpot: [1, 2],
     color: '#6aff7a', bg: '#14421a', stats: { ap: 45, armor: 25, mr: 25 }, ddragon: 'Zac' },
 };
@@ -552,10 +562,10 @@ export const CHAMPIONS: Record<ChampionId, ChampionDef> = {
 export type Lane = 'Apoyo' | 'Tirador' | 'Central' | 'Superior' | 'Jungla';
 export const LANES: Record<Lane, ChampionId[]> = {
   Apoyo: ['leona', 'lux', 'soraka', 'lulu', 'janna', 'nami', 'sona', 'thresh', 'alistar', 'bard', 'blitzcrank', 'braum', 'karma', 'milio', 'nautilus', 'pyke', 'rakan', 'rell', 'renata', 'senna', 'seraphine', 'taric', 'yuumi', 'zilean', 'zyra', 'morgana', 'brand', 'swain'],
-  Tirador: ['aphelios', 'ashe', 'caitlyn', 'draven', 'ezreal', 'jhin', 'jinx', 'kaisa', 'kalista', 'kogmaw', 'lucian', 'missfortune', 'nilah', 'samira', 'sivir', 'smolder', 'tristana', 'twitch', 'varus', 'vayne', 'xayah', 'zeri'],
+  Tirador: ['aphelios', 'ashe', 'caitlyn', 'draven', 'ezreal', 'jhin', 'jinx', 'kaisa', 'kalista', 'kogmaw', 'lucian', 'missfortune', 'nilah', 'samira', 'sivir', 'smolder', 'tristana', 'twitch', 'varus', 'vayne', 'xayah', 'zeri', 'yunara'],
   Central: ['yasuo', 'ahri', 'akali', 'akshan', 'anivia', 'annie', 'aurelionsol', 'azir', 'cassiopeia', 'corki', 'diana', 'ekko', 'fizz', 'galio', 'hwei', 'kassadin', 'katarina', 'leblanc', 'lissandra', 'malzahar', 'naafiri', 'neeko', 'orianna', 'qiyana', 'ryze', 'sylas', 'syndra', 'taliyah', 'talon', 'twistedfate', 'veigar', 'velkoz', 'vex', 'viktor', 'vladimir', 'xerath', 'yone', 'zed', 'ziggs', 'zoe', 'mel', 'aurora', 'heimerdinger'],
-  Superior: ['aatrox', 'ambessa', 'camille', 'chogath', 'darius', 'drmundo', 'fiora', 'gangplank', 'garen', 'gnar', 'gwen', 'illaoi', 'irelia', 'jax', 'jayce', 'kayle', 'kennen', 'kled', 'ksante', 'malphite', 'maokai', 'mordekaiser', 'nasus', 'ornn', 'pantheon', 'poppy', 'quinn', 'renekton', 'riven', 'rumble', 'sett', 'shen', 'singed', 'sion', 'tahmkench', 'teemo', 'trundle', 'tryndamere', 'urgot', 'volibear', 'yorick'],
-  Jungla: ['amumu', 'belveth', 'briar', 'elise', 'evelynn', 'fiddlesticks', 'gragas', 'graves', 'hecarim', 'ivern', 'jarvaniv', 'karthus', 'kayn', 'khazix', 'kindred', 'leesin', 'lillia', 'masteryi', 'nidalee', 'nocturne', 'nunu', 'olaf', 'rammus', 'reksai', 'rengar', 'sejuani', 'shaco', 'shyvana', 'skarner', 'udyr', 'vi', 'viego', 'warwick', 'monkeyking', 'xinzhao', 'zac'],
+  Superior: ['aatrox', 'ambessa', 'camille', 'chogath', 'darius', 'drmundo', 'fiora', 'gangplank', 'garen', 'gnar', 'gwen', 'illaoi', 'irelia', 'jax', 'jayce', 'kayle', 'kennen', 'kled', 'ksante', 'malphite', 'maokai', 'mordekaiser', 'nasus', 'ornn', 'pantheon', 'poppy', 'quinn', 'renekton', 'riven', 'rumble', 'sett', 'shen', 'singed', 'sion', 'tahmkench', 'teemo', 'trundle', 'tryndamere', 'urgot', 'volibear', 'yorick', 'zaahen'],
+  Jungla: ['amumu', 'belveth', 'briar', 'elise', 'evelynn', 'fiddlesticks', 'gragas', 'graves', 'hecarim', 'ivern', 'jarvaniv', 'karthus', 'kayn', 'khazix', 'kindred', 'leesin', 'lillia', 'masteryi', 'nidalee', 'nocturne', 'nunu', 'olaf', 'rammus', 'reksai', 'rengar', 'sejuani', 'shaco', 'shyvana', 'skarner', 'udyr', 'vi', 'viego', 'warwick', 'monkeyking', 'xinzhao', 'zac', 'locke'],
 };
 export const LANE_OF: Record<ChampionId, Lane> = Object.fromEntries(
   (Object.entries(LANES) as [Lane, ChampionId[]][]).flatMap(([lane, ids]) => ids.map((id) => [id, lane])),

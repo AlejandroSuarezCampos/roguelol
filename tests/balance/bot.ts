@@ -339,6 +339,9 @@ const WEIGHTS: Record<ChampionId, Record<string, number>> = {
   monkeyking: { ad: 1, armor: 0.5, hp: 0.4, critChance: 30, mr: 0.3, penetration: 0.4 },
   xinzhao: { ad: 1, armor: 0.5, hp: 0.4, critChance: 30, mr: 0.3, penetration: 0.4 },
   zac: { hp: 0.5, armor: 1, mr: 0.8, ad: 0.4, ap: 0.3 },
+  locke: { ad: 1, armor: 0.5, hp: 0.4, critChance: 30, mr: 0.3, penetration: 0.4 },
+  yunara: { ad: 1, critChance: 60, critDamage: 30, penetration: 0.6, hp: 0.2 },
+  zaahen: { ad: 1, armor: 0.8, hp: 0.6, mr: 0.5, penetration: 0.3 },
 };
 
 function gearScore(e: Expedition, champ: ChampionId, gearId: string): number {

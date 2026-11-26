@@ -744,6 +744,23 @@ export const TOP_CARDS: CardDef[] = [
     text: "Otorga 7 de bloqueo.", effects: [block(7)] },
   { id: 'yor8', name: 'Aullido', owner: 'yorick', cost: 1, type: 'skill', target: 'allEnemies', rarity: 'common', keywords: [],
     text: "Inflige 3 y aplica 1 Vulnerable a todos los enemigos.", effects: [magic(3), status('vulnerable', 1)] },
+  // ——— Zaahen: luchador darkin, brilla en 1–2 (kit de Data Dragon 16.23.1) ———
+  { id: 'zh1', name: 'La guja de los Oscuros', owner: 'zaahen', cost: 1, type: 'attack', target: 'enemy', rarity: 'common', keywords: [],
+    text: "Inflige 4 dos veces y Zaahen cura 3. Desde 1–2: +3.", effects: [phys(4), phys(4), { type: 'heal', amount: 3, on: 'self' }], idealPositions: [1, 2], positionBonus: [phys(3, { scaling: undefined })] },
+  { id: 'zh2', name: 'Hendidura del retorno', owner: 'zaahen', cost: 1, type: 'attack', target: 'enemy', rarity: 'common', keywords: ['displacement'],
+    text: "Inflige 6 y arrastra al objetivo a la posición 1.", effects: [phys(6), { type: 'move', to: 1 }] },
+  { id: 'zh3', name: 'Impulso áureo', owner: 'zaahen', cost: 1, type: 'skill', target: 'allEnemies', rarity: 'common', keywords: ['displacement'],
+    text: "Inflige 4 a todos los enemigos. Zaahen avanza a la posición 1.", effects: [phys(4), { type: 'move', to: 1, on: 'self' }] },
+  { id: 'zh4', name: 'Redención funesta', owner: 'zaahen', cost: 3, type: 'attack', target: 'enemy', rarity: 'epic', keywords: [],
+    text: "Inflige 14 y Zaahen cura 8.", effects: [phys(14), { type: 'heal', amount: 8, on: 'self' }] },
+  { id: 'zh5', name: 'Determinación', owner: 'zaahen', cost: 1, type: 'skill', target: 'self', rarity: 'common', keywords: ['charge', 'block'],
+    text: "Gana 4 de bloqueo y 2 Cargas.", effects: [block(4), status('charge', 2, 'self')] },
+  { id: 'zh6', name: 'Florescencia de la guerra', owner: 'zaahen', cost: 2, type: 'attack', target: 'enemy', rarity: 'rare', keywords: ['charge'],
+    text: "Inflige 7, +4 por cada Carga que consume.", effects: [phys(7, { consumeStatus: { status: 'charge', from: 'self', bonusPerStack: 4 } })] },
+  { id: 'zh7', name: 'Impertérrito', owner: 'zaahen', cost: 1, type: 'defense', target: 'self', rarity: 'common', keywords: ['block'],
+    text: "Gana 9 de bloqueo.", effects: [block(9)] },
+  { id: 'zh8', name: 'Alzamiento', owner: 'zaahen', cost: 2, type: 'control', target: 'enemy', rarity: 'rare', keywords: [],
+    text: "Inflige 5 y aplica Aturdido.", effects: [phys(5), status('stun', 1)] },
 ];
 
 /** Mejora de cada carta: números un 40 % más altos (o un coste menos / un acumulable más si no hay números que subir). */
@@ -1076,4 +1093,12 @@ export const TOP_UPGRADES: Record<string, CardUpgrade> = {
   yor6: up("Gana 12 de bloqueo.", { effects: [block(12)] }),
   yor7: up("Otorga 10 de bloqueo.", { effects: [block(10)] }),
   yor8: up("Inflige 5 y aplica 1 Vulnerable a todos los enemigos.", { effects: [magic(5), status('vulnerable', 1)] }),
+  zh1: up("Inflige 5 dos veces y Zaahen cura 4. Desde 1–2: +3.", { effects: [phys(5), phys(5), { type: 'heal', amount: 4, on: 'self' }] }),
+  zh2: up("Inflige 9 y arrastra al objetivo a la posición 1.", { effects: [phys(9), { type: 'move', to: 1 }] }),
+  zh3: up("Inflige 6 a todos los enemigos. Zaahen avanza a la posición 1.", { effects: [phys(6), { type: 'move', to: 1, on: 'self' }] }),
+  zh4: up("Inflige 14 y Zaahen cura 8. Cuesta 2.", { cost: 2 }),
+  zh5: up("Gana 7 de bloqueo y 2 Cargas.", { effects: [block(7), status('charge', 2, 'self')] }),
+  zh6: up("Inflige 10, +5 por cada Carga que consume.", { effects: [phys(10, { consumeStatus: { status: 'charge', from: 'self', bonusPerStack: 5 } })] }),
+  zh7: up("Gana 12 de bloqueo.", { effects: [block(12)] }),
+  zh8: up("Inflige 7 y aplica Aturdido.", { effects: [phys(7), status('stun', 1)] }),
 };

@@ -5,10 +5,10 @@
 Todas las fases del [plan de la versión final](PLAN-VERSION-FINAL.md) hechas salvo la validación humana (fase 0), que decide si esta candidata pasa a ser la 1.0 o qué hay que ajustar antes.
 
 **Juego**
-- 170 campeones del LoL con 20 cartas cada uno (≈3400), 4 iniciales y el resto desbloqueables. Nuevos: Brand, Swain y Heimerdinger.
+- 173 campeones del LoL (todo el catálogo 16.23.1) con 20 cartas cada uno (≈3460), 4 iniciales y el resto desbloqueables. Nuevos: Brand, Swain, Heimerdinger, Locke, Yunara y Zaahen.
 - Expedición de 3 actos de 15 pisos con jefe propio (Barón Nashor, Dragón anciano, Viego) y reliquia de jefe a elegir entre actos.
 - 26 enemigos con encuentros y élites propias de cada acto: jungla de la Grieta; súbditos y dragones del río; base enemiga con Atakhan, el dragón arruinado y los de hextech y químtech.
-- 20 eventos, 8 santuarios, 35 reliquias (runas del LoL incluidas) y 60 objetos con pasivas y desventajas en 6 huecos.
+- 20 eventos, 8 santuarios, 35 reliquias (runas del LoL incluidas) y 60 objetos con pasivas y desventajas en 6 huecos (lista completa en [`OBJETOS.md`](OBJETOS.md)).
 - Ascensión 0–10 (el 10 con muerte permanente) y desafíos diarios.
 
 **Entre expediciones**

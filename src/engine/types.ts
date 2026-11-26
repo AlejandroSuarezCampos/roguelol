@@ -163,7 +163,10 @@ export type ChampionId = 'leona' | 'yasuo' | 'lux' | 'soraka' | 'lulu' | 'janna'
   | 'warwick'
   | 'monkeyking'
   | 'xinzhao'
-  | 'zac';
+  | 'zac'
+  | 'locke'
+  | 'yunara'
+  | 'zaahen';
 export type CrisisKind = 'rage' | 'selfish' | 'panic' | 'despair';
 export type Omen = 'lament' | 'weight' | 'drift' | 'bleed';
 export type StatusId = 'mark' | 'stun' | 'shadowMark' | 'burn' | 'charge' | 'vulnerable';

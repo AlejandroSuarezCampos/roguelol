@@ -451,4 +451,7 @@ export const STARTER_DECK: string[] = [
   'wuk1', 'wuk2', 'wuk5', 'wuk6', 'wuk7',
   'xin1', 'xin3', 'xin5', 'xin6', 'xin7',
   'zac1', 'zac2', 'zac5', 'zac6', 'zac7',
+  'lk1', 'lk1', 'lk2', 'lk4', 'lk6',
+  'yr1', 'yr1', 'yr2', 'yr4', 'yr8',
+  'zh1', 'zh1', 'zh2', 'zh5', 'zh7',
 ];

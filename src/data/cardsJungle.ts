@@ -654,6 +654,23 @@ export const JUNGLE_CARDS: CardDef[] = [
     text: "Gana 7 de bloqueo y 1 Carga.", effects: [block(7,'self'), status('charge', 1,'self')] },
   { id: 'zac8', name: 'Grumo', owner: 'zac', cost: 0, type: 'skill', target: 'self', rarity: 'common', keywords: [],
     text: "Roba 1 carta.", effects: [{ type: 'draw', amount: 1 }] },
+  // ——— Locke: asesino exorcista, brilla en 1–2 (kit de Data Dragon 16.23.1) ———
+  { id: 'lk1', name: 'Clavos rituales', owner: 'locke', cost: 1, type: 'attack', target: 'enemy', rarity: 'common', keywords: ['mark'],
+    text: "Inflige 5 y aplica 1 Marca. Desde 1–2: +3.", effects: [phys(5), status('mark', 1)], idealPositions: [1, 2], positionBonus: [phys(3, { scaling: undefined })] },
+  { id: 'lk2', name: 'Estaca de plata', owner: 'locke', cost: 1, type: 'attack', target: 'enemy', rarity: 'common', keywords: ['mark'],
+    text: "Inflige 5, +4 por cada Marca que consume.", effects: [magic(5, { consumeStatus: { status: 'mark', from: 'target', bonusPerStack: 4 } })] },
+  { id: 'lk3', name: 'Ignición de alma', owner: 'locke', cost: 1, type: 'skill', target: 'self', rarity: 'rare', keywords: ['charge', 'block'],
+    text: "Locke pierde 4 de vida, gana 6 de bloqueo y 2 Cargas.", effects: [{ type: 'damage', amount: 4, damageType: 'true', on: 'self' }, block(6), status('charge', 2, 'self')] },
+  { id: 'lk4', name: 'Afán ceniciento', owner: 'locke', cost: 1, type: 'attack', target: 'enemy', rarity: 'common', keywords: ['displacement'],
+    text: "Inflige 6 y Locke salta a la posición 1.", effects: [phys(6), { type: 'move', to: 1, on: 'self' }] },
+  { id: 'lk5', name: 'Purgatorio', owner: 'locke', cost: 3, type: 'attack', target: 'enemy', rarity: 'epic', keywords: ['mark'],
+    text: "Inflige 12, +8 por cada Marca que consume.", effects: [phys(12, { consumeStatus: { status: 'mark', from: 'target', bonusPerStack: 8 } })] },
+  { id: 'lk6', name: 'Manto de ceniza', owner: 'locke', cost: 1, type: 'defense', target: 'self', rarity: 'common', keywords: ['block'],
+    text: "Gana 8 de bloqueo.", effects: [block(8)] },
+  { id: 'lk7', name: 'Exorcismo', owner: 'locke', cost: 2, type: 'attack', target: 'enemy', rarity: 'rare', keywords: ['charge'],
+    text: "Inflige 9, +4 por cada Carga que consume.", effects: [phys(9, { consumeStatus: { status: 'charge', from: 'self', bonusPerStack: 4 } })] },
+  { id: 'lk8', name: 'Ceniza ardiente', owner: 'locke', cost: 1, type: 'skill', target: 'allEnemies', rarity: 'common', keywords: ['burn'],
+    text: "Inflige 3 y aplica 1 Quemadura a todos los enemigos.", effects: [magic(3), status('burn', 1)] },
 ];
 
 /** Mejora de cada carta: números un 40 % más altos (o un coste menos / un acumulable más si no hay números que subir). */
@@ -946,4 +963,12 @@ export const JUNGLE_UPGRADES: Record<string, CardUpgrade> = {
   zac6: up("Inflige 7 y recupera 5 de vida.", { effects: [magic(7), { type: 'heal', amount: 5, on: 'self' }] }),
   zac7: up("Gana 10 de bloqueo y 1 Carga.", { effects: [block(10,'self'), status('charge', 1,'self')] }),
   zac8: up("Roba 2 cartas.", { effects: [{ type: 'draw', amount: 2 }] }),
+  lk1: up("Inflige 8 y aplica 1 Marca. Desde 1–2: +3.", { effects: [phys(8), status('mark', 1)] }),
+  lk2: up("Inflige 7, +5 por cada Marca que consume.", { effects: [magic(7, { consumeStatus: { status: 'mark', from: 'target', bonusPerStack: 5 } })] }),
+  lk3: up("Locke pierde 3 de vida, gana 9 de bloqueo y 2 Cargas.", { effects: [{ type: 'damage', amount: 3, damageType: 'true', on: 'self' }, block(9), status('charge', 2, 'self')] }),
+  lk4: up("Inflige 9 y Locke salta a la posición 1.", { effects: [phys(9), { type: 'move', to: 1, on: 'self' }] }),
+  lk5: up("Inflige 12, +8 por cada Marca que consume. Cuesta 2.", { cost: 2 }),
+  lk6: up("Gana 11 de bloqueo.", { effects: [block(11)] }),
+  lk7: up("Inflige 12, +5 por cada Carga que consume.", { effects: [phys(12, { consumeStatus: { status: 'charge', from: 'self', bonusPerStack: 5 } })] }),
+  lk8: up("Inflige 5 y aplica 1 Quemadura a todos los enemigos.", { effects: [magic(5), status('burn', 1)] }),
 };

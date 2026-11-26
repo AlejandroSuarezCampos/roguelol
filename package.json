@@ -13,6 +13,7 @@
     "balance": "tsx tests/balance/sim.ts",
     "import:lol": "tsx scripts/import-ddragon.ts",
     "gen:cards": "tsx scripts/genExtraCards.ts",
+    "gen:items": "tsx scripts/genItemsDoc.ts",
     "check:bundle": "node scripts/checkBundle.mjs"
   },
   "devDependencies": {

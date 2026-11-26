@@ -402,6 +402,23 @@ export const ADC_CARDS: CardDef[] = [
     text: "Inflige 10, +4 por cada Carga que consume. Puede ser crítico.", effects: [phys(10, { canCrit: true, consumeStatus: { status: 'charge', from: 'self', bonusPerStack: 4 } })] },
   { id: 'ze8', name: 'Chispazo', owner: 'zeri', cost: 1, type: 'attack', target: 'enemy', rarity: 'rare', keywords: [],
     text: "Inflige 6 y aplica 1 Vulnerable.", effects: [phys(6), status('vulnerable', 1)] },
+  // ——— Yunara: tiradora de Jonia, brilla en 3–4 (kit de Data Dragon 16.23.1) ———
+  { id: 'yr1', name: 'Florescencia del espíritu', owner: 'yunara', cost: 1, type: 'attack', target: 'enemy', rarity: 'common', keywords: [],
+    text: "Inflige 6. Puede ser crítico. Desde 3–4: +3.", effects: [phys(6, { canCrit: true })], idealPositions: [3, 4], positionBonus: [phys(3, { scaling: undefined })] },
+  { id: 'yr2', name: 'Juramento primigenio', owner: 'yunara', cost: 1, type: 'attack', target: 'enemy', rarity: 'common', keywords: [],
+    text: "Inflige 4 (puede ser crítico) y 3 de daño mágico.", effects: [phys(4, { canCrit: true }), magic(3)] },
+  { id: 'yr3', name: 'Arco del juicio', owner: 'yunara', cost: 2, type: 'control', target: 'enemy', rarity: 'rare', keywords: [],
+    text: "Inflige 6 y aplica 1 Vulnerable.", effects: [phys(6), status('vulnerable', 1)] },
+  { id: 'yr4', name: 'Presteza kanmei', owner: 'yunara', cost: 1, type: 'defense', target: 'self', rarity: 'common', keywords: ['block'],
+    text: "Gana 6 de bloqueo. Roba 1 carta.", effects: [block(6), { type: 'draw', amount: 1 }] },
+  { id: 'yr5', name: 'Trascender', owner: 'yunara', cost: 2, type: 'skill', target: 'self', rarity: 'epic', keywords: ['charge'],
+    text: "Gana 3 Cargas. Roba 2 cartas.", effects: [status('charge', 3, 'self'), { type: 'draw', amount: 2 }] },
+  { id: 'yr6', name: 'Arco de la ruina', owner: 'yunara', cost: 2, type: 'skill', target: 'allEnemies', rarity: 'rare', keywords: ['charge'],
+    text: "Inflige 6 a todos, +3 por cada Carga que consume.", effects: [phys(6, { consumeStatus: { status: 'charge', from: 'self', bonusPerStack: 3 } })] },
+  { id: 'yr7', name: 'Sombras incorpóreas', owner: 'yunara', cost: 0, type: 'defense', target: 'self', rarity: 'common', keywords: ['block'],
+    text: "Gana 5 de bloqueo.", effects: [block(5)] },
+  { id: 'yr8', name: 'Ráfaga del espíritu', owner: 'yunara', cost: 1, type: 'attack', target: 'enemy', rarity: 'common', keywords: [],
+    text: "Inflige 3 dos veces. Cada golpe puede ser crítico.", effects: [phys(3, { canCrit: true }), phys(3, { canCrit: true })] },
 ];
 
 /** Mejora de cada carta: números un 40 % más altos (o un coste menos / un acumulable más si no hay números que subir). */
@@ -582,4 +599,12 @@ export const ADC_UPGRADES: Record<string, CardUpgrade> = {
   ze6: up("Inflige 6 a todos los enemigos.", { effects: [phys(6)] }),
   ze7: up("Inflige 14, +6 por cada Carga que consume. Puede ser crítico.", { effects: [phys(14, { canCrit: true, consumeStatus: { status: 'charge', from: 'self', bonusPerStack: 6 } })] }),
   ze8: up("Inflige 9 y aplica 1 Vulnerable.", { effects: [phys(9), status('vulnerable', 1)] }),
+  yr1: up("Inflige 9. Puede ser crítico. Desde 3–4: +3.", { effects: [phys(9, { canCrit: true })] }),
+  yr2: up("Inflige 6 (puede ser crítico) y 4 de daño mágico.", { effects: [phys(6, { canCrit: true }), magic(4)] }),
+  yr3: up("Inflige 8 y aplica 2 Vulnerable.", { effects: [phys(8), status('vulnerable', 2)] }),
+  yr4: up("Gana 9 de bloqueo. Roba 1 carta.", { effects: [block(9), { type: 'draw', amount: 1 }] }),
+  yr5: up("Gana 3 Cargas. Roba 2 cartas. Cuesta 1.", { cost: 1 }),
+  yr6: up("Inflige 9 a todos, +4 por cada Carga que consume.", { effects: [phys(9, { consumeStatus: { status: 'charge', from: 'self', bonusPerStack: 4 } })] }),
+  yr7: up("Gana 8 de bloqueo.", { effects: [block(8)] }),
+  yr8: up("Inflige 4 dos veces. Cada golpe puede ser crítico.", { effects: [phys(4, { canCrit: true }), phys(4, { canCrit: true })] }),
 };
