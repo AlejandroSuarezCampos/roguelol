@@ -145,7 +145,7 @@ await page.getByLabel('Buscar campeón').fill('zed');
 check('filtro: «zed» deja un solo campeón', (await page.getByRole('button', { name: /Desbloquear · 120 Esquirlas \(/ }).count()) === 1, `de ${total}`);
 await page.getByLabel('Buscar campeón').fill('');
 await page.getByRole('group', { name: 'Línea' }).getByRole('button', { name: 'Tirador' }).click();
-check('filtro: la línea Tirador deja 22', (await page.getByRole('button', { name: /Desbloquear · 120 Esquirlas \(/ }).count()) === 22);
+check('filtro: la línea Tirador deja 23', (await page.getByRole('button', { name: /Desbloquear · 120 Esquirlas \(/ }).count()) === 23);
 await page.getByRole('button', { name: /Desbloquear · 120 Esquirlas \(Jinx\)/ }).click();
 await page.screenshot({ path: `${out}/f-unlocks.png` });
 check('desbloqueos: comprar Jinx gasta 120', (await page.evaluate(() => window.__game.getState().meta.shards)) === 4880);
